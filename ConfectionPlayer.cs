@@ -495,6 +495,9 @@ namespace TheConfectionRebirth
 			{
 				for (int j = 0; j < neapolinitePowerLevel; j++)
 				{
+					if (j >= 5)
+						break;
+
 					bool alreadyExists = false;
 					for (int i = 0; i < Main.maxProjectiles; i++)
 					{

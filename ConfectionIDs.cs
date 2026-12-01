@@ -111,6 +111,8 @@ namespace TheConfectionRebirth {
 				public static bool[] HallowedSeedsOnlyItem = ItemID.Sets.Factory.CreateNamedSet("HallowedSeedsOnlyItem").Description("The blacklists confection items from appearing in recipes for certain items.").RegisterBoolSet(ItemID.HolyWater);
 
 				public static bool[] PearlstoneOnlyItem = ItemID.Sets.Factory.CreateNamedSet("PearlstoneOnlyItem").Description("The blacklists confection items from appearing in recipes for certain items.").RegisterBoolSet(ItemID.HallowedTorch, ItemID.PearlstoneBrick, ItemID.PearlstoneEcho, ItemID.Hallow1Echo, ItemID.Hallow2Echo, ItemID.Hallow3Echo, ItemID.Hallow4Echo);
+
+				public static bool[] PearlwoodOnlyItem = ItemID.Sets.Factory.CreateNamedSet("PearlwoodOnlyItem").Description("The blacklists confection items from appearing in recipes for certain items.").RegisterBoolSet(ItemID.PearlwoodBathtub, ItemID.PearlwoodBed, ItemID.PearlwoodBookcase, ItemID.PearlwoodBow, ItemID.PearlwoodBreastplate, ItemID.PearlwoodCandelabra, ItemID.PearlwoodCandle, ItemID.PearlwoodChair, ItemID.PearlwoodChandelier, ItemID.PearlwoodChest, ItemID.PearlwoodClock, ItemID.PearlwoodDoor, ItemID.PearlwoodDresser, ItemID.PearlwoodFence, ItemID.PearlwoodGreaves, ItemID.PearlwoodHammer, ItemID.PearlwoodHelmet, ItemID.PearlwoodLamp, ItemID.PearlwoodLantern, ItemID.PearlwoodPiano, ItemID.PearlwoodPlatform, ItemID.PearlwoodSink, ItemID.PearlwoodSofa, ItemID.PearlwoodSword, ItemID.PearlwoodTable, ItemID.PearlwoodWall, ItemID.PearlwoodWorkBench, ItemID.ToiletPearlwood);
 			}
 
 			/// <summary>

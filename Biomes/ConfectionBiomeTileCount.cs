@@ -23,7 +23,7 @@ namespace TheConfectionRebirth.Biomes
 				+ tileCounts[ModContent.TileType<Creamsandstone>()]
 				+ tileCounts[ModContent.TileType<HardenedCreamsand>()];
 
-			confectionBlockCount = tileCounts[ModContent.TileType<CookieBlock>()]
+			int currConfectionBlockCount = tileCounts[ModContent.TileType<CookieBlock>()]
                 + tileCounts[ModContent.TileType<Creamstone>()]
                 + tileCounts[ModContent.TileType<CreamGrass>()]
                 + tileCounts[ModContent.TileType<CreamBlock>()]
@@ -32,10 +32,16 @@ namespace TheConfectionRebirth.Biomes
                 + tileCounts[ModContent.TileType<HardenedCreamsand>()]
                 + tileCounts[ModContent.TileType<Creamsandstone>()];
 
-			Main.SceneMetrics.EvilTileCount -= confectionBlockCount;
+			confectionBlockCount = currConfectionBlockCount;
+			confectionBlockCount -= Main.SceneMetrics.EvilTileCount;
+			confectionBlockCount -= Main.SceneMetrics.BloodTileCount;
+			if (confectionBlockCount < 0)
+				confectionBlockCount = 0;
+
+			Main.SceneMetrics.EvilTileCount -= currConfectionBlockCount;
 			if (Main.SceneMetrics.EvilTileCount < 0)
 				Main.SceneMetrics.EvilTileCount = 0;
-			Main.SceneMetrics.BloodTileCount -= confectionBlockCount;
+			Main.SceneMetrics.BloodTileCount -= currConfectionBlockCount;
 			if (Main.SceneMetrics.BloodTileCount < 0)
 				Main.SceneMetrics.BloodTileCount = 0;
 

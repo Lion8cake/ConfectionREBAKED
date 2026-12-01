@@ -31,6 +31,8 @@ namespace TheConfectionRebirth
 
 			_addGetShimmerEquivalentType = typeof(Item).GetMethod("GetShimmerEquivalentType", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
 			_addFindDecraftAmount = typeof(Item).GetMethod("FindDecraftAmount", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
+
+			_addDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
 		}
 
 		public static void Unload() {
@@ -72,6 +74,8 @@ namespace TheConfectionRebirth
 
 		public static MethodInfo _addGetShimmerEquivalentType;
 		public static MethodInfo _addFindDecraftAmount;
+
+		public static MethodInfo _addDamage_GetHitbox;
 
 		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
@@ -267,6 +271,15 @@ namespace TheConfectionRebirth
 				return (int)_addFindDecraftAmount.Invoke(self, []);
 			}
 			return -1;
+		}
+
+		public static Rectangle Damage_GetHitbox(this Projectile self)
+		{
+			if (_addFindDecraftAmount != null)
+			{
+				return (Rectangle)_addDamage_GetHitbox.Invoke(self, []);
+			}
+			return Rectangle.Empty;
 		}
 	}
 }

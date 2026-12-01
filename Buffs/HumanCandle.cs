@@ -13,6 +13,7 @@ namespace TheConfectionRebirth.Buffs
 			Main.buffNoTimeDisplay[Type] = true;
 			Main.pvpBuff[Type] = true;
 			BuffID.Sets.TimeLeftDoesNotDecrease[Type] = true;
+			NPCID.Sets.SpecificDebuffImmunity[NPCID.TargetDummy][Type] = true;
 		}
 
 		public override void Update(NPC npc, ref int buffIndex)

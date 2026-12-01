@@ -1,0 +1,2291 @@
+Mods: {
+	TheConfectionRebirth: {
+		common: {
+			Banner: " знамя"
+			Banner2: Ближайшие игроки получают бонус против:
+			CaughtInConfection: Поймано в любом месте Ослащения
+			CaughtInConfectionSF: Поймано на поверхности Ослащения
+			CaughtInConfectionUG: Поймано в подземном Ослащении
+			R1: I
+			R2: II
+			R3: III
+			R4: IV
+			R5: V
+			VanillaValor: Ванильная Доблесть
+			SwirlySwarm: Вихревой Рой
+			StrawberryStrike: Клубничный Страйк
+			ChocolateCharge: Шоколадный Заряд
+			Impersonate: "'Отлично подходит, чтобы впечатлить разработчиков Ослащения'"
+		}
+
+		SetBonus: {
+			CreamwoodHelmet: 1 защита
+			NeapoliniteMask:
+				'''
+				Каждые 80 единиц урона, нанесённого вами, повышает шанс критического урона на 2%, в течение 5 секунд.
+				При достижении повышения на 10% шанса критического урона, в течении 5 секунд критический урон ближнего боя игнорирует защиту врага.
+				'''
+			NeapoliniteHelmet:
+				'''
+				За каждые 10 миль, пройденные вами, урон повышается на 4%, шанс крит. урона повышается на 2%.
+				Эффект длится 5 секунд, суммируется до 5 раз.
+				'''
+			NeapoliniteHeadgear:
+				'''
+				Каждую секунду спавнит клубнику, за каждые 25 восстановленной маны в течении 3 секунд.
+				Клубники наводятся на врагов и наносят урон, равный половине урона удерживаемого оружия.
+				Спавн клубники длится 5 секунд.
+				Максимальное количество - 5 клубник.
+				'''
+			NeapoliniteHat:
+				'''
+				Отсутствие получённого урона каждые 8 секунд накладывает пассивный бафф, максимальный уровень которого равен 5.
+				На первом появится Вихревой Миньон, клонирующий одного из уже появившихся ваших миньонов.
+				На остальных четырёх уровнях будут появляться пассивные баффы для кнутов и существ призывателя.
+				'''
+		}
+
+		Bestiary: {
+			Birdnana: Существо, замаскированное под банан(или птицу), чтобы слиться с окружающей средой. Спустя месяц мы пришли к выводу, что это всё таки была птица.
+			CherryBug: Жучок, известный своим характерным вишнёвым вкусом. Часто используется в качестве пищевой добавки.
+			ChocolateBunny: Кролик, который выглядит так, будто бы он сделан из чистого шоколада.
+			ChocolateFrog: Когда в Ослащении начинается дождь, появляются эти лягушки, покрытые шоколадом.
+			GrumbleBee: Счастливая и пассивная пчёлка, заботящаяся о флоре Ослащения и опыляющая её.
+			GummyWorm: Под камнями можно найти небольших радужных червей, ползающие между печеньками в почве. Несмотря на кислый вкус, их особенно сильно любят рыбы.
+			Pip: Очень маленькая птичка, выглядящая как маршмеллоу. Смотреть за тем, как её маленькие крылышки поддерживают её большое тело, несмотря ни на что, бывает удивительно.
+			RoyalCherryBug: Король всех вишнёвых жучков. При приближении к нему, в воздухе витает смертельная аура; тебе не следует к нему прикасаться.
+			#enemies
+			Rollercookie: Этот кусок удвоенной порции шоколада наглядно описывает суть Ослащения. Создан для того, чтобы вышвыривать незваных гостей.
+			BirthdayCookie: Некоторые перекати-печенья принимают сезонные формы, дабы казаться дружелюбными и иметь возможность по вам тихо прокатится.
+			Meowzer: Котяра и ваш кондитерский противник, использующий свою большую тарталетную пушку для ликвидации любого, кто посмеет потревожить Ослащение ночью. 50% кота, 50% выпечки и 100% радужной лазерной ярости.
+			SweetGummy: Чтобы останки мёртвых дольше сохранялись, эти мумии покрываются гелем, от чего они становятся похожими на медведей.
+			WildWilly: Редкий зомби, продающий конфеты и бродящий по Ослащению, держа в руках особый билет.
+			Sprinkler: Кучка ожившей посыпки, защищающая всех от чужаков, ступивших на Ослащение. Довольно легко убить.
+			Sprinkling: Когда Присластители при смерти, они приобретают умение летать и начинают преследовать всех, кто их атаковал.
+			ParfaitSlime: Слизни, замаскированные под парфе. Эти существа используют прилипшие к ним фрукты, чтобы атаковать тех, кого считают угрозой.
+			SherbetSlime: Дождевая вода в Ослащении смешивается с молоком, сахаром и сотнями других вкусов, образуя комки щербета, оживаемые слизнями.
+			StripedPigron: "{$CommonBestiaryFlavor.Pigron}"
+			CrazyCone: Этот бур ожил благодаря осколкам сахарита и будет защищать Ослащение любой ценой.
+			SugarGhoul: Испечённые в Ослащении гули источают чрезмерно сладкую слюну, от которой жертвы становятся физически слабыми из-за приторности.
+			GummyWyrm: Драконоподобные змеи, созданные из мармелада, маскирующиеся под обычных мармеладных червячков. При большой близости они открывают пасть, чтобы подарить вам большой "поцелуй".
+			SacchariteSharpnose: В старину в пустыне протекала река с соленой водой. Эти сильные создания эволюционировали и теперь живут в сухом песке.
+			BigMimicConfection: Мимики, поглощённые Ослащением, становятся сильнее благодаря сладости. Их можно вывести специально из обычных сундуков.
+			Iscreamer: Банановая мощь Ослащения заставляет эти мороженные конусы оживать, но из-за огромного выброса энергии, из них доносятся крики.
+			Dudley: Маленькая кучка шоколада, получившая разум благодаря песку. Только не наступите на одного из них.
+			Prickster: Куча кристаллов сахарита может быть с подвохом, поскольку этим черепахам удалось сливаться с подземным Ослащением, чтобы пронзить свою жертву.
+			FoaminFloat: Облако пены корневого пива. Когда в водоёмах подземного Ослащения образуется достаточное давление, происходят взрыв пены, образуя летающую пену.
+			IcecreamGal: Потерянный ребёнок в Ослащении. Но не позволяйте ей обмануть вас, она хочет вам навредить.
+			CrookedCookie: Небольшие проворные печеньки, не умеющие прыгать, но зато умеют отскакивать. Это творение Кремо-песчаной Ведьмы.
+			MintJr: Летающая мятная печенька, способная замедлить любую угрозу с помощью своих мятных умений. Это творение Кремо-песчаной Ведьмы.
+			Hunger: Печенье-сэндвич с тягучей начинкой. Оно прыгает и пытается съесть вас, подобно мимикам. Это творение Кремо-песчаной Ведьмы.
+			// CreamsandWitch: A witch that uses her sugary powers do defeat anyone that get near her home land of the confection desert.
+		}
+
+		ItemAnglerChat: {
+			CookieCutterShark: В глубинах Ослащения можно найти живую формочку для печенья! Принеси её мне, чтобы я с ней мог сделать живое печенье!
+			SweetGummyFish: В Подземном Ослащении обитает шведская рыба, мясо которой похоже на мармелад! Я хочу попробовать её и ощутить её сладость, потому принеси её мне!
+			Sprinklefish: Помнишь те горки посыпки в Ослащении? Иногда у них отращиваются плавники и они приобретают умение плавать! Принеси мне одну, чтобы я мог её съесть!
+		}
+
+		PlayerDeathReason: {
+			CandleFire: {
+				0: Кожа {0} расплавилась, как воск.
+				1: "{0} не задул свечу достаточно быстро."
+				2: "{0} загорелся как свеча."
+				3: "{0} сгорел в пламени свечи."
+				4: В {0} догорел фитиль.
+				5: "{0} отправился на верх тортика."
+				6: "{0} сгорел дотла."
+			}
+
+			DimensionSplit: {
+				0: "{0} затерялся в разломе."
+				1: "{0} был разделён, как банан."
+				2: "{0} постоянно пытался съесть банан."
+				3: "{0} был разорван между измерениями."
+			}
+
+			ChokedOutByRootbeer: {
+				0: "{0} захлебнулся корневым пивом."
+				1: "{0} задохнулся в пене корневого пива."
+				2: "{0} не смог стряхнуть пену."
+			}
+		}
+
+		Tiles: {
+			CreamSapling.MapEntry: Кремовый саженец
+			CreamSnowSapling.MapEntry: Кремовый снежный саженец
+			CreamTree.MapEntry: Дерево
+			CreamSnowTree.MapEntry: Дерево
+
+			ConfectionBiomeChestTile: {
+				MapEntry0: Сундук Ослащения
+				MapEntry1: Закрытый сундук Ослащения
+			}
+
+			NeapoliniteOre.MapEntry: Неаполинит
+			NeapoliniteBar.MapEntry: Слиток Неаполинита
+			HallowedOre.MapEntry: Святая руда
+			ConfectionTorch.MapEntry: Факен Ослащения
+			ConfectionPylonTile.MapEntry: Столб Ослащения
+			CreamwoodBath.MapEntry: Ванна
+			CreamwoodBed.MapEntry: Кровать
+			CreamwoodBookcase.MapEntry: Книжный шкаф
+			CreamwoodCandelabra.MapEntry: Канделябр
+			CreamwoodCandle.MapEntry: Свеча
+			CreamwoodChair.MapEntry: Стул
+			CreamwoodChandelier.MapEntry: Люстра
+			CreamwoodChest.MapEntry: Сундук
+			CreamwoodClock.MapEntry: Часы
+			CreamwoodDoorOpen.MapEntry: Дверь
+			CreamwoodDresser.MapEntry: Комод
+			CreamwoodLamp.MapEntry: Лампа
+			CreamwoodLantern.MapEntry: Фонарь
+			CreamwoodPiano.MapEntry: Пианино
+			CreamwoodSink.MapEntry: Раковина
+			CreamwoodSofa.MapEntry: Диван
+			CreamwoodTable.MapEntry: Стол
+			CreamwoodToilet.MapEntry: Унитаз
+			CreamwoodTrappedChest.MapEntry: Сундук
+			CreamwoodWorkbench.MapEntry: Верстак
+			SoulofDelightinaBottle.MapEntry: Эссенция наслаждения в бутылке
+			SoulofSpiteinaBottle.MapEntry: Эссенция злобы в бутылке
+			SacchariteBath.MapEntry: Ванна
+			SacchariteBed.MapEntry: Кровать
+			SacchariteBookcase.MapEntry: Книжный шкаф
+			SacchariteCandelabra.MapEntry: Канделябр
+			SacchariteCandle.MapEntry: Свеча
+			SacchariteChair.MapEntry: Стул
+			SacchariteChandelier.MapEntry: Люстра
+			SacchariteChest.MapEntry: Сундук
+			SacchariteClock.MapEntry: Часы
+			SacchariteDoorOpen.MapEntry: Дверь
+			SacchariteDresser.MapEntry: Комод
+			SacchariteLamp.MapEntry: Лампа
+			SacchariteLantern.MapEntry: Фонарь
+			SaccharitePiano.MapEntry: Пианино
+			SacchariteSink.MapEntry: Раковина
+			SacchariteSofa.MapEntry: Диван
+			SacchariteTable.MapEntry: Стол
+			SacchariteToilet.MapEntry: Унитаз
+			SacchariteTrappedChest.MapEntry: Сундук
+			SacchariteWorkbench.MapEntry: Верстак
+			CherryBugBottle.MapEntry: Вишнёвый жучок в бутылке
+			ChocolateBunnyCage.MapEntry: Клетка с шоколадным кроликом
+			ChocolateFrogCage.MapEntry: Клетка с шоколадной лягушкой
+			GummyWormCage.MapEntry: Клетка с кислыми червём
+			PipCage.MapEntry: Клетка с Пипом
+			RoyalCherryBugBottle.MapEntry: Королевский вишнёвый жучок в бутылке
+			Impact2.MapEntry: Картина
+			ConfectionMusicBox.MapEntry: Музыкальная шкатулка
+			ConfectionUGMusicBox.MapEntry: Музыкальная шкатулка
+			SherbetTorch.MapEntry: Щербетный факел
+			HeavensForgeTile.MapEntry: Небесная кузня
+			EnchantedSacchariteBlock.MapEntry: Зачарованный сахарит
+			ConfectionUndergroundOtherworldlyMusicBox.MapEntry: Музыкальная шкатулка
+		}
+
+		Items: {
+			Creamstone: {
+				DisplayName: Кремовый камень
+				Tooltip: ""
+			}
+
+			Saccharite: {
+				DisplayName: Сахарит
+				Tooltip: ""
+			}
+
+			CookieBlock: {
+				DisplayName: Блок печенья
+				Tooltip: ""
+			}
+
+			OrangeIce: {
+				DisplayName: Оранжевый лёд
+				Tooltip: ""
+			}
+
+			Creamsandstone: {
+				DisplayName: Кремовый песчаник
+				Tooltip: ""
+			}
+
+			Creamsand: {
+				DisplayName: Кремовый песок
+				Tooltip: ""
+			}
+
+			HardenedCreamsand: {
+				DisplayName: Затвердевший кремовый песок
+				Tooltip: ""
+			}
+
+			CreamBlock: {
+				DisplayName: Блок крема
+				Tooltip: ""
+			}
+
+			YumDrop: {
+				DisplayName: Вкусная капля
+				Tooltip: ""
+			}
+
+			BirdnanaBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Birdnana.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Birdnana.DisplayName}"
+			}
+
+			Birdnana: {
+				DisplayName: Бананоптица
+				Tooltip: ""
+			}
+
+			CherryBugBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.CherryBug.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.CherryBug.DisplayName}"
+			}
+
+			CherryBug: {
+				DisplayName: Вишнёвый жучок
+				Tooltip: ""
+			}
+
+			ChocolateBunnyBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.ChocolateBunny.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.ChocolateBunny.DisplayName}"
+			}
+
+			ChocolateBunny: {
+				DisplayName: Шоколадный кролик
+				Tooltip: ""
+			}
+
+			ChocolateFrogBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.ChocolateFrog.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.ChocolateFrog.DisplayName}"
+			}
+
+			ChocolateFrog: {
+				DisplayName: Шоколадная лягушка
+				Tooltip: ""
+			}
+
+			PipBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Pip.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Pip.DisplayName}"
+			}
+
+			Pip: {
+				DisplayName: Пип
+				Tooltip: ""
+			}
+
+			BirdnanaPops: {
+				DisplayName: Бананоптичий леденец
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'oiseau banane au chocolat'
+					'''
+			}
+
+			Cherimoya: {
+				DisplayName: Черимойя
+				Tooltip: "{$CommonItemTooltip.MediumStats}"
+			}
+
+			ChocoRabbitCupcake: {
+				DisplayName: Кекс Шоко-кролик
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'Выглядит, будто он упал в этот кекс'
+					'''
+			}
+
+			FrogInAPond: {
+				DisplayName: Лягушка в Пруду
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'Классическое детское лакомство, шоколад на удивление хорошо сочетается с зеленым желе'
+					'''
+			}
+
+			GrumbleBee: {
+				DisplayName: Пчела-ворчун
+				Tooltip: ""
+			}
+
+			GummyWorm: {
+				DisplayName: Кислый червь
+				Tooltip: ""
+			}
+
+			PipKebob: {
+				DisplayName: Пип Кебаб
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'Классический фруктовый кебаб, с добавлением маршмеллоу'
+					'''
+			}
+
+			CreamWood: {
+				DisplayName: Кремовое дерево
+				Tooltip: ""
+			}
+
+			RoyalCherryBug: {
+				DisplayName: Королевский вишнёвый жучок
+				Tooltip:
+					'''
+					'Хотя другие жучки славятся своим вкусом, этот не имеет никакого вкуса.' 
+					'Ты не должен убивать короля, иначе будут последствия...'
+					'''
+			}
+
+			CocoaBeans: {
+				DisplayName: Какао-бобы
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'По легенде, в далёких краях, они растут на деревьях джунглей'
+					'''
+			}
+
+			CreamBeans: {
+				DisplayName: Кремовые бобы
+				Tooltip: ""
+			}
+
+			CreamSolution: {
+				DisplayName: Кремовый раствор
+				Tooltip:
+					'''
+					Используется с очистителем
+					Распространяет Ослащение
+					'''
+			}
+
+			SugarPowder: {
+				DisplayName: Сахарный порошок
+				Tooltip: Уничтожает зло
+			}
+
+			SugarWater: {
+				DisplayName: Сахарная вода
+				Tooltip: Распространяет Ослащение на некоторые блоки
+			}
+
+			ConfectionWaterFountain: {
+				DisplayName: Фонтан Ослащения
+				Tooltip: ""
+			}
+
+			BlueFairyFloss: {
+				DisplayName: Голубая сахарная вата
+				Tooltip: Предотвращает урон от падения
+			}
+
+			PinkFairyFloss: {
+				DisplayName: Розовая сахарная вата
+				Tooltip: Предотвращает урон от падения
+			}
+
+			PurpleFairyFloss: {
+				DisplayName: Фиолетовая сахарная вата
+				Tooltip: Предотвращает урон от падения
+			}
+
+			AmethystCreamstoneBlock: {
+				DisplayName: Блок из аметистового кремового камня
+				Tooltip: ""
+			}
+
+			DiamondCreamstoneBlock: {
+				DisplayName: Блок из алмазного кремового камня
+				Tooltip: ""
+			}
+
+			EmeraldCreamstoneBlock: {
+				DisplayName: Блок из изумрудного кремового камня
+				Tooltip: ""
+			}
+
+			RubyCreamstoneBlock: {
+				DisplayName: Блок из рубинового кремового камня
+				Tooltip: ""
+			}
+
+			SaphireCreamstoneBlock: {
+				DisplayName: Блок из сапфирового кремового камня
+				Tooltip: ""
+			}
+
+			TopazCreamstoneBlock: {
+				DisplayName: Блок из топазового кремового камня
+				Tooltip: ""
+			}
+
+			Sprinkles: {
+				DisplayName: Посыпка
+				Tooltip: ""
+			}
+
+			PinkFairyFlossWall: {
+				DisplayName: Стена розовой сахарной ваты
+				Tooltip: ""
+			}
+
+			ConfectionaryCrystalsWall: {
+				DisplayName: Стена ослащённых кристаллов
+				Tooltip: ""
+			}
+
+			CookieStonedWall: {
+				DisplayName: Стена каменного печенья
+				Tooltip: ""
+			}
+
+			CookieWall: {
+				DisplayName: печеньковая стена
+				Tooltip: ""
+			}
+
+			CrackedConfectionWall: {
+				DisplayName: Потрескавшаяся ослащённая стена
+				Tooltip: ""
+			}
+
+			CreamgrassWall: {
+				DisplayName: Стена кремовой травы
+				Tooltip: ""
+			}
+
+			CreamsandstoneWall: {
+				DisplayName: Стена из затвердевшего кремового песка
+				Tooltip: ""
+			}
+
+			CreamstoneWall: {
+				DisplayName: Стена из кремового камня
+				Tooltip: ""
+			}
+
+			CreamWall: {
+				DisplayName: Кремовая стена
+				Tooltip: ""
+			}
+
+			HardenedCreamsandWall: {
+				DisplayName: Стена из кремового песчаника
+				Tooltip: ""
+			}
+
+			LinedConfectionGemWall: {
+				DisplayName: Самоцветная ослащённая стена
+				Tooltip: ""
+			}
+
+			MeltingConfectionWall: {
+				DisplayName: Тающая ослащённая стена
+				Tooltip: ""
+			}
+
+			OrangeIceWall: {
+				DisplayName: Стена из оранжевого льда
+				Tooltip: ""
+			}
+
+			BlueCreamyMossyWall: {
+				DisplayName: Стена из синего кремового мха
+				Tooltip: ""
+			}
+
+			BrownCreamyMossyWall: {
+				DisplayName: Стена из коричневого кремового мха
+				Tooltip: ""
+			}
+
+			GreenCreamyMossyWall: {
+				DisplayName: Стена из зелёного кремового мха
+				Tooltip: ""
+			}
+
+			PurpleCreamyMossyWall: {
+				DisplayName: Стена из фиолетового кремового мха
+				Tooltip: ""
+			}
+
+			RedCreamyMossyWall: {
+				DisplayName: Стена из красного кремового мха
+				Tooltip: ""
+			}
+
+			AmethystCreamstoneWall: {
+				DisplayName: Стена из аметистового кремового камня
+				Tooltip: ""
+			}
+
+			DiamondCreamstoneWall: {
+				DisplayName: Стена из алмазного кремового камня
+				Tooltip: ""
+			}
+
+			EmeraldCreamstoneWall: {
+				DisplayName: Стена из изумрудного кремового камня
+				Tooltip: ""
+			}
+
+			RubyCreamstoneWall: {
+				DisplayName: Стена из рубинового кремового камня
+				Tooltip: ""
+			}
+
+			SapphireCreamstoneWall: {
+				DisplayName: Стена из сапфирового кремового камня
+				Tooltip: ""
+			}
+
+			TopazCreamstoneWall: {
+				DisplayName: Стена из топазового кремового камня
+				Tooltip: ""
+			}
+
+			ConfectionBiomeKey: {
+				DisplayName: Ключ Ослащения
+				Tooltip: ""
+				KeyToolTip: Открывает сундук Ослащения в Темнице
+			}
+
+			CookiestBlock: {
+				DisplayName: Самый печеньковый блок печенья
+				Tooltip: "'Теперь на 50% больше печенья!'"
+			}
+
+			ConfectionBiomeChestItem: {
+				DisplayName: Сундук Ослащения
+				Tooltip: ""
+			}
+
+			PopRocket: {
+				DisplayName: Ракетница-Леденец
+				Tooltip: ""
+			}
+
+			NeapoliniteOre: {
+				DisplayName: Неаполинитовая руда
+				Tooltip: ""
+			}
+
+			NeapoliniteBrickWall: {
+				DisplayName: Стена из неаполинитового кирпича
+				Tooltip: ""
+			}
+
+			NeapoliniteBrick: {
+				DisplayName: Неаполинитовый кирпич
+				Tooltip: ""
+			}
+
+			NeapoliniteBar: {
+				DisplayName: Неаполинитовый слиток
+				Tooltip: ""
+			}
+
+			HallowedOre: {
+				DisplayName: Святая руда
+				Tooltip: ""
+			}
+
+			HallowedBrickWall: {
+				DisplayName: Стена из святого кирпича
+				Tooltip: ""
+			}
+
+			HallowedBrick: {
+				DisplayName: Святой кирпич
+				Tooltip: ""
+			}
+
+			HallowedGlobe: {
+				DisplayName: Святой глобус
+				Tooltip:
+					'''
+					Бросьте это, чтобы сменить добро, украшающий ваш мир
+					«Самое время сменить обстановку»
+					'''
+			}
+
+			CanofMeat: {
+				DisplayName: Банка мяса
+				Tooltip: "'Иногда их носят существа из багровых пустынь'"
+			}
+
+			Kazoo: {
+				DisplayName: Казу
+				Tooltip: ""
+			}
+
+			PastryBlock: {
+				DisplayName: Кондитерский блок
+				Tooltip: ""
+			}
+
+			PastryBlockWall: {
+				DisplayName: Стена из кондитерского блока
+				Tooltip: ""
+			}
+
+			PottedConfectionBamboo: {
+				DisplayName: Ослащённый бамбук в горшке
+				Tooltip: ""
+			}
+
+			PottedConfectionCedar: {
+				DisplayName: Ослащённый кедр в горшке
+				Tooltip: ""
+			}
+
+			PottedConfectionPalm: {
+				DisplayName: Ослащённая пальма в горшке
+				Tooltip: ""
+			}
+
+			PottedConfectionTree: {
+				DisplayName: Ослащённое дерево в горшке
+				Tooltip: ""
+			}
+
+			ShellBlock: {
+				DisplayName: Панцирный блок
+				Tooltip: ""
+			}
+
+			ShellBlockWall: {
+				DisplayName: Стена из панцирного блока
+				Tooltip: ""
+			}
+
+			SoulofDelight: {
+				DisplayName: Эссенция наслаждения
+				Tooltip: "'Эссенция сладких созданий'"
+			}
+
+			SoulofSpite: {
+				DisplayName: Эссенция злобы
+				Tooltip: "'Эссенция мясных созданий'"
+			}
+
+			GrandSlammer: {
+				DisplayName: Великий Схлопыватель
+				Tooltip: Достаточно мощный, чтобы уничтожать алтари демонов
+			}
+
+			ConfectionCampfire: {
+				DisplayName: Костёр Ослащения
+				Tooltip: "{$ItemTooltip.Campfire}"
+			}
+
+			ConfectionTorch: {
+				DisplayName: Факел Ослащения
+				Tooltip: ""
+			}
+
+			CandyCornDye: {
+				DisplayName: Краситель сладкой кукурузы
+				Tooltip: ""
+			}
+
+			FoaminWispDye: {
+				DisplayName: Краситель пенящегося огонька
+				Tooltip: ""
+			}
+
+			ConfectionPylon: {
+				DisplayName: Столб Ослащения
+				Tooltip: "{$CommonItemTooltip.TeleportationPylon}"
+			}
+
+			ShiftingCreamsandsDye: {
+				DisplayName: Краситель сыпучего кремового песка
+				Tooltip: ""
+			}
+
+			SwirllingChocolateDye: {
+				DisplayName: Краситель текучего шоколада
+				Tooltip: ""
+			}
+
+			GummyWispDye: {
+				DisplayName: Краситель желейного огонька
+				Tooltip: ""
+			}
+
+			AncientNeapoliniteHat: {
+				DisplayName: Древняя неаполинитовая шляпа
+				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHat.Tooltip}"
+			}
+
+			AncientNeapoliniteHeadgear: {
+				DisplayName: Древний неаполинитовый наголовник
+				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHeadgear.Tooltip}"
+			}
+
+			AncientNeapoliniteHelmet: {
+				DisplayName: Древний неаполинитовый шлем
+				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHelmet.Tooltip}"
+			}
+
+			NeapoliniteConeMail: {
+				DisplayName: Неаполинитовый нагрудник
+				Tooltip:
+					'''
+					Повышает шанс критического урона на 5%
+					Меняет вкус в зависимости от надетого шлема
+					'''
+			}
+
+			NeapoliniteGreaves: {
+				DisplayName: Неаполинитовые ботинки
+				Tooltip:
+					'''
+					Повышает урон на 5%
+					Повышает скорость движения на 7%
+					'''
+			}
+
+			NeapoliniteHat: {
+				DisplayName: Неаполинитовая шляпа
+				Tooltip:
+					'''
+					Повышает урон миньонов на 8%
+					Увеличивает максимально число миньонов на 3
+					'''
+			}
+
+			NeapoliniteHeadgear: {
+				DisplayName: Неаполинитовый тюрбан
+				Tooltip:
+					'''
+					Увеличивает магический урон на 6%
+					Увеличивает максимальную ману на 80
+					'''
+			}
+
+			NeapoliniteHelmet: {
+				DisplayName: Неаполинитовый шлем
+				Tooltip:
+					'''
+					Повышает дистанционный урон на 10%
+					Повышает шанс критического дистанционного урона на 4%
+					'''
+			}
+
+			NeapoliniteMask: {
+				DisplayName: Неаполинитовая маска
+				Tooltip:
+					'''
+					Повышает урон ближнего боя на 7%
+					Повышает скорость ближнего боя на 5%
+					'''
+			}
+
+			Drixer: {
+				DisplayName: Буриксер
+				Tooltip: "'Не путать с Буропилой'"
+			}
+
+			Pix: {
+				DisplayName: Киркомиксер
+				Tooltip: "'Не путать с Киркотопором'"
+			}
+
+			NeapoliniteRepeater: {
+				DisplayName: Неаполинитовый арбалет
+				Tooltip: Выстреливает 3 стрелы за раз
+			}
+
+			Sucrosa: {
+				DisplayName: Сахароза
+				Tooltip: ""
+			}
+
+			SpearofCavendes: {
+				DisplayName: Копьё Кафендеса
+				Tooltip: ""
+			}
+
+			NeapoliniteJoustingLance: {
+				DisplayName: Неаполинитовое турнирное копьё
+				Tooltip: "{$ItemTooltip.HallowJoustingLance}"
+			}
+
+			CosmicCookieCannon: {
+				DisplayName: Пушка космо-печенек
+				Tooltip: "'Так, стоп, разве оно не стреляло ранее пироженками?'"
+			}
+
+			SacchariteLash: {
+				DisplayName: Сахарный кнут
+				Tooltip:
+					'''
+					Ваши призванные существа будут стараться атаковать врагов
+					Разбивает броню ваших врагов на куски
+					'''
+			}
+
+			TrueSucrosa: {
+				DisplayName: Истинная Сахароза
+				Tooltip: ""
+			}
+
+			Candlelighter: {
+				DisplayName: Свечезажигатор
+				Tooltip:
+					'''
+					'Да, это хитро выглядит'
+					Использует гель в качестве боеприпасов
+					Поджигает врагов, пламя периодически возобновляется после окончания дебаффа
+					Хотя пламя не гаснет, под водой оно всё равно не работает
+					'''
+			}
+
+			Trifle: {
+				DisplayName: Трюфяшник
+				Tooltip: ""
+			}
+
+			BakersDozen: {
+				DisplayName: Дюжина Пекаря
+				Tooltip: Каждый 13-ый удар наносит 5 ударов за раз
+			}
+
+			SweetStaff: {
+				DisplayName: Сладкий посох
+				Tooltip: Призывает перекати-печенья, которые сражаются за вас
+			}
+
+			CookieDough: {
+				DisplayName: Тесто для печенья
+				Tooltip: "'Погнали печь печенья!'"
+			}
+
+			IcecreamBell: {
+				DisplayName: Колокол-Мороженое
+				Tooltip: ""
+			}
+
+			CreamBeam: {
+				DisplayName: Кремовый луч
+				Tooltip: Выпускает самонаводящийся шоколадно-кремовый луч, который разделяется надвое, при столкновении
+			}
+
+			MagicalKazoo: {
+				DisplayName: Волшебный кацу
+				Tooltip: Призывает волшебную бананоптицу
+			}
+
+			ChocolateChunk: {
+				DisplayName: Кусок шоколада
+				Tooltip: Призывает прирученное перекати-печенье
+			}
+
+			CreamwoodBreastplate: {
+				DisplayName: Нагрудник из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodGreaves: {
+				DisplayName: Ботинки из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodHelmet: {
+				DisplayName: Шлем из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodBow: {
+				DisplayName: Лук из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodHammer: {
+				DisplayName: Молот из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodSword: {
+				DisplayName: Меч из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodFence: {
+				DisplayName: Забор из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodWall: {
+				DisplayName: Стена из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodBath: {
+				DisplayName: Ванна из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodBed: {
+				DisplayName: Кровать из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodBookcase: {
+				DisplayName: Книжный шкаф из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodCandelabra: {
+				DisplayName: Канделябр из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodCandle: {
+				DisplayName: Свеча из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodChair: {
+				DisplayName: Стул из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodChandelier: {
+				DisplayName: Люстра из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodChest: {
+				DisplayName: Сундук из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodClock: {
+				DisplayName: Часы из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodDoor: {
+				DisplayName: Дверь из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodDresser: {
+				DisplayName: Комод из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodLamp: {
+				DisplayName: Лампа из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodLantern: {
+				DisplayName: Фонарь из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodPiano: {
+				DisplayName: Пианино из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodPlatform: {
+				DisplayName: Платформа из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodSink: {
+				DisplayName: Раковина из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodSofa: {
+				DisplayName: Диван из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodTable: {
+				DisplayName: Стол из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodToilet: {
+				DisplayName: Туалет из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodTrappedChest: {
+				DisplayName: Фальшивый сундук из кремовой древесины
+				Tooltip: ""
+			}
+
+			CreamwoodWorkbench: {
+				DisplayName: Верстак из кремовой древесины
+				Tooltip: ""
+			}
+
+			DeathsRaze: {
+				DisplayName: Предвестник Смерти
+				Tooltip: ""
+			}
+
+			TrueDeathsRaze: {
+				DisplayName: Истинный Предвестник Смерти
+				Tooltip: ""
+			}
+
+			CreamofKickin: {
+				DisplayName: Кремовый пинок
+				Tooltip:
+					'''
+					Бросает булаву, к которой приделана дополнительная булава
+					'Время дать кому-то а-та-та!'
+					'''
+			}
+
+			CreamPuff: {
+				DisplayName: Заварное пирожное
+				Tooltip: "'Иногда их носят существа из пустынь'"
+			}
+
+			KeyofSpite: {
+				DisplayName: Ключ злобы
+				Tooltip: Заряжено субстанцией многих душ
+			}
+
+			SoulofDelightinaBottle: {
+				DisplayName: Эссенция наслаждения в бутылке
+				Tooltip: ""
+			}
+
+			SoulofSpiteinaBottle: {
+				DisplayName: Эссенция злобы в бутылке
+				Tooltip: ""
+			}
+
+			KeyofDelight: {
+				DisplayName: Ключ наслаждения
+				Tooltip: Заряжено субстанцией многих душ
+			}
+
+			ConeHead: {
+				DisplayName: Конусная голова Сникера
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Impersonate}"
+			}
+
+			Knickercobbler: {
+				DisplayName: Бахрома Сникера
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Impersonate}"
+			}
+
+			Unicookie: {
+				DisplayName: Единопеченье Сникера
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Impersonate}"
+			}
+
+			AdmiralHat: {
+				DisplayName: Шляпа адмирала
+				Tooltip: "'Оно немного липкое...'"
+			}
+
+			BirthdaySuit: {
+				DisplayName: Костюм дня рождения
+				Tooltip: ""
+			}
+
+			RightTrousers: {
+				DisplayName: Брюки дня рождения
+				Tooltip: ""
+			}
+
+			TopCake: {
+				DisplayName: Шляпа-тортик дня рождения
+				Tooltip: "'Может мы сначала задуем свечи?'"
+			}
+
+			CookieMask: {
+				DisplayName: Маска печенья
+				Tooltip: ""
+			}
+
+			CookiePants: {
+				DisplayName: Штаны печенья
+				Tooltip: ""
+			}
+
+			CookieShirt: {
+				DisplayName: Рубашка печенья
+				Tooltip: ""
+			}
+
+			WonkyCoat: {
+				DisplayName: Неуклюжее пальто
+				Tooltip: ""
+			}
+
+			WonkyHat: {
+				DisplayName: Неуклюжая шляпа
+				Tooltip: ""
+			}
+
+			WonkyTrousers: {
+				DisplayName: Неуклюжие брюки
+				Tooltip: ""
+			}
+
+			CakeDress: {
+				DisplayName: Торт-Платье
+				Tooltip: ""
+			}
+
+			CookieCorset: {
+				DisplayName: Печеньковый корсет
+				Tooltip: ""
+			}
+
+			CreamHat: {
+				DisplayName: Кремовая шляпа
+				Tooltip: ""
+			}
+
+			GummyMask: {
+				DisplayName: Желейная маска
+				Tooltip: ""
+			}
+
+			GummyPants: {
+				DisplayName: Желейные штаны
+				Tooltip: ""
+			}
+
+			GummyShirt: {
+				DisplayName: Желейная рубашка
+				Tooltip: ""
+			}
+
+			DriversPermint: {
+				DisplayName: Водительские права
+				Tooltip: "'Что за сладкая поездка!'"
+			}
+
+			YumBlockWall: {
+				DisplayName: Вкусная стена
+				Tooltip: ""
+			}
+
+			CookieWings: {
+				DisplayName: Печеньковые крылья
+				Tooltip: Позволяет летать и замедляет падение
+			}
+
+			CreamWings: {
+				DisplayName: Кремовые крылья
+				Tooltip: Позволяет летать и замедляет падение
+			}
+
+			SacchariteWings: {
+				DisplayName: Сахаритовые крылья
+				Tooltip: Позволяет летать и замедляет падение
+			}
+
+			SprinkleWings: {
+				DisplayName: Посыпочные крылья
+				Tooltip: Позволяет летать и замедляет падение
+			}
+
+			WildAiryBlue: {
+				DisplayName: Дикая Воздушная Голубизна
+				Tooltip:
+					'''
+					Позволяет летать и замедляет падение
+					Нажмите ВНИЗ, чтобы включить парение
+					Нажмите ВВЕРХ, чтобы отключить парение
+					'''
+			}
+
+			SacchariteBlockWall: {
+				DisplayName: Стена из сахаритового блока
+				Tooltip: ""
+			}
+
+			SacchariteBrick: {
+				DisplayName: Сахаритовый блок
+				Tooltip: ""
+			}
+
+			CreamstoneBrick: {
+				DisplayName: Кремовый кирпич
+				Tooltip: ""
+			}
+
+			CreamstoneBrickWall: {
+				DisplayName: Стена из кремового кирпича
+				Tooltip: ""
+			}
+
+			PipBlock: {
+				DisplayName: Блок Пипа
+				Tooltip: ""
+			}
+
+			SacchariteBath: {
+				DisplayName: Сахаритовая ванна
+				Tooltip: ""
+			}
+
+			SacchariteBed: {
+				DisplayName: Сахаритовая кровать
+				Tooltip: ""
+			}
+
+			SacchariteBookcase: {
+				DisplayName: Сахаритовый книжный шкаф
+				Tooltip: ""
+			}
+
+			SacchariteCandelabra: {
+				DisplayName: Сахаритовый канделябр
+				Tooltip: ""
+			}
+
+			SacchariteCandle: {
+				DisplayName: Сахаритовая свеча
+				Tooltip: ""
+			}
+
+			SacchariteChair: {
+				DisplayName: Сахаритовый стул
+				Tooltip: ""
+			}
+
+			SacchariteChandelier: {
+				DisplayName: Сахаритовая люстра
+				Tooltip: ""
+			}
+
+			SacchariteChest: {
+				DisplayName: Сахаритовый сундук
+				Tooltip: ""
+			}
+
+			SacchariteClock: {
+				DisplayName: Сахаритовые часы
+				Tooltip: ""
+			}
+
+			SacchariteDoor: {
+				DisplayName: Сахаритовая дверь
+				Tooltip: ""
+			}
+
+			SacchariteDresser: {
+				DisplayName: Сахаритовый шкаф
+				Tooltip: ""
+			}
+
+			SacchariteLamp: {
+				DisplayName: Сахаритовая лампа
+				Tooltip: ""
+			}
+
+			SacchariteLantern: {
+				DisplayName: Сахаритовый фонарь
+				Tooltip: ""
+			}
+
+			SaccharitePiano: {
+				DisplayName: Сахаритовый пианино
+				Tooltip: ""
+			}
+
+			SaccharitePlatform: {
+				DisplayName: Сахаритовая платформа
+				Tooltip: ""
+			}
+
+			SacchariteSink: {
+				DisplayName: Сахаритовая раковина
+				Tooltip: ""
+			}
+
+			SacchariteSofa: {
+				DisplayName: Сахаритовый диван
+				Tooltip: ""
+			}
+
+			SacchariteTable: {
+				DisplayName: Сахаритовый стол
+				Tooltip: ""
+			}
+
+			SacchariteToilet: {
+				DisplayName: Сахаритовый туалет
+				Tooltip: ""
+			}
+
+			SacchariteTrappedChest: {
+				DisplayName: Фальшивый сахаритовый сундук
+				Tooltip: ""
+			}
+
+			SacchariteWorkbench: {
+				DisplayName: Сахаритовый верстак
+				Tooltip: ""
+			}
+
+			SweetHook: {
+				DisplayName: Сладкий крюк
+				Tooltip: ""
+			}
+
+			CookieCrumbler: {
+				DisplayName: Пряничный Щучёнок
+				Tooltip: ""
+			}
+
+			CreamSpray: {
+				DisplayName: Печеньковый громитель
+				Tooltip:
+					'''
+					Выпускает печенья-валуны, сокрушающие врагов
+					'Такова жизнь'
+					'''
+			}
+
+			SweetTooth: {
+				DisplayName: Сладкоежка
+				Tooltip: Каждая третья стрела заряжается кремовой энергией
+			}
+
+			CherryBugBottle: {
+				DisplayName: Вишнёвый жучок в бутылке
+				Tooltip: ""
+			}
+
+			ChocolateBunnyCage: {
+				DisplayName: Клетка с шоколадным кроликом
+				Tooltip: ""
+			}
+
+			ChocolateFrogCage: {
+				DisplayName: Клетка с шоколадной лягушкой
+				Tooltip: ""
+			}
+
+			GummyWormCage: {
+				DisplayName: Клетка с кислыми червём
+				Tooltip: ""
+			}
+
+			PipCage: {
+				DisplayName: Клетка с Пипом
+				Tooltip: ""
+			}
+
+			RoyalCherryBugBottle: {
+				DisplayName: Королевский вишнёвый жучок в бутылке
+				Tooltip: ""
+			}
+
+			ConfectionPainting: {
+				DisplayName: Десертоземье
+				Tooltip: "'S. Bobble'"
+			}
+
+			Impact2: {
+				DisplayName: Коллизия
+				Tooltip: "'L. Cake'"
+			}
+
+			SweetAndSavage: {
+				DisplayName: Сладость и Дикость
+				Tooltip: "'Not V. Costa Moura'"
+			}
+
+			ConfectionMusicBox: {
+				DisplayName: Музыкальная шкатулка (Ослащение)
+				Tooltip: ""
+			}
+
+			ConfectionUGMusicBox: {
+				DisplayName: Музыкальная шкатулка (Подземное Ослащение)
+				Tooltip: ""
+			}
+
+			SherbetBricks: {
+				DisplayName: Щербетный кирпич
+				Tooltip: ""
+			}
+
+			SherbetWall: {
+				DisplayName: Стена из щербетного кирпича
+				Tooltip: ""
+			}
+
+			SherbetTorch: {
+				DisplayName: Щербетный факел
+				Tooltip: ""
+			}
+
+			SherbetCampfire: {
+				DisplayName: Щербетный костёр
+				Tooltip: "{$ItemTooltip.Campfire}"
+			}
+
+			SherbetFlare: {
+				DisplayName: Щербетная сигнальная ракета
+				Tooltip: ""
+			}
+
+			HeavensForge: {
+				DisplayName: Небесная Кузня
+				Tooltip:
+					'''
+					Позволяет конвертировать материалы из Освящения в материалы из Ослащения и наоборот
+					'Кузня, созданная одновременно и в стране радуги и в стране конфет'
+					'''
+			}
+
+			EnchantedSaccharite: {
+				DisplayName: Зачарованный сахарит
+				Tooltip: Призывает королеву слизней
+			}
+
+			BananaSplitCrate: {
+				DisplayName: Бананасплитовый ящик
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			ConfectionCrate: {
+				DisplayName: Ящик Ослащения
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			CookieCutterShark: {
+				DisplayName: Акула-форма-для-печенья
+				Tooltip: Поймано в любом месте Ослащения
+			}
+
+			SacchariteBatFish: {
+				DisplayName: Сладковатая рыба
+				Tooltip: Поймано в подземном Ослащении
+			}
+
+			Sprinklefish: {
+				DisplayName: Посыба
+				Tooltip: Поймано на поверхности Ослащения
+			}
+
+			Cakekite: {
+				DisplayName: Китортик
+				Tooltip: ""
+			}
+
+			CookieCarp: {
+				DisplayName: Печенье-карп
+				Tooltip: ""
+			}
+
+			SugarFish: {
+				DisplayName: Скукоженный пескарь
+				Tooltip: ""
+			}
+
+			GummyStaff: {
+				DisplayName: Зуб феи
+				Tooltip: Призывает зубную Фею, охраняющую вас
+			}
+
+			BananawarpPeel: {
+				DisplayName: Кожура скукоженного банана
+				Tooltip: Создаёт портал там, где приземлился; для его работы необходимо два портала.
+			}
+
+			Brownie: {
+				DisplayName: Брауни
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MajorStats} 
+					'Шоколадное лакомство, наполненное шоколадом и посыпанное шоколадной пудрой.'
+					'''
+			}
+
+			CherryShells: {
+				DisplayName: Вишнёвые панцирики
+				Tooltip: "'На удивление, взрывоопасен'"
+			}
+
+			PastryTart: {
+				DisplayName: Пирожное-тарт
+				Tooltip:
+					'''
+					{$CommonItemTooltip.MediumStats}
+					'Когда выпечка нагреется, начинка и глазурь могут вызвать ожоги'
+					'''
+			}
+
+			DimensionSplit: {
+				DisplayName: Разделитель Измерений
+				Tooltip:
+					'''
+					Размещает портал на месте курсора
+					Когда размещено 2 портала, игроки и враги могут взаимодействовать с ними
+					'''
+			}
+
+			LickitySplit: {
+				DisplayName: Разделитель-Леденец
+				Tooltip: "{$Mods.TheConfectionRebirth.Items.DimensionSplit.Tooltip}"
+			}
+
+			CcretTicket: {
+				DisplayName: Билет C-Cret
+				Tooltip: Призывает ездовую летающую пену
+			}
+
+			PixieStick: {
+				DisplayName: Метла феи
+				Tooltip: Призывает ездовую метлу феи
+			}
+
+			CreamySandwhich: {
+				DisplayName: Кремовый сэндвич
+				Tooltip: Призывает маленькую кремо-песчаную ведьму
+			}
+
+			TaffyApple: {
+				DisplayName: Яблоко в карамели
+				Tooltip: Призывает Дадли-питомца
+			}
+
+			ToastyToaster: {
+				DisplayName: Тостер для тостов
+				Tooltip: Призывает злого Мяузера
+			}
+
+			CherryBomberBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.CherryBomber.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.CherryBomber.DisplayName}"
+			}
+
+			ConfectionMimicBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.BigMimicConfection.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.BigMimicConfection.DisplayName}"
+			}
+
+			CrazyConeBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.CrazyCone.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.CrazyCone.DisplayName}"
+			}
+
+			CreamsandWitchBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.CreamsandWitchFlying.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.CreamsandWitchFlying.DisplayName}"
+			}
+
+			SacchariteSharpnoseBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.SacchariteSharpnose.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.SacchariteSharpnose.DisplayName}"
+			}
+
+			CrookedCookieBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.CrookedCookie.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.CrookedCookie.DisplayName}"
+			}
+
+			DudleyBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Dudley.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Dudley.DisplayName}"
+			}
+
+			FoaminFloatBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.FoaminFloat.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.FoaminFloat.DisplayName}"
+			}
+
+			GummyWyrmBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.GummyWyrmHead.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.GummyWyrmHead.DisplayName}"
+			}
+
+			HungerBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Hunger.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Hunger.DisplayName}"
+			}
+
+			IcecreamGalBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.IcecreamGal.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.IcecreamGal.DisplayName}"
+			}
+
+			IscreamerBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Iscreamer.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Iscreamer.DisplayName}"
+			}
+
+			MeowzerBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Meowzer.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Meowzer.DisplayName}"
+			}
+
+			MintJrBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.MintJr.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.MintJr.DisplayName}"
+			}
+
+			ParfaitSlimeBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.ParfaitSlime.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.ParfaitSlime.DisplayName}"
+			}
+
+			PricksterBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Prickster.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Prickster.DisplayName}"
+			}
+
+			RollerCookieBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Rollercookie.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Rollercookie.DisplayName}"
+			}
+
+			SherbetSlimeBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.SherbetSlime.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.SherbetSlime.DisplayName}"
+			}
+
+			SprinklingBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkling.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Sprinkling.DisplayName}"
+			}
+
+			StripedPigronBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.StripedPigron.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.StripedPigron.DisplayName}"
+			}
+
+			SweetGummyBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.SweetGummy.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.SweetGummy.DisplayName}"
+			}
+
+			TheUnfirmBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Unfirm.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.Unfirm.DisplayName}"
+			}
+
+			WildWillyBanner: {
+				DisplayName: "{$Mods.TheConfectionRebirth.NPCs.WildWilly.DisplayName}{$Mods.TheConfectionRebirth.common.Banner}"
+				Tooltip: "{$Mods.TheConfectionRebirth.common.Banner2} {$Mods.TheConfectionRebirth.NPCs.WildWilly.DisplayName}"
+			}
+
+			CherryBurstArrow: {
+				DisplayName: Стрела вишнёвого взрыва
+				Tooltip: Взрывается на вишнёвые осколки, которые, в свою очередь, также взрываются
+			}
+
+			CherryGrenade: {
+				DisplayName: Вишнёвая бомба
+				Tooltip: Взрывается на 8 дополнительных взрывных кусочков
+			}
+
+			ChipArrow: {
+				DisplayName: Печеньковая стрела
+				Tooltip: ""
+			}
+
+			SacchariteArrow: {
+				DisplayName: Сахаритовая стрела
+				Tooltip: Застревает в врагах и плитках
+			}
+
+			SacchariteBullet: {
+				DisplayName: Сахаритовая пуля
+				Tooltip: Застревает в врагах и плитках
+			}
+
+			SacchariteDart: {
+				DisplayName: Сахаритовый дротик
+				Tooltip: Преследует ваших врагов
+			}
+
+			CrunchBall: {
+				DisplayName: Хрустящий шар
+				Tooltip: ""
+			}
+
+			GummyWormWhip: {
+				DisplayName: Дружелюбный желейный червь
+				Tooltip: "'Ему, кажется, плевать на то, что вы его используете как оружие'"
+			}
+
+			BearClaw: {
+				DisplayName: Медвежий коготь
+				Tooltip: Если правильно бросить, оно может ударить несколько раз
+			}
+
+			YoyoCookie: {
+				DisplayName: Макарон
+				Tooltip: ""
+			}
+
+			GastropodStaff: {
+				DisplayName: Посох Брюхоногого
+				Tooltip: Призывает мини-брюхоногих, сражающихся за вас
+			}
+
+			PastryStaff: {
+				DisplayName: Кондитерский посох
+				Tooltip: Призывает мини-мяузеров, сражающихся за вас
+			}
+
+			ConfectionUndergroundOtherworldlyMusicBox: {
+				DisplayName: Потусторонняя музыкальная шкатулка (Подземное Ослащение)
+				Tooltip: ""
+			}
+
+			ConfectionLavaFountain: {
+				Tooltip: ""
+				DisplayName: Лавовый фонтан Ослащения
+			}
+		}
+
+		NPCs: {
+			Birdnana.DisplayName: Бананоптица
+			CherryBug.DisplayName: Вишнёвый жучок
+			ChocolateBunny.DisplayName: Шоколадный кролик
+			ChocolateFrog.DisplayName: Шоколадная лягушка
+			GrumbleBee.DisplayName: Пчела-ворчун
+			GummyWorm.DisplayName: Кислый червь
+			Pip.DisplayName: Пип
+			RoyalCherryBug.DisplayName: Королевский вишнёвый жучок
+			Rollercookie.DisplayName: Перекати-печенье
+			BirthdayCookie.DisplayName: Праздничное печенье
+			Meowzer.DisplayName: Мяузер
+			MeowzerCannon.DisplayName: Пушка Мяузера
+			SweetGummy.DisplayName: Сладкий Мармелад
+			WildWilly.DisplayName: Дикий Вилли
+			Sprinkler.DisplayName: Присластитель
+			Sprinkler_Halloween1.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkler.DisplayName}"
+			Sprinkler_Halloween2.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkler.DisplayName}"
+			Sprinkler_Xmas.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkler.DisplayName}"
+			Sprinkling.DisplayName: Постсластитель
+			Sprinkling_Halloween1.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkling.DisplayName}"
+			Sprinkling_Halloween2.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkling.DisplayName}"
+			Sprinkling_Xmas.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.Sprinkling.DisplayName}"
+			ParfaitSlime.DisplayName: Слизень-Парфе
+			SherbetSlime.DisplayName: Щербетный слизень
+			StripedPigron.DisplayName: Полосатый свинодракон
+			CrazyCone.DisplayName: Безумный конус
+			SugarGhoul.DisplayName: Сахарный гуль
+			GummyWyrmBody.DisplayName: Желейный змей
+			GummyWyrmHead.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.GummyWyrmBody.DisplayName}"
+			GummyWyrmTail.DisplayName: "{$Mods.TheConfectionRebirth.NPCs.GummyWyrmBody.DisplayName}"
+			SacchariteSharpnose.DisplayName: Сахаритовый остронос
+			BigMimicConfection.DisplayName: Ослащённый Мимик
+			Iscreamer.DisplayName: Мороженый крик
+			Dudley.DisplayName: Дадли
+			Prickster.DisplayName: Прикстер
+			FoaminFloat.DisplayName: Летающая пена
+			IcecreamGal.DisplayName: Мороженая Девочка
+			CrookedCookie.DisplayName: Кривое печенье
+			Hunger.DisplayName: Голод
+			MintJr.DisplayName: Мята Младшая
+			CreamsandWitchFlying.DisplayName: Кремо-песчаная Ведьма
+			CreamsandWitchPhase1.DisplayName: Кремо-песчаная Ведьма
+			CreamsandWitchPhase2.DisplayName: Кремо-песчаная Ведьма
+			TheUnfirm.DisplayName: Бесформенный
+		}
+
+		Projectiles: {
+			CreamsandProjectile.DisplayName: Кремовый песок
+			CreamsandSandGunProjectile.DisplayName: Кремовый песок
+			CreamSolution.DisplayName: Кремовый раствор
+			SugarPowder.DisplayName: Сахарный порошок
+			SugarWaterBottle.DisplayName: Бутылка сахарной воды
+			CookiestCookieBlock.DisplayName: "{$Mods.TheConfectionRebirth.Items.CookiestBlock.DisplayName}"
+			RocketPop.DisplayName: Ракетница-Леденец
+			RocketPopExplosion.DisplayName: Ракетница-Леденец
+			HallowedGlobe.DisplayName: Святой глобус
+			StrawberryStrike.DisplayName: Клубника
+			NeapoliniteCookies.DisplayName: Неаполинитовые печенья
+			Drixer.DisplayName: "{$Mods.TheConfectionRebirth.Items.Drixer.DisplayName}"
+			SucrosaSlash.DisplayName: Сахароза
+			SpearofCavendes.DisplayName: Копьё Кафендеса
+			SpearofCavendesBannana.DisplayName: Банан
+			NeapoliniteJoustingLance.DisplayName: Неаполинитовое турнирное копьё
+			CosmicCookie.DisplayName: Космомическое Брауни
+			SacchariteLash.DisplayName: Сахаритовый кнут
+			CosmicBrownie.DisplayName: Космическая Неаполинитовая Звезда
+			TrueSucrosaBolt.DisplayName: Истинная Сахароза
+			TrueSucrosaSlash.DisplayName: Истинная Сахароза
+			CandleFlames.DisplayName: Пламя свечи
+			BakersDozen.DisplayName: Дюжина Пекаря
+			BakersDozenSlash.DisplayName: Дюжина Пекаря
+			RollerCookieSummon.DisplayName: Перекати-печенье
+			IcecreamBall.DisplayName: Мороженый шар
+			CreamBolt.DisplayName: Шоколадный кремовый луч
+			BirdnanaLightPet.DisplayName: Бананоптица световой питомец
+			RollerCookiePet.DisplayName: Перекати-печенье питомец
+			DeathsSlash.DisplayName: Предвестник Смерти
+			TrueDeathsSlash.DisplayName: Истинный Предвестник Смерти
+			CreamofKickin.DisplayName: Кремовый пинок
+			CookiePikelet.DisplayName: Пряничный Щучёнок
+			SweetHook.DisplayName: Сладкий крюк
+			CookieBoulder.DisplayName: Печенье-валун
+			SweetTooth.DisplayName: Сладкий зуб
+			SherbetFlare.DisplayName: Щербетная вспышка
+			ToothFairy.DisplayName: Зубная фея
+			ToothFairyCrystal.DisplayName: Зубная фея
+			ToothFairyTooth.DisplayName: Зуб
+			BananawarpPeel.DisplayName: Кожура скукоженного банана
+			DimensionalWarp.DisplayName: Искажение измерений
+			CreamsandWitchPet.DisplayName: Кремо-песчаная ведьма питомец
+			DudlingPet.DisplayName: Дадли питомец
+			MeawzerPet.DisplayName: Мяузер питомец
+			CherryBurstArrow.DisplayName: Стрела вишнёвого взрыва
+			CherryGrenade.DisplayName: Вишнёвая граната
+			ChipArrow.DisplayName: Печеньковая стрела
+			CherryShard.DisplayName: Вишнёвый осколок
+			ChocolateChip.DisplayName: Шоколадный кусочек
+			SacchariteArrow.DisplayName: Сахаритовая стрела
+			SacchariteBullet.DisplayName: Сахаритовая пуля
+			SacchariteDart.DisplayName: Сахаритовый дротик
+			RockCandy.DisplayName: Каменная конфета
+			RockCandyShard.DisplayName: Кусочек каменной конфеты
+			GummyWormWhip.DisplayName: Дружелюбный желейный червь
+			BearClaw.DisplayName: Медвежий коготь
+			YoyoCookieYoyo.DisplayName: Макарон
+			GastropodSummonPinkLazer.DisplayName: Розовый лазер
+			GastropodSummon.DisplayName: Мини Брюхоногий
+			MeawzerSummonLazer.DisplayName: Тостер-Лазер
+			MeawzerSummon.DisplayName: Мини Мяузер
+			MeowzerBeam.DisplayName: Луч Мяузера
+			DefenciveSprinkle.DisplayName: Посыпочная посыпка
+			SprinklerBall.DisplayName: Большая посыпка
+			ParfaitSpike.DisplayName: Фрукт Парфе
+			RootbeerSpray.DisplayName: Спрей корневого пива
+			IcecreamStar.DisplayName: Мороженая звезда
+		}
+
+		Configs: {
+			FargoSeedConfectionConfiguration: {
+				DisplayName: Конфигурация Fargo Seed Confection
+				Headers.DrunkSeedRequiresFargosbestofbothworldsmod: Пьяный сид (требуется мод Fargo's best of both worlds)
+
+				BothGoods: {
+					Label: "[i:526][i:TheConfectionRebirth/CookieDough] Оба добра"
+					Tooltip: ""
+				}
+			}
+
+			ConfectionServerConfig: {
+				CookieSpread: {
+					Tooltip:
+						'''
+						Не распространять:
+							Особые плитки Ослащения не распространяются
+							Мир не генерирует особые плитки Ослащения
+
+						Частичное распространение:
+							Особые плитки Ослащения распространяются только
+							вблизи стандартных распространяемых плиток(кремовый камень, кремовая трава и т.д.) в зоне 6 на 6
+
+						Полное распространение:
+						Включает распространение для:
+								Блок печенья
+								Блок крема
+								Розовая сахарная вата
+								Фиолетовая сахарная вата
+								Синяя сахарная вата
+								Самый печеньковый блок печенья
+								Все самоцветные руды в кремовом камне
+						'''
+					Label: Распространение печенья и крема
+				}
+
+				Headers.ConfectionServersideConfig: Серверные настройки Confection
+				DisplayName: Серверные настройки Confection
+			}
+		}
+
+		HardmodeGeneration.Confection: На волю были выпущены забытые духи сласти и остроты.
+
+		Buffs: {
+			CookiestBlockBuff: {
+				DisplayName: "{$Mods.TheConfectionRebirth.Items.CookiestBlock.DisplayName}"
+				Description: Вы можете это определить по множеству дополнительного печенья
+			}
+
+			VanillaValorI: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.VanillaValor} ({$Mods.TheConfectionRebirth.common.R1})"
+				Description: Шанс критического урона повышен на 2%
+			}
+
+			VanillaValorII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.VanillaValor} ({$Mods.TheConfectionRebirth.common.R2})"
+				Description: Шанс критического урона повышен на 4%
+			}
+
+			VanillaValorIII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.VanillaValor} ({$Mods.TheConfectionRebirth.common.R3})"
+				Description: Шанс критического урона повышен на 6%
+			}
+
+			VanillaValorIV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.VanillaValor} ({$Mods.TheConfectionRebirth.common.R4})"
+				Description: Шанс критического урона повышен на 8%
+			}
+
+			VanillaValorV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.VanillaValor} ({$Mods.TheConfectionRebirth.common.R5})"
+				Description: Шанс критического урона повышен на 10% и критический урон любым оружием ближнего боя игнорирует защиту врага
+			}
+
+			ChocolateChargeI: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.ChocolateCharge} ({$Mods.TheConfectionRebirth.common.R1})"
+				Description: Повышает дистанционный урон на 4% и шанс критического урона на 2%
+			}
+
+			ChocolateChargeII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.ChocolateCharge} ({$Mods.TheConfectionRebirth.common.R2})"
+				Description: Повышает дистанционный урон на 8% и шанс критического урона на 4%
+			}
+
+			ChocolateChargeIII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.ChocolateCharge} ({$Mods.TheConfectionRebirth.common.R3})"
+				Description: Повышает дистанционный урон на 12% и шанс критического урона на 6%
+			}
+
+			ChocolateChargeIV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.ChocolateCharge} ({$Mods.TheConfectionRebirth.common.R4})"
+				Description: Повышает дистанционный урон на 16% и шанс критического урона на 8%
+			}
+
+			ChocolateChargeV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.ChocolateCharge} ({$Mods.TheConfectionRebirth.common.R5})"
+				Description: Повышает дистанционный урон на 20% и шанс критического урона на 10%
+			}
+
+			StrawberryStrikeI: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.StrawberryStrike} ({$Mods.TheConfectionRebirth.common.R1})"
+				Description: Призывает атакующую клубнику каждую секунду
+			}
+
+			StrawberryStrikeII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.StrawberryStrike} ({$Mods.TheConfectionRebirth.common.R2})"
+				Description: Призывает две атакующей клубники каждую секунду
+			}
+
+			StrawberryStrikeIII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.StrawberryStrike} ({$Mods.TheConfectionRebirth.common.R3})"
+				Description: Призывает три атакующей клубники каждую секунду
+			}
+
+			StrawberryStrikeIV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.StrawberryStrike} ({$Mods.TheConfectionRebirth.common.R4})"
+				Description: Призывает четыре атакующей клубники каждую секунду
+			}
+
+			StrawberryStrikeV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.StrawberryStrike} ({$Mods.TheConfectionRebirth.common.R5})"
+				Description: Призывает пять атакующих клубник каждую секунду
+			}
+
+			SwirlySwarmI: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.SwirlySwarm} ({$Mods.TheConfectionRebirth.common.R1})"
+				Description: Шоколадный вихревой миньон сражается за вас
+			}
+
+			SwirlySwarmII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.SwirlySwarm} ({$Mods.TheConfectionRebirth.common.R2})"
+				Description: Призывает вихревого миньона и повышает скорость кнута на 10%
+			}
+
+			SwirlySwarmIII: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.SwirlySwarm} ({$Mods.TheConfectionRebirth.common.R3})"
+				Description: Призывает вихревого миньона, повышает скорость кнута на 10% и повышает шанс критического урона миньонов на 5%
+			}
+
+			SwirlySwarmIV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.SwirlySwarm} ({$Mods.TheConfectionRebirth.common.R4})"
+				Description: Призывает вихревого миньона, повышает скорость кнута на 20% и повышает шанс критического урона миньонов на 10%
+			}
+
+			SwirlySwarmV: {
+				DisplayName: "{$Mods.TheConfectionRebirth.common.SwirlySwarm} ({$Mods.TheConfectionRebirth.common.R5})"
+				Description: Призывает вихревого миньона, повышает скорость кнута на 20%, повышает шанс критического урона миньонов и сам урон миньонов на 10%
+			}
+
+			SmashingLash: {
+				DisplayName: Разрушительный кнут
+				Description: Снижена защита
+			}
+
+			SacchariteLashTagDamage: {
+				DisplayName: Дебафф NPC от сахаритового кнута
+				Description: Дебафф NPC от сахаритового кнута
+			}
+
+			HumanCandle: {
+				DisplayName: Человеческая свеча
+				Description: Огонь горит постоянно, то прекращаясь, то возобновляясь. Нужно найти воду!
+			}
+
+			RollerCookieBuff: {
+				DisplayName: Перекати-печенье
+				Description: Перекати-печенье сражается за вас
+			}
+
+			BirdnanaLightPetBuff: {
+				DisplayName: Сверкающая бананоптица
+				Description: Светящаяся бананоптица следует за вами
+			}
+
+			RollerCookiePetBuff: {
+				DisplayName: Перекати-печенье питомец
+				Description: Маленькое перекати-печенье катится за вами
+			}
+
+			RollercycleBuff: {
+				DisplayName: Печеньковый мотоцикл
+				Description: Нажмите ВВЕРХ, чтобы выполнить крутой трюк, когда наберёте большую скорость
+			}
+
+			ToothFairyBuff: {
+				DisplayName: Зубная фея
+				Description: Сколько зубов может быть у одной только феи?!
+			}
+
+			GoneBananas: {
+				DisplayName: Скукоженное состояние
+				Description: Телепортация через расколы отбирает здоровье
+			}
+
+			CcretBuff: {
+				DisplayName: Ездовая летающая пена
+				Description: "'Ты летаешь на летающей пене'"
+			}
+
+			PixieStickBuff: {
+				DisplayName: Ездовая метла феи
+				Description: "'На вид как дерево, на вкус как шоколад!'"
+			}
+
+			CreamsandWitchPet: {
+				DisplayName: Маленькая кремо-песчаная ведьма
+				Description: Маленькая магия от маленькой ведьмы
+			}
+
+			DudlingPet: {
+				DisplayName: Дадли-питомец
+				Description: Рядом с тобой ползает Дадли-питомец
+			}
+
+			MeawzerPet: {
+				DisplayName: Мяузер питомец
+				Description: Ух, какой он злющий
+			}
+
+			SacchariteAmmoInjection: {
+				DisplayName: Инъекция Сахаритовой Амуниции
+				Description: Инъекция Сахаритовой Амуниции
+			}
+
+			GummyWormWhipTagDamage: {
+				DisplayName: Дебафф NPC от желейного червя
+				Description: Дебафф NPC от желейного червя
+			}
+
+			GastropodSummonBuff: {
+				DisplayName: Мини брюхоногий
+				Description: Мини брюхоногий сражается за тебя
+			}
+
+			MeawzerSummonBuff: {
+				DisplayName: Мини Мяузер
+				Description: Мини Мяузер сражается за вас
+			}
+
+			FoaminSuffocation: {
+				DisplayName: Пенящее удушье
+				Description: Трясите головой влево и вправо, чтобы освободится
+			}
+		}
+
+		DryadSpecialText: {
+			WorldStatusWorldNameIs: " на "
+			#This is for any text used inbetween the world name and the first percentage of a world. This is the text that the modded percentages will be placed after and should not contain any percantage prefixes (ie spanish's "un {x}% de sagrado")
+			#for example: for english this is ' is ' while for spanish this is ' tiene '
+			WorldStatusContainsAnd: и
+			#used to check if there is 2 or more percentages already being displayed so there isn't weird overlapping of texts (for example 5% my awesome biome and 2% cirmson and 2% corruption)
+			
+			WorldStatusCandy: "{0} на {1}% ослащён."
+			#Formatted like other singualr percentage texts
+			WorldStatusCandyAnd: "{0}% ослащён, и"
+			#These 2 status texts are injected into the other localised text formats
+			WorldStatusCandyComma: "{0}% ослащён,"
+			WorldDescriptionSweeterAir: Вдыхаемый нами воздух стал намного слаще.
+			// AltlibConfectionText: confected
+		}
+
+		TownNPCMood_Nurse.LikeBiome_Confection: Мне нравится {BiomeName}, потому что оно помогает лекарствам лучше усваиваться.
+		TownNPCMood_DD2Bartender.LikeBiome_Confection: Мне нравится {BiomeName}, оно вызывает у клиентов постоянное чувство голода и жажды.
+		TownNPCMood_PartyGirl.LikeBiome_Confection: Почему я обожаю {BiomeName}? Потому что там есть ГИГА-ПЕЧЕНЬЯ!
+		TownNPCMood_Wizard.LikeBiome_Confection: Я чувствую в {BiomeName} некую магическую сущность. Она притягивает меня ближе, чем где бы то ни было ещё.
+		TownNPCMood_Clothier.DislikeBiome_Confection: Я попытался съесть печенье в {BiomeName}, но вместо этого получил полный рот земли.
+		TownNPCMood_WitchDoctor.DislikeBiome_Confection: Суть {BiomeName} очевидна, от него природа отмирает прямо на наших глазах!
+		TownNPCMood_TaxCollector.DislikeBiome_Confection: Я не могу заниматься налогосбором в {BiomeName}. Моя обувь прилипает к поверхности!
+		CaptureBiomeChoice.Confection: Ослащение
+
+		HallowSelection: {
+			Random: {
+				Title: Случайно
+				Description: Позвольте природе решить, будет ли защищать ваш мир Освящение или Ослащение.
+			}
+
+			Hallow: {
+				Title: Освящение
+				Description: В вашем мире обязательно будет сказочное Освящение.
+			}
+
+			Confection: {
+				Title: Ослащение
+				Description: В вашем мире обязательно будет печеньково-кремовое Ослащение.
+			}
+		}
+
+		Emotes: {
+			ConfectionBiomeEmote: ослащение
+			DuchessEmote: герцогиня
+			GrandSlammerEmote: схлопыватель
+		}
+
+		InConfection: В Ослащении
+		NotInConfection: Не в Ослащении
+		TheConfection: Ослащение
+		TheHallow: Освящение
+
+		Biomes: {
+			ConfectionBiome: {
+				DisplayName: Ослащение
+				TownNPCDialogueName: Ослащение
+			}
+
+			ConfectionUndergroundBiome: {
+				DisplayName: Подземное Ослащение
+				TownNPCDialogueName: unused
+			}
+
+			IceConfectionSurfaceBiome: {
+				DisplayName: currently unused due to no more surface snow npcs
+				TownNPCDialogueName: unused
+			}
+
+			IceConfectionUndergroundBiome: {
+				DisplayName: Лёд Ослащения
+				TownNPCDialogueName: unused
+			}
+
+			SandConfectionSurfaceBiome: {
+				DisplayName: Пустыня Ослащения
+				TownNPCDialogueName: unused
+			}
+
+			SandConfectionUndergroundBiome: {
+				DisplayName: Пещера пустыни Ослащения
+				TownNPCDialogueName: unused
+			}
+		}
+
+		Achievements: {
+			DrixerMixer: {
+				Name: Миксер для горных пород
+				Description: Создайте Буриксер из неаполинитовых слитков и душ трёх механических боссов.
+				FriendlyName: "{$Mods.TheConfectionRebirth.Achievements.DrixerMixer.Name}"
+			}
+
+			TheBeamOfCream: {
+				Name: Кремомант
+				Description: Получите Кремовый луч.
+				FriendlyName: "{$Mods.TheConfectionRebirth.Achievements.TheBeamOfCream.Name}"
+			}
+
+			BirthdayRide: {
+				Name: Праздничная поездка
+				Description: Наденьте полный костюм дня рождения, катаясь на печеньковом мотоцикле
+				FriendlyName: "{$Mods.TheConfectionRebirth.Achievements.BirthdayRide.Name}"
+			}
+		}
+
+		Bestiary_ItemDropConditions: {
+			SoulOfDelight: Выпадает в Подземном Ослащении
+			SoulOfSpite: Выпадает в Подземном Багрянце
+			SoulOfNight: Выпадает в Подземной Порче
+			ConfectionKeyCondition: Выпадает в Хардмодном Ослащении
+		}
+
+		Conditions.InConfection: В Ослащении
+		NotInSeveralBiomes: Не в Снежном биоме, Пустыне, Джунглях или во время Кровавой Луны
+
+		CreditsRollCategory_ConfectionTeam: {
+			1: Команда Confection REBAKED
+			2: Lion8cake
+			3: Snickerbobble
+			4: Delicious Saturn
+			5: Sumire
+			6: Snacks
+			7: DakotaSpine
+			8: CastledKing2341
+			9: S0vr9000
+			10: Ghasttear1
+			11: Roton
+			12: Jeo "JeoHashtag155"
+			13: motai_
+			14: Miguel Noturn0
+			15: splig "split0282"
+			16: TerrorPenguin
+			17: EduaRRdo
+			18: Sampel
+			19: Fuffles
+			20: AstralGel
+			21: Andrey2345
+		}
+
+		AltBiomes: {
+			ConfectionBiomeAlt: {
+				// DisplayName: Confection Biome Alt
+				// Description: Confection Biome Alt
+				// GenPassName: Confection Biome Alt
+				// DryadTextDescriptor: Confection Biome Alt
+			}
+
+			Mods: {
+				TheConfectionRebirth: {
+					HallowSelection: {
+						Confection: {
+							Title: {
+								// DisplayName: Mods. The Confection Rebirth. Hallow Selection. Confection. Title
+								// GenPassName: Mods. The Confection Rebirth. Hallow Selection. Confection. Title
+								// DryadTextDescriptor: Mods. The Confection Rebirth. Hallow Selection. Confection. Title
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,9 +1,12 @@
 using Microsoft.Xna.Framework;
+using Newtonsoft.Json.Linq;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Projectiles;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -17,22 +20,22 @@ namespace TheConfectionRebirth.Items.Weapons
 		public override void SetDefaults()
 		{
 			Item.consumeAmmoOnFirstShotOnly = true;
-			Item.damage = 22;
-			Item.DamageType = DamageClass.Ranged;
+			Item.useStyle = ItemUseStyleID.Shoot;
+			Item.autoReuse = true;
+			Item.useAnimation = 25; // normally 30 for the flamethrower
+			Item.useTime = 4; // normally 6
 			Item.width = 50;
 			Item.height = 18;
-			Item.useTime = 4;
-			Item.useAnimation = 20; 
-			Item.useStyle = ItemUseStyleID.Shoot;
-			Item.noMelee = true; 
-			Item.knockBack = 2; 
-			Item.value = 500000;
-			Item.rare = ItemRarityID.Pink; 
-			Item.UseSound = SoundID.Item34;
-			Item.autoReuse = true;
 			Item.shoot = ModContent.ProjectileType<CandleFlames>();
-			Item.shootSpeed = 9f; 
 			Item.useAmmo = AmmoID.Gel;
+			Item.UseSound = SoundID.Item34;
+			Item.damage = 23; // Normally 35
+			Item.knockBack = 2; // Normally 0.3f
+			Item.shootSpeed = 9f; // Normally 7f
+			Item.noMelee = true;
+			Item.value = 500000;
+			Item.rare = ItemRarityID.Pink;
+			Item.DamageType = DamageClass.Ranged;
 		}
 
 		public override bool CanUseItem(Player player)

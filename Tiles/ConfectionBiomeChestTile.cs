@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Enums;
+using Terraria.GameContent.Achievements;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
@@ -109,7 +110,10 @@ namespace TheConfectionRebirth.Tiles
 		}
 		public override bool UnlockChest(int i, int j, ref short frameXAdjustment, ref int dustType, ref bool manual)
         {
-			return NPC.downedPlantBoss;
+			if (!NPC.downedPlantBoss)
+				return false;
+			AchievementsHelper.NotifyProgressionEvent(20);
+			return true;
 		}
 
 		public override bool LockChest(int i, int j, ref short frameXAdjustment, ref bool manual)

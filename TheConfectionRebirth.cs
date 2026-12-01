@@ -112,12 +112,9 @@ namespace TheConfectionRebirth
 			fractalProfiles.Add(ModContent.ItemType<TrueSucrosa>(), new FinalFractalProfile(70f, new Color(224, 92, 165))); //Add the True Sucrosa with a pink trail
 			fractalProfiles.Add(ModContent.ItemType<Sucrosa>(), new FinalFractalProfile(70f, new Color(224, 92, 165))); //Add the Sucrosa with a pink trail
 
-
-			On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids += KillConjoinedGrass_PlaceThing;
 			On_Player.DoesPickTargetTransformOnKill += PickaxeKillTile;
 			IL_Liquid.DelWater += BurnGrass;
 			IL_WorldGen.PlantCheck += PlantTileFrameIL;
-			On_Player.DoBootsEffect_PlaceFlowersOnTile += FlowerBootsEdit;
 			On_WorldGen.IsFitToPlaceFlowerIn += Flowerplacement;
 
 			On_WorldGen.PlaceTile += PlaceTile;
@@ -203,11 +200,9 @@ namespace TheConfectionRebirth
 		}
 
 		public override void Unload() {
-			On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids -= KillConjoinedGrass_PlaceThing;
 			On_Player.DoesPickTargetTransformOnKill -= PickaxeKillTile;
 			IL_Liquid.DelWater -= BurnGrass;
 			IL_WorldGen.PlantCheck -= PlantTileFrameIL;
-			On_Player.DoBootsEffect_PlaceFlowersOnTile -= FlowerBootsEdit;
 			On_WorldGen.IsFitToPlaceFlowerIn -= Flowerplacement;
 			On_WorldGen.PlaceTile -= PlaceTile;
 			//IL_WorldGen.TileFrame -= VineTileFrame;
@@ -3383,40 +3378,35 @@ namespace TheConfectionRebirth
 
 		#region Oats, Pads and cattails
 		private bool PlaceTile(On_WorldGen.orig_PlaceTile orig, int i, int j, int Type, bool mute, bool forced, int plr, int style) {
-			int num = Type;
 			if (i >= 0 && j >= 0 && i < Main.maxTilesX && j < Main.maxTilesY) {
 				Tile tile = Main.tile[i, j];
-				if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[num] || num == ModContent.TileType<CreamGrass>() && (tile.TileType == 0 || tile.TileType == ModContent.TileType<CookieBlock>()) && tile.HasTile) {
-					if (num == ModContent.TileType<CreamGrass>() && ((tile.TileType != 0 && tile.TileType != ModContent.TileType<CookieBlock>()) || !tile.HasTile)) {
-						return false;
-					}
-				}
-				if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[num]) {
-					if (num == ModContent.TileType<CreamGrass_Foliage>()) {
-						if (WorldGen.IsFitToPlaceFlowerIn(i, j, num)) {
+				if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[Type]) {
+					if (Type == ModContent.TileType<CreamGrass_Foliage>()) {
+						if (WorldGen.IsFitToPlaceFlowerIn(i, j, Type)) {
 							if (tile.WallType >= 0 && WallID.Sets.AllowsPlantsToGrow[tile.WallType] && Main.tile[i, j + 1].WallType >= 0 && Main.tile[i, j + 1].WallType < WallLoader.WallCount && WallID.Sets.AllowsPlantsToGrow[Main.tile[i, j + 1].WallType]) {
 								if (WorldGen.genRand.NextBool(50) || WorldGen.genRand.NextBool(40)) {
 									tile.HasTile = true;
-									tile.TileType = (ushort)num;
+									tile.TileType = (ushort)Type;
 									tile.TileFrameX = 144;
 								}
 								else if (WorldGen.genRand.NextBool(35) || (Main.tile[i, j].WallType >= WallID.GrassUnsafe && Main.tile[i, j].WallType <= WallID.HallowedGrassUnsafe) || Main.tile[i, j].WallType == ModContent.WallType<CreamGrassWall>()) {
 									tile.HasTile = true;
-									tile.TileType = (ushort)num;
+									tile.TileType = (ushort)Type;
 									int num3 = WorldGen.genRand.NextFromList<int>(6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
 									tile.TileFrameX = (short)(num3 * 18);
 								}
 								else {
 									tile.HasTile = true;
-									tile.TileType = (ushort)num;
+									tile.TileType = (ushort)Type;
 									tile.TileFrameX = (short)(WorldGen.genRand.Next(6) * 18);
 								}
 							}
 						}
+						return false;
 					}
 					if (tile.LiquidAmount > 0 || tile.CheckingLiquid) {
-						int num5 = num; 
-						if (!TileID.Sets.Torch[num]) {
+						int num5 = Type; 
+						if (!TileID.Sets.Torch[Type]) {
 							if (num5 <= ModContent.TileType<CreamSeaOats>()) {
 								if (num5 == ModContent.TileType<CreamSeaOats>()) {
 									return false;
@@ -3424,13 +3414,13 @@ namespace TheConfectionRebirth
 							}
 						}
 					}
-					else if (num == ModContent.TileType<CreamLilyPads>()) {
+					else if (Type == ModContent.TileType<CreamLilyPads>()) {
 						WorldGen.PlaceLilyPad(i, j);
 					}
-					else if (num == ModContent.TileType<CreamCattails>()) {
+					else if (Type == ModContent.TileType<CreamCattails>()) {
 						WorldGen.PlaceCatTail(i, j);
 					}
-					else if (num == ModContent.TileType<CreamSeaOats>()) {
+					else if (Type == ModContent.TileType<CreamSeaOats>()) {
 						ConfectionWorldGeneration.PlantSeaOat(i, j);
 					}
 				}
@@ -3583,49 +3573,11 @@ namespace TheConfectionRebirth
 			bool flag = orig.Invoke(x, y, typeAttemptedToPlace);
 			Tile tile = Main.tile[x, y + 1];
 			if (tile.HasTile && tile.Slope == 0 && !tile.IsHalfBlock) {
-				if ((tile.TileType == ModContent.TileType<CreamGrass>() || tile.TileType == ModContent.TileType<CreamGrassMowed>()) && typeAttemptedToPlace != ModContent.TileType<CreamGrass_Foliage>()) {
-					flag = false;
+				if ((tile.TileType == ModContent.TileType<CreamGrass>() || tile.TileType == ModContent.TileType<CreamGrassMowed>()) && typeAttemptedToPlace == ModContent.TileType<CreamGrass_Foliage>()) {
+					flag = true;
 				}
 			}
 			return flag;
-		}
-
-		private bool FlowerBootsEdit(On_Player.orig_DoBootsEffect_PlaceFlowersOnTile orig, Player self, int X, int Y) {
-			Tile tile = Main.tile[X, Y];
-			if (tile == null) {
-				return false;
-			}
-			if (!tile.HasTile && tile.LiquidAmount == 0 && Main.tile[X, Y + 1] != null && WorldGen.SolidTile(X, Y + 1)) {
-				tile.TileFrameY = 0;
-				tile.Slope = 0;
-				tile.IsHalfBlock = false;
-				if (Main.tile[X, Y + 1].TileType == ModContent.TileType<CreamGrass>() || Main.tile[X, Y + 1].TileType == ModContent.TileType<CreamGrassMowed>()) {
-					int[] ShortgrassArray = new int[] { 6, 7, 10, 15, 16, 17 };
-					//if (Main.rand.Next(2) == 0) {
-					tile.HasTile = true;
-					tile.TileType = (ushort)ModContent.TileType<CreamGrass_Foliage>();
-					tile.TileFrameX = (short)(18 * ShortgrassArray[Main.rand.Next(6)]);
-					tile.CopyPaintAndCoating(Main.tile[X, Y + 1]);
-					while (tile.TileFrameX == 90) {
-						tile.TileFrameX = (short)(18 * Main.rand.Next(4, 7));
-					}
-					/*}
-					else {
-						tile.active(active: true);
-						tile.type = 113;
-						tile.frameX = (short)(18 * Main.rand.Next(2, 8));
-						tile.CopyPaintAndCoating(Main.tile[X, Y + 1]);
-						while (tile.frameX == 90) {
-							tile.frameX = (short)(18 * Main.rand.Next(2, 8));
-						}
-					}*/
-					if (Main.netMode == NetmodeID.MultiplayerClient) {
-						NetMessage.SendTileSquare(-1, X, Y);
-					}
-					return true;
-				}
-			}
-			return orig.Invoke(self, X, Y);
 		}
 
 		private void PlantTileFrameIL(ILContext il) {
@@ -3738,32 +3690,6 @@ namespace TheConfectionRebirth
 			}
 			else {
 				return orig.Invoke(self, hitCounter, damage, x, y, pickPower, bufferIndex, tileTarget);
-			}
-		}
-
-		private void KillConjoinedGrass_PlaceThing(On_Player.orig_PlaceThing_Tiles_PlaceIt_KillGrassForSolids orig, Player self) {
-			orig.Invoke(self);
-			for (int i = Player.tileTargetX - 1; i <= Player.tileTargetX + 1; i++) {
-				for (int j = Player.tileTargetY - 1; j <= Player.tileTargetY + 1; j++) {
-					Tile tile = Main.tile[i, j];
-					if (!tile.HasTile || self.inventory[self.selectedItem].createTile == tile.TileType || (tile.TileType != ModContent.TileType<CreamGrass>() && tile.TileType != ModContent.TileType<CreamGrassMowed>())) {
-						continue;
-					}
-					bool flag = true;
-					for (int k = i - 1; k <= i + 1; k++) {
-						for (int l = j - 1; l <= j + 1; l++) {
-							if (!WorldGen.SolidTile(k, l)) {
-								flag = false;
-							}
-						}
-					}
-					if (flag) {
-						WorldGen.KillTile(i, j, fail: true);
-						if (Main.netMode == NetmodeID.MultiplayerClient) {
-							NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j, 1f);
-						}
-					}
-				}
 			}
 		}
 		#endregion

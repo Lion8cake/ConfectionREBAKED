@@ -27,6 +27,7 @@ namespace TheConfectionRebirth
 		public static RecipeGroup ChaosFishRecipeGroup;
 		public static RecipeGroup HallowedSeedsRecipeGroup;
 		public static RecipeGroup PearlstoneRecipeGroup;
+		public static RecipeGroup PearlwoodRecipeGroup;
 
 		public override void Unload()
 		{
@@ -43,6 +44,7 @@ namespace TheConfectionRebirth
 			ChaosFishRecipeGroup = null;
 			HallowedSeedsRecipeGroup = null;
 			PearlstoneRecipeGroup = null;
+			PearlwoodRecipeGroup = null;
 		}
 
 		public override void AddRecipeGroups()
@@ -79,6 +81,8 @@ namespace TheConfectionRebirth
 			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.HallowedSeeds), HallowedSeedsRecipeGroup);
 			PearlstoneRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.PearlstoneBlock)}", ItemID.PearlstoneBlock, ModContent.ItemType<Creamstone>());
 			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.PearlstoneBlock), PearlstoneRecipeGroup);
+			PearlwoodRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.Pearlwood)}", ItemID.Pearlwood, ModContent.ItemType<CreamWood>());
+			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.Pearlwood), PearlwoodRecipeGroup);
 		}
 
 		public override void PostAddRecipes()
@@ -179,6 +183,11 @@ namespace TheConfectionRebirth
 				{
 					recipe.AddRecipeGroup(Lang.GetItemNameValue(ItemID.PearlstoneBlock), Pearlstone.stack);
 					recipe.RemoveIngredient(Pearlstone);
+				}
+				if (recipe.TryGetIngredient(ItemID.Pearlwood, out var Pearlwood) && !ConfectionIDs.Sets.RecipeBlacklist.PearlwoodOnlyItem[recipe.createItem.type])
+				{
+					recipe.AddRecipeGroup(Lang.GetItemNameValue(ItemID.Pearlwood), Pearlwood.stack);
+					recipe.RemoveIngredient(Pearlwood);
 				}
 			}
 		}

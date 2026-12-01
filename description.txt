@@ -1,7 +1,7 @@
 =========================================
 The Confection REBAKED (Alternate Hallow)
 =========================================
-Confection version 0.30.2.0 (Alt Library Compat & major bugfix Update)
+Confection version 0.30.3.1 (More grass fixes Hotfix)
 Welcome to THE CONFECTION
 The Confection REBAKED is a mod that adds in an altenate biome to the hallowed called the Confection. This works similarly to how the corruption and crimson works in the game.
 This mod replaces some content found within the hallow while there are still some bits of content missing, a full playthrough is able to be played in the confection.
@@ -32,7 +32,8 @@ The Confection's Wiki: https://terrariamods.wiki.gg/wiki/Confection_Rebaked
 ==========================================
 -=Credits - Translators=-
 ==========================================
-No-one yet, if you'd like to translate for this mod, send a DM my way (Lion8cake on discord or steam)
+Russian Translation: Andrey2345
+If you'd like to translate for this mod, send a DM my way (Lion8cake on discord or steam)
 
 ===========================================
 -=Credits=-

@@ -1,6 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -41,11 +39,60 @@ namespace TheConfectionRebirth.Tiles
 			RegisterItemDrop(ModContent.ItemType<Items.Placeable.CookieBlock>(), 0);
 			DustType = ModContent.DustType<CreamGrassDust>();
 		}
+
+		public override void OverridePlacementTile(int i, int j, Item item, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace)
+		{
+			Tile tile = Main.tile[i, j];
+			if (tile.HasTile)
+			{
+				if (tile.TileType == TileID.Dirt)
+				{
+					tileToCreate = Type;
+				}
+				if (tile.TileType == ModContent.TileType<CookieBlock>())
+				{
+					tileToCreate = Type;
+				}
+			}
+			return;
+		}
+
 		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem) 
 		{
 			if(fail && !effectOnly) 
 			{
 				Main.tile[i, j].TileType = (ushort)ModContent.TileType<CookieBlock>();
+			}
+		}
+
+		public override void FlowerBootsPlaceFlowers(int i, int j)
+		{
+			int X = i;
+			int Y = j - 1;
+			Tile tile = Main.tile[X, Y];
+			int[] ShortgrassArray = new int[] { 6, 7, 10, 15, 16, 17 };
+			//if (Main.rand.Next(2) == 0) {
+			tile.HasTile = true;
+			tile.TileType = (ushort)ModContent.TileType<CreamGrass_Foliage>();
+			tile.TileFrameX = (short)(18 * ShortgrassArray[Main.rand.Next(6)]);
+			tile.CopyPaintAndCoating(Main.tile[X, Y + 1]);
+			while (tile.TileFrameX == 90)
+			{
+				tile.TileFrameX = (short)(18 * Main.rand.Next(4, 7));
+			}
+			/*}
+			else {
+				tile.active(active: true);
+				tile.type = 113;
+				tile.frameX = (short)(18 * Main.rand.Next(2, 8));
+				tile.CopyPaintAndCoating(Main.tile[X, Y + 1]);
+				while (tile.frameX == 90) {
+					tile.frameX = (short)(18 * Main.rand.Next(2, 8));
+				}
+			}*/
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+			{
+				NetMessage.SendTileSquare(-1, X, Y);
 			}
 		}
 
