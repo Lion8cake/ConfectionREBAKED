@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using ReLogic.Utilities;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ using Terraria.Chat;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Generation;
+using Terraria.GameContent.Generation.Dungeon.Features;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.Localization;
@@ -26,6 +28,7 @@ using Terraria.Utilities;
 using Terraria.WorldBuilding;
 using TheConfectionRebirth.Achievements;
 using TheConfectionRebirth.Biomes;
+using TheConfectionRebirth.Items.Weapons;
 using TheConfectionRebirth.ModSupport;
 using TheConfectionRebirth.Tiles;
 using TheConfectionRebirth.Walls;
@@ -40,7 +43,7 @@ namespace TheConfectionRebirth {
 
 	public class ConfectionWorldGeneration : ModSystem {
 
-		public static bool confectionorHallow;
+		public static bool confection;
 
 		public static int totalCandy;
 
@@ -71,9 +74,83 @@ namespace TheConfectionRebirth {
 			On_WorldGen.UpdateWorld_OvergroundTile += On_WorldGen_UpdateWorld_OvergroundTile;
 			On_WorldGen.UpdateWorld_UndergroundTile += On_WorldGen_UpdateWorld_UndergroundTile;
 			On_WorldGen.SpreadDesertWalls += On_WorldGen_SpreadDesertWalls;
-			On_WorldGen.RandPictureTile += ImpactGeneration;
+			On_DungeonGlobalPaintings.Paintings_RandomDungeonPainting += NewImpactGen;
 			On_WorldGen.nearPicture2 += nearImpact2;
 			On_WorldGen.PlaceTile += placeImpact;
+			IL_DungeonGlobalBiomeChests.BiomeChests += BiomeChestGen;
+			//TODO: dual dungeon generation stuffs (this is going to suck)
+		}
+
+		private void BiomeChestGen(ILContext il)
+		{
+			ILCursor c = new(il);
+
+			int uniqueChestCountIndex = -1; // num (as of 19/12/2026)
+			int itteratorIndex = -1; // the i of the for loop 
+			int chestXIndex = -1;
+			int chestTileTypeIndex = -1;
+			int mainItemInChestIndex = -1;
+			int chestStyleIndex = -1;
+
+			// TODO: check drunk world generation works for the confection chest
+			// |   may not work, im not sure.
+			// v
+ 			int confectionChestGenerationID = -1; // Gets the current num as of the loading of the confection, and uses it as the index to generate confection chests
+
+			//Goto the middle of "num2 = num;" and hyjack the statement to modify "num" with extra chests that need to be generated
+			c.GotoNext(MoveType.After, i => i.MatchLdcI4(6), i => i.MatchStloc(out uniqueChestCountIndex), i => i.MatchLdloc(uniqueChestCountIndex));
+			// Take in the num and modify the num value before fixing the hyjacked statement
+			c.EmitDelegate((int num) =>
+			{
+				confectionChestGenerationID = num;
+				if (Main.drunkWorld)
+					return num + 1;
+				return num;
+			});
+			c.EmitStloc(uniqueChestCountIndex);
+			c.EmitLdloc(uniqueChestCountIndex);
+			// Statement is hyjacked due to a jump linking onto the statement. To avoid having to change the jump, we just hyjack the statement instead
+
+			c.GotoNext(i => i.MatchLdcI4(0), i => i.MatchStloc(out itteratorIndex), i => i.MatchBr(out _)); // gets the index for the itterator 
+
+			c.GotoNext(i => i.MatchLdcI4(21), i => i.MatchStloc(out chestTileTypeIndex), i => i.MatchLdcI4(0), i => i.MatchStloc(out mainItemInChestIndex), i => i.MatchLdcI4(0), i => i.MatchStloc(out chestStyleIndex));
+			// indicies for the chest variables
+
+			// hyjack the AddBurriedChest call to add/modify biome chests 
+			c.GotoNext(MoveType.After, i => i.MatchLdcI4(ItemID.VampireKnives), i => i.MatchStloc(out _), i => i.MatchLdloc(out chestXIndex));
+			// again, chestX (or num4) is used in a jump. So we intake it along with all other parameters and then emit it again at the end to fix any IL
+			c.EmitLdloc(uniqueChestCountIndex);
+			c.EmitLdloc(itteratorIndex);
+			c.EmitLdloca(chestTileTypeIndex);
+			c.EmitLdloca(mainItemInChestIndex);
+			c.EmitLdloca(chestStyleIndex);
+			// Modification of the chest settings
+			c.EmitDelegate((int irrelivant, int num, int i, ref ushort chestTileType, ref int mainItemInChest, ref int chestStyle ) =>
+			{
+				int switchIndex = (i % num);
+				if (switchIndex == 2 && confection)
+				{
+					chestTileType = (ushort)ModContent.TileType<ConfectionBiomeChestTile>();
+					chestStyle = 1;
+					mainItemInChest = ModContent.ItemType<PopRocket>();
+				}
+				if (switchIndex == confectionChestGenerationID)
+				{
+					if (confection)
+					{
+						chestStyle = 26;
+						mainItemInChest = ItemID.RainbowGun;
+					}
+					else
+					{
+						chestTileType = (ushort)ModContent.TileType<ConfectionBiomeChestTile>();
+						chestStyle = 1;
+						mainItemInChest = ModContent.ItemType<PopRocket>();
+					}
+				}
+			});
+			// again, emitted to fix any broken IL after hyjacking
+			c.EmitLdloc(chestXIndex);
 		}
 
 		public override void Unload()
@@ -87,14 +164,15 @@ namespace TheConfectionRebirth {
 			On_WorldGen.UpdateWorld_OvergroundTile -= On_WorldGen_UpdateWorld_OvergroundTile;
 			On_WorldGen.UpdateWorld_UndergroundTile -= On_WorldGen_UpdateWorld_UndergroundTile;
 			On_WorldGen.SpreadDesertWalls -= On_WorldGen_SpreadDesertWalls;
-			On_WorldGen.RandPictureTile -= ImpactGeneration;
+			On_DungeonGlobalPaintings.Paintings_RandomDungeonPainting -= NewImpactGen;
 			On_WorldGen.nearPicture2 -= nearImpact2;
 			On_WorldGen.PlaceTile -= placeImpact;
+			IL_DungeonGlobalBiomeChests.BiomeChests -= BiomeChestGen;
 		}
 
 		public override void OnWorldLoad()
 		{
-			confectionorHallow = false;
+			confection = false;
 			confectionBG = 0;
 			confectionTree = 0;
 			confectionUGBG = 0;
@@ -103,7 +181,7 @@ namespace TheConfectionRebirth {
 
 		public override void OnWorldUnload() 
 		{
-			confectionorHallow = false;
+			confection = false;
 			confectionBG = 0;
 			confectionTree = 0;
 			confectionUGBG = 0;
@@ -113,7 +191,7 @@ namespace TheConfectionRebirth {
 		public override void SaveWorldData(TagCompound tag) 
 		{
 			tag["TheConfectionRebirth:confectionTree"] = confectionTree;
-			tag["TheConfectionRebirth:confectionorHallow"] = confectionorHallow;
+			tag["TheConfectionRebirth:confectionorHallow"] = confection;
 			tag["TheConfectionRebirth:confectionBG"] = confectionBG;
 			tag["TheConfectionRebirth:confectionUGBG"] = confectionUGBG;
 			tag["TheConfectionRebirth:confectionUGBGSnow"] = confectionUGBGSnow;
@@ -121,7 +199,7 @@ namespace TheConfectionRebirth {
 
 		public override void SaveWorldHeader(TagCompound tag)
 		{
-			tag["HasConfection"] = confectionorHallow;
+			tag["HasConfection"] = confection;
 		}
 
 		public override void ClearWorld()
@@ -134,7 +212,7 @@ namespace TheConfectionRebirth {
 		public override void LoadWorldData(TagCompound tag)
 		{
 			confectionTree = tag.GetInt("TheConfectionRebirth:confectionTree");
-			confectionorHallow = tag.GetBool("TheConfectionRebirth:confectionorHallow");
+			confection = tag.GetBool("TheConfectionRebirth:confectionorHallow");
 			confectionBG = tag.GetInt("TheConfectionRebirth:confectionBG");
 			confectionUGBG = tag.GetInt("TheConfectionRebirth:confectionUGBG");
 			confectionUGBGSnow = tag.GetInt("TheConfectionRebirth:confectionUGBGSnow");
@@ -186,7 +264,7 @@ namespace TheConfectionRebirth {
 
 								if (dataTag.Get<string>("AltLibrary:WorldHallow") == "TheConfectionRebirth/ConfectionBiome")
 								{ //Look for the correct string that WorldHallow is saved under
-									confectionorHallow = true; //Convert world by giving it the tag
+									confection = true; //Convert world by giving it the tag
 									ModContent.GetInstance<TheConfectionRebirth>().Logger.Debug("Altlib save!, converting world!"); //Announce converting
 								}
 								else
@@ -212,7 +290,7 @@ namespace TheConfectionRebirth {
 
 											if (dataTag2.Get<string>("AltLibrary:WorldHallow") == "TheConfectionRebirth/ConfectionBiome")
 											{ //same as the lines previously when altlib was enabled
-												confectionorHallow = true;
+												confection = true;
 												ModContent.GetInstance<TheConfectionRebirth>().Logger.Debug("Altlib save!, converting world!");
 											}
 											else
@@ -243,7 +321,7 @@ namespace TheConfectionRebirth {
 
 		public override void NetSend(BinaryWriter writer) 
 		{
-			writer.Write(confectionorHallow);
+			writer.Write(confection);
 			writer.Write(tCandy);
 			writer.Write(confectionBG);
 			writer.Write(confectionTree);
@@ -253,7 +331,7 @@ namespace TheConfectionRebirth {
 
 		public override void NetReceive(BinaryReader reader) 
 		{
-			confectionorHallow = reader.ReadBoolean();
+			confection = reader.ReadBoolean();
 			tCandy = reader.ReadByte();
 			confectionBG = reader.ReadInt32();
 			confectionTree = reader.ReadInt32();
@@ -263,7 +341,7 @@ namespace TheConfectionRebirth {
 
 		public override void PreWorldGen() 
 		{
-			confectionorHallow = SelectedHallowOption switch
+			confection = SelectedHallowOption switch
 			{
 				HallowOptions.Random => Main.rand.NextBool(),
 				HallowOptions.Hallow => false,
@@ -285,143 +363,83 @@ namespace TheConfectionRebirth {
 				ConfectionModCalling.SetCoHVariable();
 		}
 
-		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+		public override void ModifyWorldGenTasks(List<GenPass> tasks)
 		{
 			ConfectionModCalling.UpdateFargoBoBW();
-			if (ConfectionModCalling.FargoBoBW || Main.drunkWorld)
-			{
-				int index = tasks.FindIndex(genpass => genpass.Name.Equals("Dungeon"));
-				if (index != -1)
-				{
-					tasks.Insert(index + 1, new PassLegacy("Confection Biome Chest", new WorldGenLegacyMethod(ConfectionChest)));
-				}
-			}
-			else
-			{
-				if (confectionorHallow)
-				{
-					int index2 = tasks.FindIndex(genpass => genpass.Name.Equals("Dungeon"));
-					if (index2 != -1)
-					{
-						tasks.Insert(index2 + 1, new PassLegacy("Confection Biome Chest", new WorldGenLegacyMethod(ConfectionChest)));
-						tasks.Insert(index2 + 2, new PassLegacy("Hallow Chest removal", new WorldGenLegacyMethod(HallowChestRemoval)));
-					}
-				}
-			}
+			// Old chest gen used to be here
 		}
 
 		public override void ModifyHardmodeTasks(List<GenPass> list)
 		{
 			ConfectionModCalling.UpdateFargoBoBW();
-			if (confectionorHallow || ConfectionModCalling.FargoBoBW || Main.drunkWorld)
-			{
-				int index4 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Good Remix"));
-				if (index4 != -1)
-				{
-					list.Insert(index4 + 1, new PassLegacy("Hardmode Good Remix", new WorldGenLegacyMethod(ConfectionRemix))); //Usure if finished
-					if (confectionorHallow && !(Main.drunkWorld || ConfectionModCalling.FargoBoBW))
-						list.RemoveAt(index4);
-				}
-			}
-			if (ConfectionModCalling.FargoBoBW || Main.drunkWorld)
-			{
-				int index2 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Good"));
-				if (index2 != -1)
-				{
-					list.Insert(index2 + 1, new PassLegacy("Hardmode Good", new WorldGenLegacyMethod(ConfectionDrunkInner)));
-					list.RemoveAt(index2);
-				}
-				int index3 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Evil"));
-				if (index3 != -1)
-				{
-					list.Insert(index3 + 1, new PassLegacy("Hardmode Evil", new WorldGenLegacyMethod(ConfectionDrunkOuter)));
-					list.RemoveAt(index3);
-				}
-			}
-			int index = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Walls"));
-			if (index != -1)
-			{
-				list.Insert(index + 1, new PassLegacy("Confection Walls", new WorldGenLegacyMethod(ConfectionWalls)));
-			}
-			if (confectionorHallow || ((Main.drunkWorld || ConfectionModCalling.FargoBoBW) && WorldGen.genRand.NextBool(2)))
-			{
-				int index5 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Announcement"));
-				if (index5 != -1)
-				{
-					list.Insert(index5 + 1, new PassLegacy("Hardmode Announcement", new WorldGenLegacyMethod(AnnounceConfection)));
-					list.RemoveAt(index5);
-				}
-			}
-		}
 
-		#region BiomeChest
-		private static void ConfectionChest(GenerationProgress progres, GameConfiguration configurations)
-		{
-			for (int num79 = 0; num79 < 1; num79++)
-			{
-				bool flag5 = false;
-				while (!flag5)
-				{
-					int num80 = WorldGen.genRand.Next(GenVars.dMinX, GenVars.dMaxX);
-					int num81 = WorldGen.genRand.Next((int)Main.worldSurface, GenVars.dMaxY);
-					if (!Main.wallDungeon[Main.tile[num80, num81].WallType] || Main.tile[num80, num81].HasTile)
-					{
-						continue;
-					}
-					ushort chestTileType = (ushort)ModContent.TileType<Tiles.ConfectionBiomeChestTile>();
-					int contain = 0;
-					int style2 = 0;
-					if (num79 == 0)
-					{
-						style2 = 1;
-						contain = ModContent.ItemType<Items.Weapons.PopRocket>();
-					}
-					flag5 = WorldGen.AddBuriedChest(num80, num81, contain, notNearOtherChests: false, style2, trySlope: false, chestTileType);
-				}
-			}
-		}
+			// Do note, this does not include confection development
+			// This is handled in a seperate edit that directly injects code into the main hardmode sprite generator (GERunner)
 
-		private static void HallowChestRemoval(GenerationProgress progres, GameConfiguration configurations)
-		{
-			if (!Main.drunkWorld)
+			if (!Main.dualDungeonsSeed)
 			{
-				for (int index = 0; index < Main.maxChests; index++)
+				// Remix
+				if (confection || ConfectionModCalling.FargoBoBW || Main.drunkWorld)
 				{
-					if (Main.chest[index] != null)
+					int index4 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Good Remix"));
+					if (index4 != -1)
 					{
-						int X = Main.chest[index].x;
-						int Y = Main.chest[index].y;
-						if (Main.tile[X, Y].TileType == TileID.Containers && Main.wallDungeon[Main.tile[X, Y].WallType] && (Main.tile[X, Y].TileFrameX == 26 * (18 * 2) || Main.tile[X, Y].TileFrameX == 26.5 * (18 * 2)))
-						{
-							Chest.DestroyChestDirect(X, Y, index);
-							WorldGen.KillTile(X, Y, false, false, true);
-						}
+						list.Insert(index4 + 1, new PassLegacy("Hardmode Good Remix", new WorldGenLegacyMethod(ConfectionRemix)));
+						if (confection && !(Main.drunkWorld || ConfectionModCalling.FargoBoBW))
+							list.RemoveAt(index4);
+					}
+				}
+				// Drunkworld 
+				if (ConfectionModCalling.FargoBoBW || Main.drunkWorld)
+				{
+					int index2 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Good"));
+					if (index2 != -1)
+					{
+						list.Insert(index2 + 1, new PassLegacy("Hardmode Good", new WorldGenLegacyMethod(ConfectionDrunkInner)));
+						list.RemoveAt(index2);
+					}
+					int index3 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Evil"));
+					if (index3 != -1)
+					{
+						list.Insert(index3 + 1, new PassLegacy("Hardmode Evil", new WorldGenLegacyMethod(ConfectionDrunkOuter)));
+						list.RemoveAt(index3);
+					}
+				}
+				// Walls
+				int index = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Walls"));
+				if (index != -1)
+				{
+					list.Insert(index + 1, new PassLegacy("Confection Walls", new WorldGenLegacyMethod(ConfectionWalls)));
+				}
+				// Announcement
+				if (confection || ((Main.drunkWorld || ConfectionModCalling.FargoBoBW) && WorldGen.genRand.NextBool(2)))
+				{
+					int index5 = list.FindIndex(genpass => genpass.Name.Equals("Hardmode Announcement"));
+					if (index5 != -1)
+					{
+						list.Insert(index5 + 1, new PassLegacy("Hardmode Announcement", new WorldGenLegacyMethod(AnnounceConfection)));
+						list.RemoveAt(index5);
 					}
 				}
 			}
 		}
-		#endregion
 
 		#region DrunkWorldgen
 		public static void HardmodeCalulations(out double num, out double num2, out int num3, out int num4, out int num5, out int num6)
 		{
-			if (Main.rand == null)
-			{
-				Main.rand = new UnifiedRandom((int)DateTime.Now.Ticks);
-			}
 			num = (double)WorldGen.genRand.Next(300, 400) * 0.001;
 			num2 = (double)WorldGen.genRand.Next(200, 300) * 0.001;
-			num3 = (int)((double)(Main.maxTilesX) * num);
-			num4 = (int)((double)(Main.maxTilesX) * (1.0 - num));
+			num3 = (int)((double)Main.maxTilesX * num);
+			num4 = (int)((double)Main.maxTilesX * (1.0 - num));
 			num5 = 1;
-			if (GenVars.dungeonX > Main.maxTilesX / 2)
+			if (WorldGen.genRand.Next(2) == 0)
 			{
-				num4 = (int)((double)(Main.maxTilesX) * num);
-				num3 = (int)((double)(Main.maxTilesX) * (1.0 - num));
+				num4 = (int)((double)Main.maxTilesX * num);
+				num3 = (int)((double)Main.maxTilesX * (1.0 - num));
 				num5 = -1;
 			}
 			num6 = 1;
-			if (GenVars.dungeonX > Main.maxTilesX / 2)
+			if (Main.dungeonX < Main.maxTilesX / 2)
 			{
 				num6 = -1;
 			}
@@ -451,8 +469,8 @@ namespace TheConfectionRebirth {
 			HardmodeCalulations(out double num, out double num2, out int num3, out int num4, out int num5, out int num6);
 			if (!Main.remixWorld)
 			{
-				WorldGen.GERunner(num3, 0, 3 * num5, 5.0);
 				WorldGen.GERunner(num4, 0, 3 * -num5, 5.0, good: false);
+				WorldGen.GERunner(num3, 0, 3 * num5, 5.0);
 			}
 		}
 
@@ -461,9 +479,9 @@ namespace TheConfectionRebirth {
 			HardmodeCalulations(out double num, out double num2, out int num3, out int num4, out int num5, out int num6);
 			if (!Main.remixWorld)
 			{
-				confectionorHallow = !confectionorHallow;
+				confection = !confection;
 				WorldGen.GERunner(num4, 0, 3 * num5, 5.0);
-				confectionorHallow = !confectionorHallow;
+				confection = !confection;
 
 				WorldGen.crimson = !WorldGen.crimson;
 				WorldGen.GERunner(num3, 0, 3 * -num5, 5.0, good: false);
@@ -475,13 +493,7 @@ namespace TheConfectionRebirth {
 		#region ConfectionRemixWorldgen
 		private static void ConfectionRemix(GenerationProgress progres, GameConfiguration configurations)
 		{
-			WorldGen.IsGeneratingHardMode = true;
-			WorldGen.TryProtectingSpawnedItems();
-			if (Main.rand == null)
-			{
-				Main.rand = new UnifiedRandom((int)DateTime.Now.Ticks);
-			}
-			bool flag = (Main.drunkWorld || ConfectionModCalling.FargoBoBW) ? GenVars.dungeonX > Main.maxTilesX / 2 : GenVars.dungeonX < Main.maxTilesX / 2;
+			bool flag = (Main.drunkWorld || ConfectionModCalling.FargoBoBW) ? Main.dungeonX > Main.maxTilesX / 2 : Main.dungeonX < Main.maxTilesX / 2;
 			if (Main.remixWorld)
 			{
 				int num7 = Main.maxTilesX / 7;
@@ -494,17 +506,11 @@ namespace TheConfectionRebirth {
 						{
 							if (i > Main.maxTilesX - num7)
 							{
-								if (ConfectionModCalling.AltLibrary == null)
-									WorldGen.Convert(i, j, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 1, true, true);
-								else 
-									ConfectionModCalling.ConfectionConvert(i, j, 1);
+								ConfConvert(i, j);
 							}
 							else if (TileID.Sets.Crimson[Main.tile[i, j].TileType] || TileID.Sets.Corrupt[Main.tile[i, j].TileType])
 							{
-								if (ConfectionModCalling.AltLibrary == null)
-									WorldGen.Convert(i, j, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 1, true, true);
-								else
-									ConfectionModCalling.ConfectionConvert(i, j, 1);
+								ConfConvert(i, j);
 							}
 						}
 					}
@@ -517,65 +523,24 @@ namespace TheConfectionRebirth {
 						{
 							if (k < num7)
 							{
-								if (ConfectionModCalling.AltLibrary == null)
-									WorldGen.Convert(k, l, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 1, true, true);
-								else
-									ConfectionModCalling.ConfectionConvert(k, l, 1);
+								ConfConvert(k, l);
 							}
 							else if (TileID.Sets.Crimson[Main.tile[k, l].TileType] || TileID.Sets.Corrupt[Main.tile[k, l].TileType])
 							{
-								if (ConfectionModCalling.AltLibrary == null)
-									WorldGen.Convert(k, l, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 1, true, true);
-								else
-									ConfectionModCalling.ConfectionConvert(k, l, 1);
+								ConfConvert(k, l);
 							}
 						}
 					}
 				}
 			}
-			double num9 = (double)Main.maxTilesX / 4200.0;
-			int num10 = (int)(25.0 * num9);
-			ShapeData shapeData = new ShapeData();
-			int num11 = 0;
-			while (num10 > 0)
-			{
-				if (++num11 % 15000 == 0)
-				{
-					num10--;
-				}
-				Point point = WorldGen.RandomWorldPoint((int)Main.worldSurface - 100, 1, 190, 1);
-				Tile tile = Main.tile[point.X, point.Y];
-				Tile tile2 = Main.tile[point.X, point.Y - 1];
-				ushort num12 = 0;
-				if (TileID.Sets.Crimson[tile.TileType])
-				{
-					num12 = (ushort)(192 + WorldGen.genRand.Next(4));
-				}
-				else if (TileID.Sets.Corrupt[tile.TileType])
-				{
-					num12 = (ushort)(188 + WorldGen.genRand.Next(4));
-				}
-				else if (TileID.Sets.Hallow[tile.TileType])
-				{
-					num12 = (ushort)(200 + WorldGen.genRand.Next(4));
-				}
-				if (tile.HasTile && num12 != 0 && !tile2.HasTile)
-				{
-					bool flag2 = WorldUtils.Gen(new Point(point.X, point.Y - 1), new ShapeFloodFill(1000), Actions.Chain(new Modifiers.IsNotSolid(), new Modifiers.OnlyWalls(0, 54, 55, 56, 57, 58, 59, 61, 185, 212, 213, 214, 215, 2, 196, 197, 198, 199, 15, 40, 71, 64, 204, 205, 206, 207, 208, 209, 210, 211, 71), new Actions.Blank().Output(shapeData)));
-					if (shapeData.Count > 50 && flag2)
-					{
-						WorldUtils.Gen(new Point(point.X, point.Y), new ModShapes.OuterOutline(shapeData, useDiagonals: true, useInterior: true), new Actions.PlaceWall(num12));
-						num10--;
-					}
-					shapeData.Clear();
-				}
-			}
-			if (Main.netMode == 2)
-			{
-				Netplay.ResetSections();
-			}
-			WorldGen.UndoSpawnedItemProtection();
-			WorldGen.IsGeneratingHardMode = false;
+		}
+
+		private static void ConfConvert(int i, int j)
+		{
+			if (ConfectionModCalling.AltLibrary == null)
+				WorldGen.Convert(i, j, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 1, true, true);
+			else
+				ConfectionModCalling.ConfectionConvert(i, j, 1);
 		}
 		#endregion
 
@@ -896,7 +861,7 @@ namespace TheConfectionRebirth {
 		#region GERunner Edits and other
 		private void GERunnerEditer(On_WorldGen.orig_GERunner orig, int i, int j, double speedX, double speedY, bool good)
 		{
-			if (good && confectionorHallow)
+			if (good && confection)
 			{
 				ConfectGERunner(i, j, speedX, speedY, good);
 				return;
@@ -1135,7 +1100,7 @@ namespace TheConfectionRebirth {
 		#region ConfectionSkyIslands
 		private void On_WorldGen_ConvertSkyIslands(On_WorldGen.orig_ConvertSkyIslands orig, int convertType, bool growTrees)
 		{
-			if (confectionorHallow)
+			if (confection)
 			{
 				int num = 0;
 				for (int i = 20; (double)i < Main.worldSurface; i++)
@@ -1239,7 +1204,7 @@ namespace TheConfectionRebirth {
 							}
 							if (tile.IsActuated)
 							{
-								color = ActColor(color, tile);
+								color = tile.actColor(color);
 							}
 							if (tile.IsHalfBlock)
 							{
@@ -1292,21 +1257,8 @@ namespace TheConfectionRebirth {
 		}
 		#endregion
 
-		#region Actuation Color
-		//For some reason tml privates Tile.actColor and due to the size is much easier to copy the code and put it into a public static method
-		public static Color ActColor(Color oldColor, Tile tile)
-		{
-			if (!tile.IsActuated)
-			{
-				return oldColor;
-			}
-			double num = 0.4;
-			return new Color((int)(byte)(num * (double)(int)oldColor.R), (int)(byte)(num * (double)(int)oldColor.G), (int)(byte)(num * (double)(int)oldColor.B), (int)oldColor.A);
-		}
-		#endregion
-
 		#region Impact painting Generation
-		private PaintingEntry ImpactGeneration(On_WorldGen.orig_RandPictureTile orig)
+		private PaintingEntry NewImpactGen(On_DungeonGlobalPaintings.orig_Paintings_RandomDungeonPainting orig)
 		{
 			PaintingEntry entryChosenVanilla = orig.Invoke();
 			if (entryChosenVanilla.tileType == TileID.Painting6X4 && entryChosenVanilla.style == 6 && WorldGen.genRand.NextBool(2))
@@ -1430,15 +1382,15 @@ namespace TheConfectionRebirth {
 			}
 		}
 
-		private void On_WorldGen_UpdateWorld_OvergroundTile(On_WorldGen.orig_UpdateWorld_OvergroundTile orig, int i, int j, bool checkNPCSpawns, int wallDist)
+		private void On_WorldGen_UpdateWorld_OvergroundTile(On_WorldGen.orig_UpdateWorld_OvergroundTile orig, int i, int j, int wallDist)
 		{
-			orig.Invoke(i, j, checkNPCSpawns, wallDist);
+			orig.Invoke(i, j, wallDist);
 			WallSpread(i, j, wallDist);
 		}
 
-		private void On_WorldGen_UpdateWorld_UndergroundTile(On_WorldGen.orig_UpdateWorld_UndergroundTile orig, int i, int j, bool checkNPCSpawns, int wallDist)
+		private void On_WorldGen_UpdateWorld_UndergroundTile(On_WorldGen.orig_UpdateWorld_UndergroundTile orig, int i, int j, int wallDist)
 		{
-			orig.Invoke(i, j, checkNPCSpawns, wallDist);
+			orig.Invoke(i, j, wallDist);
 			WallSpread(i, j, wallDist);
 		}
 

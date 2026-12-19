@@ -33,6 +33,8 @@ namespace TheConfectionRebirth
 			_addFindDecraftAmount = typeof(Item).GetMethod("FindDecraftAmount", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
 
 			_addDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
+
+			_addActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic);
 		}
 
 		public static void Unload() {
@@ -52,6 +54,7 @@ namespace TheConfectionRebirth
 			_addColorOfSurfaceBackgroundsModified = null;
 			_addGetShimmerEquivalentType = null;
 			_addFindDecraftAmount = null;
+			_addActColor = null;
 		}
 
 		public static FieldInfo _addSpecialPointSpecialPositions;
@@ -76,6 +79,8 @@ namespace TheConfectionRebirth
 		public static MethodInfo _addFindDecraftAmount;
 
 		public static MethodInfo _addDamage_GetHitbox;
+
+		public static MethodInfo _addActColor;
 
 		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
@@ -280,6 +285,15 @@ namespace TheConfectionRebirth
 				return (Rectangle)_addDamage_GetHitbox.Invoke(self, []);
 			}
 			return Rectangle.Empty;
+		}
+
+		public static Color actColor(this Tile tile, Color oldColor)
+		{
+			if (_addActColor != null)
+			{
+				return (Color)_addActColor.Invoke(tile, [oldColor]);
+			}
+			return Color.White;
 		}
 	}
 }
