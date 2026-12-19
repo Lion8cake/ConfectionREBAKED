@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Armor.BirthdayOutfit
 
         public override void SetDefaults()
         {
-            Item.width = 28;
-            Item.height = 18;
             Item.vanity = true;
             Item.rare = ItemRarityID.Blue;
         }

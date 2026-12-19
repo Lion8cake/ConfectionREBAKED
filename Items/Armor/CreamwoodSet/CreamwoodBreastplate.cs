@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Armor.CreamwoodSet
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.rare = ItemRarityID.White;
             Item.defense = 3;
         }

@@ -15,25 +15,19 @@ namespace TheConfectionRebirth.Items.Armor.NeapoliniteSet
 		public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
+			AddArmorSet<NeapoliniteHelmet, NeapoliniteConeMail, NeapoliniteGreaves>(this.GetLocalization("SetBonus"), PrimaryPart: ArmorSetBonus.PartType.Head);
+		}
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.value = 10000;
             Item.rare = ItemRarityID.LightRed;
             Item.defense = 6;
         }
 
-        public override bool IsArmorSet(Item head, Item body, Item legs)
+        public override void UpdateArmorSet(Player player, ArmorSetBonus armorSetBonus)
         {
-            return body.type == ModContent.ItemType<NeapoliniteConeMail>() && legs.type == ModContent.ItemType<NeapoliniteGreaves>();
-        }
-
-        public override void UpdateArmorSet(Player player)
-        {
-            player.setBonus = Language.GetTextValue("Mods.TheConfectionRebirth.SetBonus.NeapoliniteHelmet");
             player.GetModPlayer<ConfectionPlayer>().neapoliniteRanger = true;
 		}
 

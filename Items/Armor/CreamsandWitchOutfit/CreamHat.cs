@@ -14,8 +14,6 @@ namespace TheConfectionRebirth.Items.Armor.CreamsandWitchOutfit
 
 		public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.rare = ItemRarityID.Pink;
             Item.vanity = true;
         }

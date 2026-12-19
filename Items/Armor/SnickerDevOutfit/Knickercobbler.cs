@@ -17,8 +17,6 @@ namespace TheConfectionRebirth.Items.Armor.SnickerDevOutfit
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.vanity = true;
             Item.rare = ItemRarityID.Cyan;
         }

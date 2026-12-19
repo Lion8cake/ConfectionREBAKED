@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using ReLogic.Utilities;
 using System;
@@ -92,17 +93,16 @@ namespace TheConfectionRebirth {
 			int mainItemInChestIndex = -1;
 			int chestStyleIndex = -1;
 
-			// TODO: check drunk world generation works for the confection chest
-			// |   may not work, im not sure.
-			// v
- 			int confectionChestGenerationID = -1; // Gets the current num as of the loading of the confection, and uses it as the index to generate confection chests
+			VariableDefinition confectionChestGenerationID = new(il.Import(typeof(int)));
+			il.Body.Variables.Add(confectionChestGenerationID);
 
 			//Goto the middle of "num2 = num;" and hyjack the statement to modify "num" with extra chests that need to be generated
 			c.GotoNext(MoveType.After, i => i.MatchLdcI4(6), i => i.MatchStloc(out uniqueChestCountIndex), i => i.MatchLdloc(uniqueChestCountIndex));
 			// Take in the num and modify the num value before fixing the hyjacked statement
-			c.EmitDelegate((int num) =>
+			c.EmitLdloca(confectionChestGenerationID);
+			c.EmitDelegate((int num, ref int confChestGenID) =>
 			{
-				confectionChestGenerationID = num;
+				confChestGenID = num; // Saves the current num to use for when checking if the chest is the confection chest
 				if (Main.drunkWorld)
 					return num + 1;
 				return num;
@@ -124,8 +124,9 @@ namespace TheConfectionRebirth {
 			c.EmitLdloca(chestTileTypeIndex);
 			c.EmitLdloca(mainItemInChestIndex);
 			c.EmitLdloca(chestStyleIndex);
+			c.EmitLdloc(confectionChestGenerationID);
 			// Modification of the chest settings
-			c.EmitDelegate((int irrelivant, int num, int i, ref ushort chestTileType, ref int mainItemInChest, ref int chestStyle ) =>
+			c.EmitDelegate((int irrelivant, int num, int i, ref ushort chestTileType, ref int mainItemInChest, ref int chestStyle, int confChestGenID) =>
 			{
 				int switchIndex = (i % num);
 				if (switchIndex == 2 && confection)
@@ -134,7 +135,7 @@ namespace TheConfectionRebirth {
 					chestStyle = 1;
 					mainItemInChest = ModContent.ItemType<PopRocket>();
 				}
-				if (switchIndex == confectionChestGenerationID)
+				if (switchIndex == confChestGenID)
 				{
 					if (confection)
 					{

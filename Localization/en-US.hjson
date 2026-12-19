@@ -18,36 +18,6 @@ Mods: {
 			Impersonate: "'Great for impersonating Confection Creators'"
 		}
 
-		SetBonus: {
-			CreamwoodHelmet: 1 defense
-			NeapoliniteMask:
-				'''
-				Every 80 damage dealt will increase critical strike chance by 2% for 5 seconds, 
-				once 10% critical strike chance has been reached defense is ignored when hitting 
-				a critical strike for 5 seconds.
-				'''
-			NeapoliniteHelmet:
-				'''
-				For every 10mph you go, damage is increased by 4% and critical strike chance
-				is increased by 2% which will last for 5 seconds.
-				This stacks up to 5 times.
-				'''
-			NeapoliniteHeadgear:
-				'''
-				For every 25 mana regenerated in 3 seconds a strawberry is summoned every second
-				for 5 seconds. These strawberries home in on enemies and damage for half of the
-				held item's damage.
-				Caps at 5 strawberries.
-				'''
-			NeapoliniteHat:
-				'''
-				Every 8 seconds without being hit a passive buff is given to the player capping at
-				5 strength. The first level will spawn a Swirl Minion that will clone one of the 
-				already spawned minions, the other 4 levels will both have one Swirl Minion and passive
-				increases to both whips and summons.
-				'''
-		}
-
 		Bestiary: {
 			Birdnana: A creature disguised as a bird or banana to blend in with its surroundings. Is it a bird, or is it a banana?
 			CherryBug: A bug known for its distinguished cherry taste. Often used as food flavorings.
@@ -730,16 +700,19 @@ Mods: {
 			AncientNeapoliniteHat: {
 				DisplayName: Ancient Neapolinite Hat
 				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHat.Tooltip}"
+				SetBonus: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHat.SetBonus}"
 			}
 
 			AncientNeapoliniteHeadgear: {
 				DisplayName: Ancient Neapolinite Headgear
 				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHeadgear.Tooltip}"
+				SetBonus: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHeadgear.SetBonus}"
 			}
 
 			AncientNeapoliniteHelmet: {
 				DisplayName: Ancient Neapolinite Helmet
 				Tooltip: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHelmet.Tooltip}"
+				SetBonus: "{$Mods.TheConfectionRebirth.Items.NeapoliniteHelmet.SetBonus}"
 			}
 
 			NeapoliniteConeMail: {
@@ -767,6 +740,13 @@ Mods: {
 					Increases summon damage by 8%
 					Increases your max number of minions by 3
 					'''
+				SetBonus:
+					'''
+					Every 8 seconds without being hit a passive buff is given to the player capping at
+					5 strength. The first level will spawn a Swirl Minion that will clone one of the 
+					already spawned minions, the other 4 levels will both have one Swirl Minion and passive
+					increases to both whips and summons.
+					'''
 			}
 
 			NeapoliniteHeadgear: {
@@ -775,6 +755,13 @@ Mods: {
 					'''
 					6% increased magic damage
 					Increases maximum mana by 80
+					'''
+				SetBonus: 
+					'''
+					For every 25 mana regenerated in 3 seconds a strawberry is summoned every second
+					for 5 seconds. These strawberries home in on enemies and damage for half of the
+					held item's damage.
+					Caps at 5 strawberries.
 					'''
 			}
 
@@ -785,6 +772,12 @@ Mods: {
 					10% increased ranged damage
 					4% increased ranged critical strike chance
 					'''
+				SetBonus:
+					'''
+					For every 10mph you go, damage is increased by 4% and critical strike chance
+					is increased by 2% which will last for 5 seconds.
+					This stacks up to 5 times.
+					'''
 			}
 
 			NeapoliniteMask: {
@@ -793,6 +786,12 @@ Mods: {
 					'''
 					7% increased melee damage 
 					Increases melee speed by 5%
+					'''
+				SetBonus:
+					'''
+					Every 80 damage dealt will increase critical strike chance by 2% for 5 seconds, 
+					once 10% critical strike chance has been reached defense is ignored when hitting 
+					a critical strike for 5 seconds.
 					'''
 			}
 
@@ -909,6 +908,7 @@ Mods: {
 			CreamwoodHelmet: {
 				DisplayName: Creamwood Helmet
 				Tooltip: ""
+				SetBonus: 1 defense
 			}
 
 			CreamwoodBow: {

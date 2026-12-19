@@ -14,7 +14,7 @@ namespace TheConfectionRebirth.Items.Armor.CreamwoodSet
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
 
-            AddArmorSet<CreamwoodHelmet, CreamwoodBreastplate, CreamwoodGreaves>(this.GetLocalization("SetBonus"), PrimaryPart: ArmorSetBonus.PartType.Head);
+            AddArmorSet<CreamwoodHelmet, CreamwoodBreastplate, CreamwoodGreaves>(this.GetLocalization("SetBonus"));
         }
 
         public override void SetDefaults()

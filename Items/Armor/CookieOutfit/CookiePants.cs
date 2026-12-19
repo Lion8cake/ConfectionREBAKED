@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Armor.CookieOutfit
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.vanity = true;
             Item.rare = ItemRarityID.Blue;
         }

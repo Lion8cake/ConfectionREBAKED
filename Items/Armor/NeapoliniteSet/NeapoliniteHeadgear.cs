@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.Localization;
@@ -12,24 +13,19 @@ namespace TheConfectionRebirth.Items.Armor.NeapoliniteSet
         public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
+			AddArmorSet<NeapoliniteHeadgear, NeapoliniteConeMail, NeapoliniteGreaves>(this.GetLocalization("SetBonus"), PrimaryPart: ArmorSetBonus.PartType.Head);
+		}
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.value = 10000;
             Item.rare = ItemRarityID.LightRed;
             Item.defense = 4;
         }
-        public override bool IsArmorSet(Item head, Item body, Item legs)
-        {
-            return body.type == ModContent.ItemType<NeapoliniteConeMail>() && legs.type == ModContent.ItemType<NeapoliniteGreaves>();
-        }
 
-        public override void UpdateArmorSet(Player player)
-        {
-            player.setBonus = Language.GetTextValue("Mods.TheConfectionRebirth.SetBonus.NeapoliniteHeadgear");
+		public override void UpdateArmorSet(Player player, ArmorSetBonus armorSetBonus)
+		{
 			player.GetModPlayer<ConfectionPlayer>().neapoliniteMage = true;
 		}
 

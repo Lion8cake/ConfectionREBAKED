@@ -3,8 +3,6 @@ using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Achievements;
-using TheConfectionRebirth.Items.Armor.NeapoliniteSet;
-using TheConfectionRebirth.ModSupport;
 
 namespace TheConfectionRebirth.Items.Armor.BirthdayOutfit
 {
@@ -13,8 +11,6 @@ namespace TheConfectionRebirth.Items.Armor.BirthdayOutfit
     {
         public override void SetDefaults()
         {
-            Item.width = 22;
-            Item.height = 20;
             Item.rare = ItemRarityID.Blue;
             Item.vanity = true;
         }

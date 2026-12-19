@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Armor.GummyOutfit
 
         public override void SetDefaults()
         {
-            Item.width = 34;
-            Item.height = 20;
             Item.vanity = true;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(silver: 40);

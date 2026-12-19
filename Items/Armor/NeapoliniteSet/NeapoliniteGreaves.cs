@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Armor.NeapoliniteSet
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.value = 10000;
             Item.rare = ItemRarityID.LightRed;
             Item.defense = 8;
