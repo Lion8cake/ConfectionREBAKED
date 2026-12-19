@@ -25,15 +25,13 @@ namespace TheConfectionRebirth.Items
 
         public override void SetDefaults()
         {
-            Item.width = 18;
-            Item.height = 18;
             Item.value = Item.sellPrice(silver: 2);
             Item.rare = ItemRarityID.Orange;
             Item.maxStack = 9999;
         }
 
-		public override void PostUpdate() {
-			Lighting.AddLight(Item.Center, new Vector3(2.39f, 1.64f, 0.05f) * 0.22f * Main.essScale);
+		public override void PostUpdate(WorldItem item) {
+			Lighting.AddLight(item.Center, new Vector3(2.39f, 1.64f, 0.05f) * 0.22f * Main.essScale);
 		}
 
 		public override Color? GetAlpha(Color lightColor)

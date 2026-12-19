@@ -242,6 +242,12 @@ namespace TheConfectionRebirth
 			recipe6.AddTile(TileID.CookingPots);
 			recipe6.SortAfterFirstRecipesOf(ItemID.SeafoodDinner);
 			recipe6.Register();
+
+			Recipe recipe9 = Recipe.Create(ItemID.FroggleBunwich);
+			recipe9.AddIngredient(ModContent.ItemType<ChocolateFrog>(), 2);
+			recipe9.AddTile(TileID.CookingPots);
+			recipe9.SortAfterFirstRecipesOf(ItemID.FroggleBunwich);
+			recipe9.Register();
 			#endregion
 
 			//Confection Recipes

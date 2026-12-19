@@ -17,8 +17,6 @@ namespace TheConfectionRebirth.Items
 		public override void SetDefaults() {
 			Item.channel = true;
 			Item.useStyle = ItemUseStyleID.Shoot;
-			Item.width = 20;
-			Item.height = 24;
 			Item.UseSound = null;
 			Item.useAnimation = 12;
 			Item.useTime = 12;
@@ -28,10 +26,13 @@ namespace TheConfectionRebirth.Items
 			Item.buffType = ModContent.BuffType<Buffs.BirdnanaLightPetBuff>();
 		}
 
-		public override void UseStyle(Player player, Rectangle heldItemFrame) {
-			if (player.whoAmI == Main.myPlayer && player.itemTime == 0) {
+		public override bool? UseItem(Player player)
+		{
+			if (player.whoAmI == Main.myPlayer)
+			{
 				player.AddBuff(Item.buffType, 3600);
 			}
+			return true;
 		}
 
 		public override void UseAnimation(Player player) {

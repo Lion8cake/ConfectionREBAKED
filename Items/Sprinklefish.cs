@@ -9,19 +9,14 @@ namespace TheConfectionRebirth.Items
 	{
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 1;
+			
+			ItemID.Sets.CanBePlacedOnWeaponRacks[Type] = true;
+			ItemID.Sets.IsQuestFish[Type] = true;
 		}
 
-		public override void SetDefaults() {
-			Item.questItem = true;
-			Item.maxStack = 1;
-			Item.width = 26;
-			Item.height = 26;
-			Item.uniqueStack = true;
-			Item.rare = ItemRarityID.Quest;
-		}
-
-		public override bool IsQuestFish() {
-			return true;
+		public override void SetDefaults()
+		{
+			Item.DefaultToQuestFish();
 		}
 
 		public override bool IsAnglerQuestAvailable() {

@@ -15,6 +15,7 @@ namespace TheConfectionRebirth.Items
 	{
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 5;
+			ItemID.Sets.PlaceTileOnAltUse[Type] = true;
 		}
 
 		public override void SetDefaults() {
@@ -25,18 +26,9 @@ namespace TheConfectionRebirth.Items
 			Item.useTime = 10;
 			Item.maxStack = 9999;
 			Item.consumable = true;
-			Item.width = 12;
-			Item.height = 12;
 			Item.noUseGraphic = true;
 			Item.makeNPC = ModContent.NPCType<NPCs.ChocolateFrog>();
 			Item.value = Item.sellPrice(0, 0, 10);
-		}
-
-		public override void AddRecipes() {
-			Recipe.Create(ItemID.FroggleBunwich)
-			   .AddIngredient(this, 2)
-			   .AddTile(TileID.CookingPots)
-			   .Register();
 		}
 	}
 }

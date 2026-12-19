@@ -20,8 +20,6 @@ namespace TheConfectionRebirth.Items
 			Item.shoot = ModContent.ProjectileType<Projectiles.SugarPowder>();
             Item.useStyle = 1;
             Item.shootSpeed = 4f;
-            Item.width = 16;
-            Item.height = 24;
             Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true;
             Item.UseSound = SoundID.Item1;

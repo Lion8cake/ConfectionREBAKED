@@ -79,7 +79,7 @@ namespace TheConfectionRebirth.Items
 
 		public override bool IsAnglerQuestAvailable(int type)
 		{
-			if (ConfectionWorldGeneration.confectionorHallow)
+			if (ConfectionWorldGeneration.confection)
 			{
 				if (type == ItemID.UnicornFish)
 				{

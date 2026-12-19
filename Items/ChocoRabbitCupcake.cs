@@ -12,7 +12,10 @@ namespace TheConfectionRebirth.Items
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 5;
 
-			Main.RegisterItemAnimation(Type, new DrawAnimationVertical(int.MaxValue, 3));
+			Main.RegisterItemAnimation(Type, new DrawAnimationVertical(-1, 3)
+			{
+				NotActuallyAnimating = true
+			});
 
 			ItemID.Sets.FoodParticleColors[Item.type] = new Color[3] {
 				new Color(153, 96, 62),

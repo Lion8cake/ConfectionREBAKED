@@ -9,15 +9,11 @@ namespace TheConfectionRebirth.Items
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Pixie Stick");
-            // Tooltip.SetDefault("Summons a Pixie Stick to ride on");
             Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 30;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Swing;

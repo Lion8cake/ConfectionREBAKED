@@ -10,18 +10,21 @@ namespace TheConfectionRebirth.Items
 	{
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 3;
-			ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
+			ItemID.Sets.SortingPriorityMiscImportants[Type] = 12;
 		}
 
 		public override void SetDefaults() {
-			Item.width = 20;
-			Item.height = 20;
-			Item.maxStack = 9999;
+			Item.maxStack = Item.CommonMaxStack;
 			Item.rare = ItemRarityID.LightPurple;
 			Item.useAnimation = 30;
 			Item.useTime = 30;
 			Item.useStyle = ItemUseStyleID.HoldUp;
 			Item.consumable = true;
+		}
+
+		public override void ModifyResearchSorting(ref ContentSamples.CreativeHelper.ItemGroup itemGroup)
+		{
+			itemGroup = ContentSamples.CreativeHelper.ItemGroup.BossSpawners;
 		}
 
 		public override bool CanUseItem(Player player) {

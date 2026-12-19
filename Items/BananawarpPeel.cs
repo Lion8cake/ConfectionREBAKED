@@ -14,8 +14,6 @@ namespace TheConfectionRebirth.Items
 	
 		public override void SetDefaults()
 		{
-			Item.width = 14;
-			Item.height = 20;
 			Item.consumable = true;
 			Item.useStyle = 1;
 			Item.rare = ItemRarityID.Orange;

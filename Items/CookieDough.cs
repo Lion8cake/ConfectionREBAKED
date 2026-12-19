@@ -13,8 +13,6 @@ namespace TheConfectionRebirth.Items
 
         public override void SetDefaults()
         {
-            Item.width = 10;
-            Item.height = 12;
             Item.value = 15000;
             Item.rare = ItemRarityID.Blue;
             Item.maxStack = Item.CommonMaxStack;

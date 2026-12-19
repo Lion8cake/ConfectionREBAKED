@@ -22,8 +22,6 @@ namespace TheConfectionRebirth.Items
 			Item.useStyle = ItemUseStyleID.Shoot;
 			Item.useAnimation = 12;
 			Item.useTime = 12;
-			Item.width = 20;
-			Item.height = 24;
 			Item.autoReuse = true;
 			Item.noMelee = true;
 			Item.value = 10000;

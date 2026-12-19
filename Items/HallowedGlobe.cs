@@ -19,8 +19,6 @@ namespace TheConfectionRebirth.Items
 			Item.shootSpeed = 8f;
 			Item.rare = ItemRarityID.Green;
 			Item.shoot = ModContent.ProjectileType<Projectiles.HallowedGlobe>();
-			Item.width = 18;
-			Item.height = 18;
 			Item.maxStack = 9999;
 			Item.consumable = true;
 			Item.UseSound = SoundID.Item106;

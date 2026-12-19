@@ -15,9 +15,7 @@ namespace TheConfectionRebirth.Items
 		public override void SetDefaults()
 		{
 			Item.damage = 0;
-			Item.useStyle = 1;
-			Item.width = 16;
-			Item.height = 30;
+			Item.useStyle = ItemUseStyleID.Swing;
 			Item.UseSound = SoundID.Item2;
 			Item.useAnimation = 20;
 			Item.useTime = 20;
@@ -28,10 +26,13 @@ namespace TheConfectionRebirth.Items
 			Item.buffType = ModContent.BuffType<Buffs.MeawzerPet>();
 		}
 
-		public override void UseStyle(Player player, Rectangle heldItemFrame) {
-			if (player.whoAmI == Main.myPlayer && player.itemTime == 0) {
+		public override bool? UseItem(Player player)
+		{
+			if (player.whoAmI == Main.myPlayer)
+			{
 				player.AddBuff(Item.buffType, 3600);
 			}
+			return true;
 		}
 	}
 }
