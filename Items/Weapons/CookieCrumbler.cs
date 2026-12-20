@@ -1,4 +1,3 @@
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Projectiles;
@@ -21,8 +20,6 @@ namespace TheConfectionRebirth.Items.Weapons
             Item.useTime = 28;
             Item.shootSpeed = 3.7f;
             Item.knockBack = 6.5f;
-            Item.width = 32;
-            Item.height = 32;
             Item.scale = 1f;
             Item.rare = ItemRarityID.Pink;
             Item.value = Item.sellPrice(silver: 460);

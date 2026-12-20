@@ -1,13 +1,8 @@
 using Microsoft.Xna.Framework;
-using Newtonsoft.Json.Linq;
-using System;
-using System.Threading.Channels;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -22,8 +17,6 @@ namespace TheConfectionRebirth.Items.Weapons
         {
             Item.damage = 20;
             Item.DamageType = DamageClass.Ranged;
-            Item.width = 58;
-            Item.height = 26;
             Item.useTime = 10;
             Item.useAnimation = 10;
             Item.useStyle = ItemUseStyleID.Shoot;

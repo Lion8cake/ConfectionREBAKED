@@ -20,8 +20,6 @@ namespace TheConfectionRebirth.Items.Weapons
             Item.damage = 38;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 4;
-            Item.width = 40;
-            Item.height = 40;
             Item.useTime = 10;
             Item.useAnimation = 10;
             Item.useStyle = 1;

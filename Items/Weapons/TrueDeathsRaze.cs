@@ -1,12 +1,8 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
@@ -17,8 +13,6 @@ namespace TheConfectionRebirth.Items.Weapons
 		{
 			Item.damage = 74;
 			Item.DamageType = DamageClass.Melee;
-			Item.width = 40;
-			Item.height = 40;
 			Item.useTime = 15;
 			Item.useAnimation = 30;
 			Item.useStyle = ItemUseStyleID.Swing;

@@ -1,5 +1,4 @@
 using Terraria;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,8 +15,6 @@ namespace TheConfectionRebirth.Items.Weapons
         {
             Item.damage = 24;
             Item.DamageType = DamageClass.Melee;
-            Item.width = 40;
-            Item.height = 40;
             Item.useTime = 15;
             Item.useAnimation = 15;
             Item.hammer = 85;

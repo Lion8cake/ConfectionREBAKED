@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
@@ -22,8 +21,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.useTime = 20;
 			Item.autoReuse = true;
 			Item.knockBack = 6f;
-			Item.width = 40;
-			Item.height = 40;
 			Item.damage = 79;
 			Item.noMelee = true;
 			Item.scale = 1f;

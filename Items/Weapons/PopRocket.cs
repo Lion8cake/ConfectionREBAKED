@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,8 +15,6 @@ namespace TheConfectionRebirth.Items.Weapons
 
         public override void SetDefaults()
         {
-			Item.width = 40;
-			Item.height = 18;
 			Item.damage = 58;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 8;

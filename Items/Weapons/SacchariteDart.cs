@@ -1,8 +1,6 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
-using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -18,10 +16,8 @@ namespace TheConfectionRebirth.Items.Weapons
 
             Item.damage = 10;
             Item.DamageType = DamageClass.Ranged;
-            Item.width = 26;
-            Item.maxStack = 9999;
+            Item.maxStack = Item.CommonMaxStack;
             Item.consumable = true;
-            Item.height = 30;
 
             Item.shoot = ModContent.ProjectileType<Projectiles.SacchariteDart>();
             Item.shootSpeed = 22f;

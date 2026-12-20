@@ -15,8 +15,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.useStyle = ItemUseStyleID.Shoot;
 			Item.useAnimation = 20;
 			Item.useTime = 20;
-			Item.width = 12;
-			Item.height = 28;
 			Item.shoot = ProjectileID.WoodenArrowFriendly;
 			Item.useAmmo = AmmoID.Arrow;
 			Item.UseSound = SoundID.Item5;

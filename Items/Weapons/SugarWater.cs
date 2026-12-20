@@ -1,9 +1,6 @@
-using Microsoft.Xna.Framework;
-using Newtonsoft.Json.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
 using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
@@ -23,8 +20,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.rare = ItemRarityID.Orange;
 			Item.damage = 20;
 			Item.shoot = ModContent.ProjectileType<SugarWaterBottle>();
-			Item.width = 18;
-			Item.height = 20;
 			Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true;
 			Item.knockBack = 3f;

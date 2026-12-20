@@ -1,9 +1,7 @@
-using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Projectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
 using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
 
@@ -21,8 +19,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.damage = 38;
 			Item.DamageType = DamageClass.Magic;
 			Item.mana = 4;
-			Item.width = 28;
-			Item.height = 30;
 			Item.useTime = 16;
 			Item.useAnimation = 16;
 			Item.useStyle = ItemUseStyleID.Shoot;

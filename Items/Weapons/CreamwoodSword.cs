@@ -16,8 +16,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.useTurn = false;
 			Item.useAnimation = 15;
 			Item.useTime = 15;
-			Item.width = 24;
-			Item.height = 28;
 			Item.damage = 30;
 			Item.knockBack = 7f;
 			Item.UseSound = SoundID.Item1;

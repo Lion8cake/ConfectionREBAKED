@@ -1,4 +1,3 @@
-using TheConfectionRebirth.Projectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,14 +8,13 @@ namespace TheConfectionRebirth.Items.Weapons
 	{
 		public override void SetStaticDefaults()
 		{
+			ItemID.Sets.ItemsThatCountAsBombsForDemolitionistToSpawn[Type] = true;
 			Item.ResearchUnlockCount = 99;
 		}
 	
 		public override void SetDefaults()
 		{
 			Item.damage = 52;
-			Item.width = 14;
-			Item.height = 20;
 			Item.maxStack = 1;
 			Item.consumable = true;
 			Item.useStyle = 1;

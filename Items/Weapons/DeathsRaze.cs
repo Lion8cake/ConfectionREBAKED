@@ -18,8 +18,6 @@ namespace TheConfectionRebirth.Items.Weapons
 		{
 			Item.damage = 45;
 			Item.DamageType = DamageClass.Melee;
-			Item.width = 40;
-			Item.height = 40;
 			Item.useTime = 21;
 			Item.useAnimation = 21;
 			Item.autoReuse = true;

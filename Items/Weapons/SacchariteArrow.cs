@@ -1,7 +1,6 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -14,9 +13,7 @@ namespace TheConfectionRebirth.Items.Weapons
 		public override void SetDefaults() {
 			Item.damage = 6;
 			Item.DamageType = DamageClass.Ranged;
-			Item.width = 8;
-			Item.height = 8;
-			Item.maxStack = 9999;
+			Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true; 
 			Item.knockBack = 1.5f;
 			Item.value = 80;

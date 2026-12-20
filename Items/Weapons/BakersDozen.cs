@@ -1,10 +1,6 @@
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -17,7 +13,6 @@ namespace TheConfectionRebirth.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 38;
             Item.damage = 38;
             Item.noMelee = true;
             Item.noUseGraphic = true;
@@ -28,7 +23,6 @@ namespace TheConfectionRebirth.Items.Weapons
             Item.knockBack = 7.5f;
             Item.UseSound = SoundID.Item1;
             Item.DamageType = DamageClass.Melee;
-            Item.height = 38;
             Item.value = 600000;
             Item.rare = ItemRarityID.Pink;
             Item.shoot = ModContent.ProjectileType<Projectiles.BakersDozen>();
@@ -39,7 +33,7 @@ namespace TheConfectionRebirth.Items.Weapons
         {
             int stack = 13;
             bool canuse = true;
-            for (int m = 0; m < 1000; m++)
+            for (int m = 0; m < Main.maxProjectiles; m++)
             {
                 if (Main.projectile[m].active && Main.projectile[m].owner == Main.myPlayer && Main.projectile[m].type == Item.shoot)
                     stack -= 1;

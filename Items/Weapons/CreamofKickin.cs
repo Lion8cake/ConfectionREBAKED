@@ -3,7 +3,6 @@ using Terraria.ModLoader;
 using Terraria;
 using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
-using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -11,8 +10,6 @@ namespace TheConfectionRebirth.Items.Weapons
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 22;
-			Item.height = 20;
 			Item.value = Item.sellPrice(silver: 288);
 			Item.rare = ItemRarityID.Pink;
 			Item.noMelee = true;

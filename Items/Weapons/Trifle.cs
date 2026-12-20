@@ -11,9 +11,9 @@ namespace TheConfectionRebirth.Items.Weapons
 {
     public class Trifle : ModItem
     {
-		private int ShotAmount = 0;
+		private int ShotAmount = 0; // Move these to ConfectionPlayer
 
-		private int SecondSlotUsed = 55;
+		private int SecondSlotUsed = 55; // really...
 
         public override void SetStaticDefaults()
         {
@@ -24,8 +24,6 @@ namespace TheConfectionRebirth.Items.Weapons
         {
             Item.damage = 23;
             Item.DamageType = DamageClass.Ranged;
-            Item.width = 40;
-            Item.height = 20;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 4;
@@ -41,64 +39,64 @@ namespace TheConfectionRebirth.Items.Weapons
             Item.reuseDelay = 14;
         }
 
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			ShotAmount++;
-			if (ShotAmount == 1) {
-				Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
-				if (player.ChooseAmmo(player.HeldItem).consumable) {
-					player.ChooseAmmo(player.HeldItem).stack--;
-				}
-			}
-			else if (ShotAmount == 2) {
-				int FailedSlots = 0;
-				for (int StackSlot = 55; StackSlot < 58; StackSlot++) {
-					if (player.inventory[StackSlot].ammo == AmmoID.Bullet) {
-						if (player.inventory[StackSlot].consumable) {
-							player.inventory[StackSlot].stack--;
-						}
-						Projectile.NewProjectile(source, position, velocity, player.inventory[StackSlot].shoot, damage, knockback);
-						SecondSlotUsed = StackSlot;
-						break;
-					}
-					else {
-						FailedSlots++;
-					}
-				}
-				if (FailedSlots == 3) {
-					Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
-					if (player.ChooseAmmo(player.HeldItem).consumable) {
-						player.ChooseAmmo(player.HeldItem).stack--;
-					}
-				}
+		//public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+		//	ShotAmount++;
+		//	if (ShotAmount == 1) {
+		//		Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
+		//		if (player.ChooseAmmo(player.HeldItem).consumable) {
+		//			player.ChooseAmmo(player.HeldItem).stack--;
+		//		}
+		//	}
+		//	else if (ShotAmount == 2) {
+		//		int FailedSlots = 0;
+		//		for (int StackSlot = 55; StackSlot < 58; StackSlot++) {
+		//			if (player.inventory[StackSlot].ammo == AmmoID.Bullet) {
+		//				if (player.inventory[StackSlot].consumable) {
+		//					player.inventory[StackSlot].stack--;
+		//				}
+		//				Projectile.NewProjectile(source, position, velocity, player.inventory[StackSlot].shoot, damage, knockback);
+		//				SecondSlotUsed = StackSlot;
+		//				break;
+		//			}
+		//			else {
+		//				FailedSlots++;
+		//			}
+		//		}
+		//		if (FailedSlots == 3) {
+		//			Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
+		//			if (player.ChooseAmmo(player.HeldItem).consumable) {
+		//				player.ChooseAmmo(player.HeldItem).stack--;
+		//			}
+		//		}
 				
-			}
-			else if (ShotAmount == 3) {
-				int FailedSlots2 = 0;
-				for (int StackSlot2 = 56; StackSlot2 < 58; StackSlot2++) {
-					if (player.inventory[StackSlot2].ammo == AmmoID.Bullet && StackSlot2 != SecondSlotUsed) {
-						if (player.inventory[StackSlot2].consumable) {
-							player.inventory[StackSlot2].stack--;
-						}
-						Projectile.NewProjectile(source, position, velocity, player.inventory[StackSlot2].shoot, damage, knockback);
-						break;
-					}
-					else {
-						FailedSlots2++;
-					}
-				}
-				if (FailedSlots2 == 2) {
-					Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
-					if (player.ChooseAmmo(player.HeldItem).consumable) {
-						player.ChooseAmmo(player.HeldItem).stack--;
-					}
-				}
-				ShotAmount = 0;
-			}
-			if (!player.HasAmmo(player.HeldItem)) {
-				ShotAmount = 0;
-			}
-			return false;
-		}
+		//	}
+		//	else if (ShotAmount == 3) {
+		//		int FailedSlots2 = 0;
+		//		for (int StackSlot2 = 56; StackSlot2 < 58; StackSlot2++) {
+		//			if (player.inventory[StackSlot2].ammo == AmmoID.Bullet && StackSlot2 != SecondSlotUsed) {
+		//				if (player.inventory[StackSlot2].consumable) {
+		//					player.inventory[StackSlot2].stack--;
+		//				}
+		//				Projectile.NewProjectile(source, position, velocity, player.inventory[StackSlot2].shoot, damage, knockback);
+		//				break;
+		//			}
+		//			else {
+		//				FailedSlots2++;
+		//			}
+		//		}
+		//		if (FailedSlots2 == 2) {
+		//			Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
+		//			if (player.ChooseAmmo(player.HeldItem).consumable) {
+		//				player.ChooseAmmo(player.HeldItem).stack--;
+		//			}
+		//		}
+		//		ShotAmount = 0;
+		//	}
+		//	if (!player.HasAmmo(player.HeldItem)) {
+		//		ShotAmount = 0;
+		//	}
+		//	return false;
+		//}
 
 		public override bool CanConsumeAmmo(Item ammo, Player player) {
 			return false;

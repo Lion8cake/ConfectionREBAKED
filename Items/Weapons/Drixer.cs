@@ -1,5 +1,3 @@
-using Newtonsoft.Json.Linq;
-using System.Threading.Channels;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -21,8 +19,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.useTime = 7;
 			Item.shootSpeed = 36f;
 			Item.knockBack = 4.75f;
-			Item.width = 20;
-			Item.height = 12;
 			Item.damage = 38;
 			Item.pick = 200;
 			Item.axe = 22;

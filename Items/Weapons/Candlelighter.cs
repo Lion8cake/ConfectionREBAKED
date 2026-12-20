@@ -1,12 +1,8 @@
 using Microsoft.Xna.Framework;
-using Newtonsoft.Json.Linq;
-using System;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Projectiles;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -24,8 +20,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.autoReuse = true;
 			Item.useAnimation = 25; // normally 30 for the flamethrower
 			Item.useTime = 4; // normally 6
-			Item.width = 50;
-			Item.height = 18;
 			Item.shoot = ModContent.ProjectileType<CandleFlames>();
 			Item.useAmmo = AmmoID.Gel;
 			Item.UseSound = SoundID.Item34;

@@ -19,8 +19,6 @@ namespace TheConfectionRebirth.Items.Weapons
 			Item.useAnimation = 29;
 			Item.useTime = 19;
 			Item.hammer = 55;
-			Item.width = 24;
-			Item.height = 28;
 			Item.damage = 10;
 			Item.knockBack = 5.5f;
 			Item.scale = 1f;

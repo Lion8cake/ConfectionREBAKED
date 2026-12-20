@@ -1,10 +1,6 @@
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -12,7 +8,7 @@ namespace TheConfectionRebirth.Items.Weapons
     {
         public override void SetStaticDefaults()
         {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()
@@ -23,8 +19,6 @@ namespace TheConfectionRebirth.Items.Weapons
             Item.useTime = 24;
             Item.shootSpeed = 3.7f;
             Item.knockBack = 6.5f;
-            Item.width = 32;
-            Item.height = 32;
             Item.scale = 1f;
             Item.rare = ItemRarityID.Pink;
             Item.value = Item.sellPrice(silver: 460);

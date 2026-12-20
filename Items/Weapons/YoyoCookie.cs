@@ -1,8 +1,6 @@
 using Terraria;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
 using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth.Items.Weapons
@@ -20,8 +18,6 @@ namespace TheConfectionRebirth.Items.Weapons
         public override void SetDefaults()
         {
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.width = 24;
-            Item.height = 24;
             Item.useAnimation = 25;
             Item.useTime = 25;
             Item.shootSpeed = 16f;

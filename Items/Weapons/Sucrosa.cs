@@ -1,11 +1,8 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Items.Placeable;
-using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Items.Weapons
 {
@@ -20,8 +17,6 @@ namespace TheConfectionRebirth.Items.Weapons
         {
             Item.damage = 76;
             Item.DamageType = DamageClass.Melee;
-            Item.width = 40;
-            Item.height = 40;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.noMelee = true;
