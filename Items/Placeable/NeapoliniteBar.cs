@@ -1,7 +1,8 @@
+using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
@@ -10,23 +11,15 @@ namespace TheConfectionRebirth.Items.Placeable
         public override void SetStaticDefaults()
         {
             ItemID.Sets.SortingPriorityMaterials[Item.type] = 90;
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 25;
-        }
+            Item.ResearchUnlockCount = 25;
+			ItemTrader.ChlorophyteExtractinator.AddOption_Interchangable(Type, ItemID.HallowedBar);
+		}
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
-            Item.maxStack = Item.CommonMaxStack;
-            Item.value = 20000;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTurn = true;
-            Item.useAnimation = 15;
-            Item.useTime = 10;
-            Item.autoReuse = true;
-            Item.consumable = true;
-            Item.createTile = ModContent.TileType<Tiles.NeapoliniteBar>();
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.NeapoliniteBar>());
+			Item.value = 20000;
             Item.rare = ItemRarityID.LightRed;
-        }
+		}
     }
 }

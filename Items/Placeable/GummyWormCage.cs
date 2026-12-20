@@ -25,8 +25,6 @@ namespace TheConfectionRebirth.Items.Placeable
 			Item.autoReuse = true;
 			Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true;
-			Item.width = 12;
-			Item.height = 12;
 			Item.createTile = ModContent.TileType<Tiles.GummyWormCage>();
         }
     }

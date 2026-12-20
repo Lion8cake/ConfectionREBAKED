@@ -11,24 +11,23 @@ namespace TheConfectionRebirth.Items.Placeable
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsFishingCrate[Type] = true;
-            Item.ResearchUnlockCount = 5;
+			ItemID.Sets.OpenableBag[Type] = true;
+			Item.ResearchUnlockCount = 5;
         }
 
         public override void SetDefaults()
         {
-            Item.maxStack = 9999;
-            Item.consumable = true;
-            Item.width = 34;
-            Item.height = 34;
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BananaSplitCrate>());
             Item.rare = ItemRarityID.Green;
-            Item.createTile = ModContent.TileType<Tiles.BananaSplitCrate>();
-            Item.useAnimation = 10;
-            Item.useTime = 10;
             Item.value = Item.sellPrice(gold: 1);
-            Item.useStyle = ItemUseStyleID.Swing;
         }
 
-        public override bool CanRightClick()
+		public override void ModifyResearchSorting(ref ContentSamples.CreativeHelper.ItemGroup itemGroup)
+		{
+			itemGroup = ContentSamples.CreativeHelper.ItemGroup.Crates;
+		}
+
+		public override bool CanRightClick()
         {
             return true;
         }

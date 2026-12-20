@@ -14,16 +14,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-            Item.createTile = ModContent.TileType<Tiles.SherbetBricks>();
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.useTurn = true;
-			Item.useAnimation = 15;
-			Item.useTime = 10;
-			Item.autoReuse = true;
-			Item.maxStack = Item.CommonMaxStack;
-			Item.consumable = true;
-			Item.width = 12;
-			Item.height = 12;
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.SherbetBricks>());
 			Item.rare = ItemRarityID.Blue;
 		}
 

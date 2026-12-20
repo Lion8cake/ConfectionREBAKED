@@ -10,21 +10,12 @@ namespace TheConfectionRebirth.Items.Placeable
     {
         public override void SetStaticDefaults()
         {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 400;
+            Item.ResearchUnlockCount = 400;
 		}
 
         public override void SetDefaults()
         {
-            Item.createWall = ModContent.WallType<Walls.SherbetWall>();
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.useTurn = true;
-			Item.useAnimation = 15;
-			Item.useTime = 7;
-			Item.autoReuse = true;
-			Item.maxStack = Item.CommonMaxStack;
-			Item.consumable = true;
-			Item.width = 12;
-			Item.height = 12;
+			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.SherbetWall>());
 			Item.rare = ItemRarityID.Blue;
 		}
 

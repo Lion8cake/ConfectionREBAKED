@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using TheConfectionRebirth.Tiles;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
@@ -13,18 +14,8 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-            Item.width = 10;
-            Item.height = 12;
-            Item.value = Item.sellPrice(silver: 1);
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.rare = ItemRarityID.White;
-            Item.maxStack = Item.CommonMaxStack;
-			Item.useTurn = true;
-			Item.autoReuse = true;
-			Item.useAnimation = 15;
-			Item.useTime = 7; 
-            Item.consumable = true;
-			Item.createTile = ModContent.TileType<Tiles.YumBlock>();
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.YumBlock>());
+			Item.value = Item.sellPrice(silver: 1);
 		}
     }
 }

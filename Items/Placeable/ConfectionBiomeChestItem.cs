@@ -14,11 +14,9 @@ namespace TheConfectionRebirth.Items.Placeable
 
 		public override void SetDefaults()
 		{
-			Item.DefaultToPlaceableTile((ushort)ModContent.TileType<ConfectionBiomeChestTile>());
+			Item.DefaultToPlaceableTile(ModContent.TileType<ConfectionBiomeChestTile>());
 			Item.SetShopValues(ItemRarityColor.White0, Item.buyPrice(0, 0, 25));
 			Item.maxStack = Item.CommonMaxStack;
-			Item.width = 26;
-			Item.height = 22;
 		}
 	}
 }

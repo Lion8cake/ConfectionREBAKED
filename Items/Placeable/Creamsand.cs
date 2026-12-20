@@ -13,17 +13,9 @@ namespace TheConfectionRebirth.Items.Placeable
 			ItemTrader.ChlorophyteExtractinator.AddOption_OneWay(Type, 1, ItemID.SandBlock, 1);
 		}
 
-		public override void SetDefaults() {
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.useTurn = true;
-			Item.useAnimation = 15;
-			Item.useTime = 10;
-			Item.autoReuse = true;
-			Item.maxStack = Item.CommonMaxStack;
-			Item.consumable = true;
-			Item.createTile = ModContent.TileType<Tiles.Creamsand>();
-			Item.width = 12;
-			Item.height = 12;
+		public override void SetDefaults() 
+		{
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Creamsand>());
 			Item.ammo = AmmoID.Sand;
 			Item.notAmmo = true;
 		}

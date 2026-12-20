@@ -1,10 +1,5 @@
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
@@ -25,8 +20,6 @@ namespace TheConfectionRebirth.Items.Placeable
 			Item.autoReuse = true;
 			Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true;
-			Item.width = 12;
-			Item.height = 12;
 			Item.createTile = ModContent.TileType<Tiles.ChocolateBunnyCage>();
         }
     }

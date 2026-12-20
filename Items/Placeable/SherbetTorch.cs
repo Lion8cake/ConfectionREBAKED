@@ -1,7 +1,5 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,29 +13,22 @@ namespace TheConfectionRebirth.Items.Placeable
 			CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 100;
 			ItemID.Sets.Torches[Type] = true;
 			ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.ShimmerTorch;
+			ItemID.Sets.SingleUseInGamepad[Type] = true;
 		}
 
 		public override void SetDefaults()
         {
-            Item.width = 10;
-            Item.height = 12;
-            Item.maxStack = 9999;
-            Item.holdStyle = 1;
-            Item.noWet = true;
-            Item.useTurn = true;
-            Item.autoReuse = true;
-            Item.useAnimation = 15;
-            Item.useTime = 10;
-            Item.rare = ItemRarityID.Blue;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.consumable = true;
-            Item.createTile = ModContent.TileType<Tiles.SherbetTorch>();
-            Item.flame = true;
-            Item.value = 500;
+			Item.DefaultToTorch(ModContent.TileType<Tiles.SherbetTorch>(), 0, false);
+			Item.value = 500;
         }
 
         public override void HoldItem(Player player)
         {
+			if (player.wet)
+			{
+				return;
+			}
+
 			float r = (float)TheConfectionRebirth.SherbR / 255f;
 			float g = (float)TheConfectionRebirth.SherbG / 255f;
 			float b = (float)TheConfectionRebirth.SherbB / 255f;
@@ -49,14 +40,14 @@ namespace TheConfectionRebirth.Items.Placeable
             Lighting.AddLight(position, r, g, b);
 		}
 
-        public override void PostUpdate()
+        public override void PostUpdate(WorldItem item)
         {
-            if (!Item.wet)
+            if (!item.wet)
             {
 				float r = (float)TheConfectionRebirth.SherbR / 255f;
 				float g = (float)TheConfectionRebirth.SherbG / 255f;
 				float b = (float)TheConfectionRebirth.SherbB / 255f;
-				Lighting.AddLight((int)((Item.position.X + Item.width / 2) / 16f), (int)((Item.position.Y + Item.height / 2) / 16f), r, g, b);
+				Lighting.AddLight((int)((item.position.X + item.width / 2) / 16f), (int)((item.position.Y + item.height / 2) / 16f), r, g, b);
             }
 		}
     }

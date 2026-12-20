@@ -1,8 +1,9 @@
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
+using TheConfectionRebirth.Tiles;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
@@ -10,23 +11,14 @@ namespace TheConfectionRebirth.Items.Placeable
 	{
 		public override void SetStaticDefaults()
 		{
-			CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 100;
+			Item.ResearchUnlockCount = 100;
 
 			ItemTrader.ChlorophyteExtractinator.AddOption_OneWay(Type, 1, ItemID.SnowCloudBlock, 1);
 		}
 
 		public override void SetDefaults()
 		{
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.useTurn = true;
-			Item.useAnimation = 15;
-			Item.useTime = 10;
-			Item.autoReuse = true;
-			Item.maxStack = Item.CommonMaxStack;
-			Item.consumable = true;
-			Item.createTile = ModContent.TileType<Tiles.BlueFairyFloss>();
-			Item.width = 12;
-			Item.height = 12;
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BlueFairyFloss>());
 		}
 	}
 }
