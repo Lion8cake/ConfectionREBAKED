@@ -49,40 +49,29 @@ namespace TheConfectionRebirth
 
 		public override void AddRecipeGroups()
 		{
-			RecipeGroup.recipeGroups[RecipeGroupID.Wood].ValidItems.Add(ModContent.ItemType<CreamWood>());
-			RecipeGroup.recipeGroups[RecipeGroupID.Fruit].ValidItems.Add(ModContent.ItemType<Cherimoya>());
-			RecipeGroup.recipeGroups[RecipeGroupID.Fruit].ValidItems.Add(ModContent.ItemType<CocoaBeans>());
-			RecipeGroup.recipeGroups[RecipeGroupID.Sand].ValidItems.Add(ModContent.ItemType<HardenedCreamsand>());
-			RecipeGroup.recipeGroups[RecipeGroupID.Sand].ValidItems.Add(ModContent.ItemType<Creamsand>());
+			RecipeGroups.Wood.ValidItems.Add(ModContent.ItemType<CreamWood>());
+			RecipeGroups.Fruit.ValidItems.Add(ModContent.ItemType<Cherimoya>());
+			RecipeGroups.Fruit.ValidItems.Add(ModContent.ItemType<CocoaBeans>());
+			RecipeGroups.Sand.ValidItems.Add(ModContent.ItemType<HardenedCreamsand>());
+			RecipeGroups.Sand.ValidItems.Add(ModContent.ItemType<Creamsand>());
 
-			SoulofLightRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.SoulofLight)}", ItemID.SoulofLight, ModContent.ItemType<SoulofDelight>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.SoulofLight), SoulofLightRecipeGroup);
-			SoulofNightRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.SoulofNight)}", ItemID.SoulofNight, ModContent.ItemType<SoulofSpite>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.SoulofNight), SoulofNightRecipeGroup);
-			DarkShardRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.DarkShard)}", ItemID.DarkShard, ModContent.ItemType<CanofMeat>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.DarkShard), DarkShardRecipeGroup);
-			LightShardRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.LightShard)}", ItemID.LightShard, ModContent.ItemType<CreamPuff>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.LightShard), LightShardRecipeGroup);
-			PixieDustRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.PixieDust)}", ItemID.PixieDust, ModContent.ItemType<Sprinkles>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.PixieDust), PixieDustRecipeGroup);
-			UnicornHornRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.UnicornHorn)}", ItemID.UnicornHorn, ModContent.ItemType<CookieDough>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.UnicornHorn), UnicornHornRecipeGroup);
-			CrystalShardRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.CrystalShard)}", ItemID.CrystalShard, ModContent.ItemType<Saccharite>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.CrystalShard), CrystalShardRecipeGroup);
-			HallowedBarRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.HallowedBar)}", ItemID.HallowedBar, ModContent.ItemType<NeapoliniteBar>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.HallowedBar), HallowedBarRecipeGroup);
-			PrincessFishRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.PrincessFish)}", ItemID.PrincessFish, ModContent.ItemType<CookieCarp>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.PrincessFish), PrincessFishRecipeGroup);
-			PrismiteRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.Prismite)}", ItemID.Prismite, ModContent.ItemType<Cakekite>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.Prismite), PrismiteRecipeGroup);
-			ChaosFishRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.ChaosFish)}", ItemID.ChaosFish, ModContent.ItemType<SugarFish>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.ChaosFish), ChaosFishRecipeGroup);
-			HallowedSeedsRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.HallowedSeeds)}", ItemID.HallowedSeeds, ModContent.ItemType<CreamBeans>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.HallowedSeeds), HallowedSeedsRecipeGroup);
-			PearlstoneRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.PearlstoneBlock)}", ItemID.PearlstoneBlock, ModContent.ItemType<Creamstone>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.PearlstoneBlock), PearlstoneRecipeGroup);
-			PearlwoodRecipeGroup = new RecipeGroup(() => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ItemID.Pearlwood)}", ItemID.Pearlwood, ModContent.ItemType<CreamWood>());
-			RecipeGroup.RegisterGroup(Lang.GetItemNameValue(ItemID.Pearlwood), PearlwoodRecipeGroup);
+			SoulofLightRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.SoulofLight), Lang.GetItemName(ItemID.SoulofLight).Key, ItemID.SoulofLight, ModContent.ItemType<SoulofDelight>());
+
+
+
+			SoulofNightRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.SoulofNight), Lang.GetItemName(ItemID.SoulofNight).Key, ItemID.SoulofNight, ModContent.ItemType<SoulofSpite>());
+			DarkShardRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.DarkShard), Lang.GetItemName(ItemID.DarkShard).Key, ItemID.DarkShard, ModContent.ItemType<CanofMeat>());
+			LightShardRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.LightShard), Lang.GetItemName(ItemID.LightShard).Key, ItemID.LightShard, ModContent.ItemType<CreamPuff>());
+			PixieDustRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.PixieDust), Lang.GetItemName(ItemID.PixieDust).Key, ItemID.PixieDust, ModContent.ItemType<Sprinkles>());
+			UnicornHornRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.UnicornHorn), Lang.GetItemName(ItemID.UnicornHorn).Key, ItemID.UnicornHorn, ModContent.ItemType<CookieDough>());
+			CrystalShardRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.CrystalShard), Lang.GetItemName(ItemID.CrystalShard).Key, ItemID.CrystalShard, ModContent.ItemType<Saccharite>());
+			HallowedBarRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.HallowedBar), Lang.GetItemName(ItemID.HallowedBar).Key, ItemID.HallowedBar, ModContent.ItemType<NeapoliniteBar>());
+			PrincessFishRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.PrincessFish), Lang.GetItemName(ItemID.PrincessFish).Key, ItemID.PrincessFish, ModContent.ItemType<CookieCarp>());
+			PrismiteRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.Prismite), Lang.GetItemName(ItemID.Prismite).Key, ItemID.Prismite, ModContent.ItemType<Cakekite>());
+			ChaosFishRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.ChaosFish), Lang.GetItemName(ItemID.ChaosFish).Key, ItemID.ChaosFish, ModContent.ItemType<SugarFish>());
+			HallowedSeedsRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.HallowedSeeds), Lang.GetItemName(ItemID.HallowedSeeds).Key, ItemID.HallowedSeeds, ModContent.ItemType<CreamBeans>());
+			PearlstoneRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.PearlstoneBlock), Lang.GetItemName(ItemID.PearlstoneBlock).Key, ItemID.PearlstoneBlock, ModContent.ItemType<Creamstone>());
+			PearlwoodRecipeGroup = RecipeGroup.Register(Lang.GetItemNameValue(ItemID.Pearlwood), Lang.GetItemName(ItemID.Pearlwood).Key, ItemID.Pearlwood, ModContent.ItemType<CreamWood>());
 		}
 
 		public override void PostAddRecipes()
@@ -949,7 +938,7 @@ namespace TheConfectionRebirth
 
 			//Confection Campfire
 			Recipe ConfectionCampfire = Recipe.Create(ModContent.ItemType<ConfectionCampfire>());
-			ConfectionCampfire.AddRecipeGroup(RecipeGroupID.Wood, 10);
+			ConfectionCampfire.AddRecipeGroup(RecipeGroups.Wood, 10);
 			ConfectionCampfire.AddIngredient(ModContent.ItemType<ConfectionTorch>(), 5);
 			ConfectionCampfire.SortAfterFirstRecipesOf(ItemID.HallowedCampfire);
 			ConfectionCampfire.Register();
@@ -1289,7 +1278,7 @@ namespace TheConfectionRebirth
 
 			//Sherbet Campfire
 			Recipe SherbetCampfire = Recipe.Create(ModContent.ItemType<SherbetCampfire>());
-			SherbetCampfire.AddRecipeGroup(RecipeGroupID.Wood, 10);
+			SherbetCampfire.AddRecipeGroup(RecipeGroups.Wood, 10);
 			SherbetCampfire.AddIngredient(ModContent.ItemType<SherbetTorch>(), 5);
 			SherbetCampfire.SortAfterFirstRecipesOf(ItemID.RainbowCampfire);
 			SherbetCampfire.Register();
@@ -1479,7 +1468,7 @@ namespace TheConfectionRebirth
 			//Saccharite Chest
 			Recipe SacchariteChest = Recipe.Create(ModContent.ItemType<SacchariteChest>());
 			SacchariteChest.AddIngredient(ModContent.ItemType<SacchariteBrick>(), 20);
-			SacchariteChest.AddRecipeGroup(RecipeGroupID.IronBar, 2);
+			SacchariteChest.AddRecipeGroup(RecipeGroups.IronBar, 2);
 			SacchariteChest.AddTile(TileID.WorkBenches);
 			SacchariteChest.SortAfter(SacchariteChandelier);
 			SacchariteChest.Register();
@@ -1487,7 +1476,7 @@ namespace TheConfectionRebirth
 			//Saccharite Clock
 			Recipe SacchariteClock = Recipe.Create(ModContent.ItemType<SacchariteClock>());
 			SacchariteClock.AddIngredient(ModContent.ItemType<SacchariteBrick>(), 25);
-			SacchariteClock.AddRecipeGroup(RecipeGroupID.IronBar, 3);
+			SacchariteClock.AddRecipeGroup(RecipeGroups.IronBar, 3);
 			SacchariteClock.AddIngredient(ItemID.Glass, 6);
 			SacchariteClock.AddTile(TileID.Sawmill);
 			SacchariteClock.SortAfter(SacchariteChest);
@@ -1678,7 +1667,7 @@ namespace TheConfectionRebirth
 			//Creamwood Chest
 			Recipe CreamwoodChest = Recipe.Create(ModContent.ItemType<CreamwoodChest>());
 			CreamwoodChest.AddIngredient(ModContent.ItemType<CreamWood>(), 8);
-			CreamwoodChest.AddRecipeGroup(RecipeGroupID.IronBar, 2);
+			CreamwoodChest.AddRecipeGroup(RecipeGroups.IronBar, 2);
 			CreamwoodChest.AddTile(TileID.WorkBenches);
 			CreamwoodChest.SortAfter(CreamwoodChandelier);
 			CreamwoodChest.Register();
@@ -1686,7 +1675,7 @@ namespace TheConfectionRebirth
 			//Creamwood Clock
 			Recipe CreamwoodClock = Recipe.Create(ModContent.ItemType<CreamwoodClock>());
 			CreamwoodClock.AddIngredient(ModContent.ItemType<CreamWood>(), 10);
-			CreamwoodClock.AddRecipeGroup(RecipeGroupID.IronBar, 3);
+			CreamwoodClock.AddRecipeGroup(RecipeGroups.IronBar, 3);
 			CreamwoodClock.AddIngredient(ItemID.Glass, 6);
 			CreamwoodClock.AddTile(TileID.Sawmill);
 			CreamwoodClock.SortAfter(CreamwoodChest);
