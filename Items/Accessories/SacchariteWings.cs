@@ -32,7 +32,7 @@ namespace TheConfectionRebirth.Items.Accessories
 			bool noLightEmittence = player.wingsLogic != player.wings;
 			if (!inUse)
 			{
-				if (player.wingsLogic > 0 && player.controlJump && player.velocity.Y > 0f && !player.mount.CanHover() && !(player.mount.CanFly() && player.controlJump && player.jump == 0) && !(player.slowFall && !player.TryingToHoverDown) && !(player.rocketDelay > 0))
+				if (player.wingsLogic > 0 && player.controlJump && player.velocity.Y > 0f && !player.mount.CanHover() && !(player.mount.CanFly(player) && player.controlJump && player.jump == 0) && !(player.slowFall && !player.TryingToHoverDown) && !(player.rocketDelay > 0))
 				{
 					if (player.velocity.Y > 0f)
 					{
