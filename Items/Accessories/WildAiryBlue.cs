@@ -17,8 +17,6 @@ namespace TheConfectionRebirth.Items.Accessories
 
         public override void SetDefaults()
         {
-            Item.width = 22;
-            Item.height = 20;
             Item.value = 400000;
             Item.rare = ItemRarityID.Yellow;
             Item.accessory = true;

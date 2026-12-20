@@ -21,8 +21,6 @@ namespace TheConfectionRebirth.Items.Accessories
 
         public override void SetDefaults()
         {
-            Item.width = 22;
-            Item.height = 20;
             Item.value = 400000;
             Item.rare = ItemRarityID.Pink;
             Item.accessory = true;
@@ -47,7 +45,7 @@ namespace TheConfectionRebirth.Items.Accessories
 							}
 							int dustID = Dust.NewDust(new Vector2(player.position.X + (float)(player.width / 2) + (float)addedPos, player.position.Y + (float)(player.height / 2) - 12f), 30, 20, dustType, 0f, 0f);
 							Dust dust = Main.dust[dustID];
-							dust.noLightEmittence = noLightEmittence;
+							dust.noLightEmittance = noLightEmittence;
 							dust.velocity *= 0.3f;
 							dust.shader = GameShaders.Armor.GetSecondaryShader(player.cWings, player);
 						}
@@ -66,7 +64,7 @@ namespace TheConfectionRebirth.Items.Accessories
 					int dustID = Dust.NewDust(new Vector2(player.position.X + (float)(player.width / 2) + (float)addedPos, player.position.Y + (float)(player.height / 2) - 15f), 30, 30, dustType, 0f, 0f);
 					Dust dust = Main.dust[dustID];
 					dust.velocity *= 0.3f;
-					dust.noLightEmittence = noLightEmittence;
+					dust.noLightEmittance = noLightEmittence;
 					dust.shader = GameShaders.Armor.GetSecondaryShader(player.cWings, player);
 				}
 			}
