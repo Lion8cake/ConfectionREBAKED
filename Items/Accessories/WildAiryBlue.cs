@@ -11,7 +11,7 @@ namespace TheConfectionRebirth.Items.Accessories
     {
         public override void SetStaticDefaults()
         {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new WingStats(180, 8f, 1f, hasHoldDownHoverFeatures: true, 10f, 10f);
         }
 
