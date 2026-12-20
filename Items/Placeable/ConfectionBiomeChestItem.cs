@@ -16,7 +16,6 @@ namespace TheConfectionRebirth.Items.Placeable
 		{
 			Item.DefaultToPlaceableTile(ModContent.TileType<ConfectionBiomeChestTile>());
 			Item.SetShopValues(ItemRarityColor.White0, Item.buyPrice(0, 0, 25));
-			Item.maxStack = Item.CommonMaxStack;
 		}
 	}
 }

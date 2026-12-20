@@ -8,22 +8,13 @@ namespace TheConfectionRebirth.Items.Placeable.Furniture
     {
         public override void SetStaticDefaults()
         {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()
         {
-            Item.width = 28;
-            Item.height = 20;
-            Item.maxStack = 9999;
-            Item.useTurn = true;
-            Item.autoReuse = true;
-            Item.useAnimation = 15;
-            Item.useTime = 10;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.consumable = true;
+            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Furniture.SacchariteDresser>());
             Item.value = Terraria.Item.sellPrice(copper: 60);
-            Item.createTile = ModContent.TileType<Tiles.Furniture.SacchariteDresser>();
         }
     }
 }
