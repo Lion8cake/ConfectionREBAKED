@@ -1,14 +1,7 @@
-using Microsoft.Xna.Framework;
-using System;
-using System.Reflection;
 using Terraria;
-using Terraria.Audio;
-using Terraria.Graphics.Capture;
 using Terraria.ID;
-using Terraria.Map;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Backgrounds;
-using static Terraria.Graphics.Capture.CaptureBiome;
 
 namespace TheConfectionRebirth.Biomes;
 
@@ -20,11 +13,7 @@ public class ConfectionBiome : ModBiome
 	{
 		get
 		{
-			if (Main.LocalPlayer.ZoneDesert && !Main.LocalPlayer.ZoneBeach)
-			{
-				return SceneEffectPriority.BiomeHigh;
-			}
-			return SceneEffectPriority.BiomeMedium;
+			return SceneEffectPriority.BiomeHigh;
 		}
 	}
 
@@ -49,14 +38,18 @@ public class ConfectionBiome : ModBiome
     {
 		get
 		{
-			double num2 = Main.maxTilesY - 330;
-			double num3 = (int)((num2 - Main.worldSurface) / 6.0) * 6;
-			num2 = Main.worldSurface + num3 - 5.0;
-			if (WorldGen.oceanDepths((int)(Main.screenPosition.X + (float)(Main.screenHeight / 2)) / 16, (int)(Main.screenPosition.Y + (float)(Main.screenHeight / 2)) / 16)) {
+			double magmaLayer = Main.maxTilesY - 330;
+			double cavernLayerMaybe = (int)((magmaLayer - Main.worldSurface) / 6.0) * 6;
+			magmaLayer = Main.worldSurface + cavernLayerMaybe - 5.0;
+
+			if (Main.SceneMetrics.ZoneBeach)
+			{
 				return ModContent.GetInstance<ConfectionUndergroundOceanBackgroundStyle>();
 			}
-			else if ((double)(Main.screenPosition.Y / 16f) > Main.rockLayer + 60.0 && (double)(Main.screenPosition.Y / 16f) < num2 - 60.0) {
-				if (Main.player[Main.myPlayer].ZoneSnow) {
+			else if ((double)(Main.screenPosition.Y / 16f) > Main.rockLayer + 60.0 && (double)(Main.screenPosition.Y / 16f) < magmaLayer - 60.0)
+			{
+				if (Main.player[Main.myPlayer].ZoneSnow)
+				{
 					return ModContent.GetInstance<ConfectionUndergroundSnowBackgroundStyle>();
 				}
 				return ModContent.GetInstance<ConfectionUndergroundBackgroundStyle>();
@@ -73,219 +66,388 @@ public class ConfectionBiome : ModBiome
 			{
 				if (Main.drunkWorld && !Main.remixWorld)
 				{
-					return UpdateAudio_DecideOnNewConfectionMusic();
+					return DecideConfectionMusic();
 				}
 				else
 				{
-					return UpdateAudio_DecideOnTOWConfectionMusic();
+					return DecideConfectionOtherworldMusic();
 				}
 			}
 			else if (!Main.gameMenu && Main.drunkWorld && !Main.remixWorld)
 			{
-				return UpdateAudio_DecideOnTOWConfectionMusic();
+				return DecideConfectionOtherworldMusic();
 			}
 			else
 			{
-				return UpdateAudio_DecideOnNewConfectionMusic();
+				return DecideConfectionMusic();
 			}
 		}
 	}
 
-	private int UpdateAudio_DecideOnTOWConfectionMusic()
+	private int DecideConfectionOtherworldMusic()
 	{
-		int newMusic = MusicID.OtherworldlyHallow;
-		if ((double)Main.LocalPlayer.position.Y >= Main.worldSurface * 16.0 + (double)(Main.screenHeight / 2) && !WorldGen.oceanDepths((int)(Main.screenPosition.X + (float)(Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (float)(Main.screenHeight / 2)) / 16))
+		int music = MusicID.OtherworldHallow;
+		int x = (int)(Main.SceneMetrics.Center.X / 16f);
+		int y = (int)(Main.SceneMetrics.Center.Y / 16f);
+		Tile tile = WorldGen.InWorld(x, y) ? Main.tile[x, y] : Main.tile[0, 0];
+		if (tile.WallType == WallID.LihzahrdBrickUnsafe)
 		{
-			if (Main.remixWorld && (double)Main.LocalPlayer.position.Y >= Main.rockLayer * 16.0 + (double)(Main.screenHeight / 2))
+			music = MusicID.OtherworldDungeon;
+		}
+		else if (Main.SceneMetrics.ZoneDungeon)
+		{
+			music = MusicID.OtherworldDungeon;
+		}
+		else if ((Main.bgStyle == 9 && (double)Main.SceneMetrics.Center.Y < Main.worldSurface * 16.0 + (double)(Main.screenHeight / 2)) || Main.undergroundBackground == 2)
+		{
+			music = MusicID.OtherworldMushroom;
+		}
+		else if (Main.SceneMetrics.ZoneCorrupt)
+		{
+			if (Main.SceneMetrics.ZoneCrimson && Main.SceneMetrics.BloodTileCount > Main.SceneMetrics.EvilTileCount)
 			{
-				if (Main.LocalPlayer.ZoneUndergroundDesert)
+				music = (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2)) ? MusicID.OtherworldUndergroundCrimson : MusicID.OtherworldCrimson;
+			}
+			else if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.OtherworldUndergroundCorruption;
+			}
+			else
+			{
+				music = MusicID.OtherworldCorruption;
+			}
+		}
+		else if (Main.SceneMetrics.ZoneCrimson)
+		{
+			music = (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2)) ? MusicID.OtherworldUndergroundCrimson : MusicID.OtherworldCrimson;
+		}
+		else if (Main.SceneMetrics.ZoneMeteor)
+		{
+			music = MusicID.OtherworldEerie;
+		}
+		else if (Main.SceneMetrics.ZoneGraveyard)
+		{
+			music = MusicID.OtherworldEerie;
+		}
+		else if (Main.SceneMetrics.ZoneJungle)
+		{
+			music = (Main.remixWorld && Main.SceneMetrics.Center.Y < Main.worldSurface * 16.0 + (Main.screenHeight / 2)) ? MusicID.OtherworldSpace : MusicID.OtherworldJungle;
+		}
+		else if (Main.SceneMetrics.ZoneSnow)
+		{
+			if (Main.remixWorld)
+			{
+				if (Main.SceneMetrics.Center.Y < Main.rockLayer * 16.0 + (Main.screenHeight / 2))
 				{
-					newMusic = MusicID.OtherworldlyDesert;
-				}
-				else if (Main.cloudAlpha > 0f)
-				{
-					newMusic = MusicID.OtherworldlyRain;
+					music = (Main.SceneMetrics.Center.Y <= Main.worldSurface * 16.0 + (Main.screenHeight / 2)) ? music = MusicID.OtherworldSpace : music = MusicID.OtherworldIce;
 				}
 				else
 				{
-					newMusic = MusicID.OtherworldlyHallow;
+					music = MusicID.OtherworldSnow;
+				}
+			}
+			else if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.OtherworldIce;
+			}
+			else
+			{
+				music = MusicID.OtherworldSnow;
+			}
+		}
+		else if (Main.SceneMetrics.Center.Y >= Main.worldSurface * 16.0 + (Main.screenHeight / 2) && !WorldGen.oceanDepths((int)(Main.screenPosition.X + (Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (Main.screenHeight / 2)) / 16))
+		{
+			if (Main.remixWorld && Main.SceneMetrics.Center.Y >= Main.rockLayer * 16.0 + (Main.screenHeight / 2))
+			{
+				if (Main.SceneMetrics.ZoneUndergroundDesert)
+				{
+					music = MusicID.OtherworldDesert;
+				}
+				else if (Main.cloudAlpha > 0f)
+				{
+					music = MusicID.OtherworldRain;
+				}
+				else
+				{
+					music = MusicID.OtherworldHallow;
 				}
 			}
 			else
 			{
-				newMusic = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/OtherworldlyConfectionUnderground");
+				music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/OtherworldlyConfectionUnderground");
 			}
 		}
 		else if (Main.dayTime)
 		{
 			if (Main.cloudAlpha > 0f && !Main.gameMenu)
 			{
-				newMusic = MusicID.OtherworldlyRain;
+				music = MusicID.OtherworldRain;
 			}
 			else
 			{
-				newMusic = MusicID.OtherworldlyHallow;
+				music = MusicID.OtherworldHallow;
 			}
 		}
 		else if (Main._shouldUseStormMusic)
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.OtherworldlyEerie;
+				music = MusicID.OtherworldEerie;
 			}
 			else
 			{
-				newMusic = MusicID.OtherworldlyRain;
+				music = MusicID.OtherworldRain;
 			}
 		}
 		else if (WorldGen.oceanDepths((int)(Main.screenPosition.X + (float)(Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (float)(Main.screenHeight / 2)) / 16))
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.OtherworldlyEerie;
+				music = MusicID.OtherworldEerie;
 			}
 			else
 			{
-				newMusic = MusicID.OtherworldlyOcean;
+				music = MusicID.OtherworldOcean;
 			}
 		}
-		else if (Main.LocalPlayer.ZoneDesert)
+		else if (Main.SceneMetrics.ZoneDesert)
 		{
-			newMusic = MusicID.OtherworldlyDesert;
+			music = MusicID.OtherworldDesert;
 		}
 		else if (Main.remixWorld)
 		{
-			newMusic = MusicID.OtherworldlySpace;
+			music = MusicID.OtherworldSpace;
 		}
 		else if (!Main.dayTime)
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.OtherworldlyEerie;
-			}
-			else if (Main.cloudAlpha > 0f && !Main.gameMenu)
-			{
-				newMusic = MusicID.OtherworldlyNight;
+				music = MusicID.OtherworldEerie;
 			}
 			else
 			{
-				newMusic = MusicID.OtherworldlyNight;
+				music = MusicID.OtherworldNight;
 			}
 		}
-		return newMusic;
+		return music;
 	}
 
-	private int UpdateAudio_DecideOnNewConfectionMusic()
+	private int DecideConfectionMusic()
 	{
-		int newMusic = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
-		bool flag10 = Main.LocalPlayer.townNPCs > 2f;
-		if (Main.SceneMetrics.ShadowCandleCount > 0 || Main.LocalPlayer.inventory[Main.LocalPlayer.selectedItem].type == ItemID.ShadowCandle)
+		int music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
+		bool inTown = Main.SceneMetrics.TownNPCCount >= 3 && !Main.SceneMetrics.ZoneShadowCandle;
+		int x = (int)(Main.SceneMetrics.Center.X / 16f);
+		int y = (int)(Main.SceneMetrics.Center.Y / 16f);
+		Tile tile = (WorldGen.InWorld(x, y) ? Main.tile[x, y] : Main.tile[0, 0]);
+		if (tile.WallType == WallID.LihzahrdBrickUnsafe)
 		{
-			flag10 = false;
+			music = MusicID.Temple;
 		}
-		if ((double)Main.LocalPlayer.position.Y >= Main.worldSurface * 16.0 + (double)(Main.screenHeight / 2) && (Main.remixWorld || !WorldGen.oceanDepths((int)(Main.screenPosition.X + (float)(Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (float)(Main.screenHeight / 2)) / 16)))
+		else if (Main.SceneMetrics.ZoneDungeon)
 		{
-			if (Main.remixWorld && (double)Main.LocalPlayer.position.Y >= Main.rockLayer * 16.0 + (double)(Main.screenHeight / 2))
+			music = MusicID.Dungeon;
+		}
+		else if ((Main.bgStyle == 9 && Main.SceneMetrics.Center.Y < Main.worldSurface * 16.0 + (Main.screenHeight / 2)) || Main.undergroundBackground == 2)
+		{
+			music = MusicID.Mushroom;
+		}
+		else if (Main.SceneMetrics.ZoneCorrupt)
+		{
+			if (Main.SceneMetrics.ZoneCrimson && Main.SceneMetrics.BloodTileCount > Main.SceneMetrics.EvilTileCount)
 			{
-				newMusic = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
+				if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+				{
+					music = MusicID.UndergroundCrimson;
+				}
+				else
+				{
+					music = MusicID.Crimson;
+				}
+			}
+			else if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.UndergroundCorruption;
 			}
 			else
 			{
-				newMusic = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/ConfectionUnderground");
+				music = MusicID.Corruption;
 			}
+		}
+		else if (Main.SceneMetrics.ZoneCrimson)
+		{
+			if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.UndergroundCrimson;
+			}
+			else
+			{
+				music = MusicID.Crimson;
+			}
+		}
+		else if (Main.SceneMetrics.ZoneMeteor)
+		{
+			music = MusicID.Eerie;
+		}
+		else if (Main.SceneMetrics.ZoneGraveyard)
+		{
+			music = MusicID.Graveyard;
+		}
+		else if (Main.SceneMetrics.ZoneUndergroundDesert)
+		{
+			music = MusicID.UndergroundDesert;
+		}
+		else if (Main.SceneMetrics.ZoneDesert)
+		{
+			music = MusicID.Desert;
+		}
+		else if (Main.SceneMetrics.ZoneJungle)
+		{
+			if (Main.remixWorld)
+			{
+				if (Main.SceneMetrics.Center.Y > Main.rockLayer * 16.0 + (Main.screenHeight / 2))
+				{
+					music = MusicID.JungleDay;
+				}
+				else if (music == 7 && Main.SceneMetrics.Center.Y > (Main.rockLayer - 50.0) * 16.0 + (Main.screenHeight / 2))
+				{
+					music = MusicID.JungleDay;
+				}
+				else if (Main.SceneMetrics.Center.Y < Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+				{
+					music = (Main.dayTime ? MusicID.SpaceDay : MusicID.SpaceNight);
+				}
+				else
+				{
+					music = MusicID.UndergroundJungle;
+				}
+			}
+			else if (Main.SceneMetrics.Center.Y > Main.rockLayer * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.UndergroundJungle;
+			}
+			else if (Main.newMusic == MusicID.UndergroundJungle && Main.SceneMetrics.Center.Y > (Main.rockLayer - 50.0) * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.UndergroundJungle;
+			}
+			else if (Main._shouldUseStormMusic && Main.SceneMetrics.Center.Y < Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicID.Storm;
+			}
+			else if (Main.dayTime)
+			{
+				music = MusicID.JungleDay;
+			}
+			else
+			{
+				music = MusicID.JungleNight;
+			}
+		}
+		else if (Main.SceneMetrics.ZoneSnow)
+		{
+			if (Main.SceneMetrics.Center.Y > Main.worldSurface * 16.0 + (Main.screenHeight / 2))
+			{
+				if (Main.remixWorld && Main.SceneMetrics.Center.Y > Main.rockLayer * 16.0 + (Main.screenHeight / 2))
+				{
+					music = MusicID.Snow;
+				}
+				else
+				{
+					music = MusicID.Ice;
+				}
+			}
+			else if (Main.remixWorld)
+			{
+				music = (Main.dayTime ? MusicID.SpaceDay : MusicID.SpaceNight);
+			}
+			else
+			{
+				music = MusicID.Snow;
+			}
+		}
+		else if (Main.SceneMetrics.Center.Y >= Main.worldSurface * 16.0 + (Main.screenHeight / 2) && (Main.remixWorld || !WorldGen.oceanDepths((int)(Main.screenPosition.X + (Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (Main.screenHeight / 2)) / 16)))
+		{
+			if (Main.remixWorld && Main.SceneMetrics.Center.Y >= Main.rockLayer * 16.0 + (Main.screenHeight / 2))
+			{
+				music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
+			}
+			else
+			{
+				music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/ConfectionUnderground");
+			}
+			return music;
 		}
 		else if (Main.dayTime)
 		{
 			if (Main._shouldUseStormMusic)
 			{
-				newMusic = MusicID.Monsoon;
+				music = MusicID.Storm;
 			}
 			else if (Main.cloudAlpha > 0f && !Main.gameMenu)
 			{
-				newMusic = MusicID.Rain;
+				music = MusicID.Rain;
 			}
 			else if (Main._shouldUseWindyDayMusic && !Main.remixWorld)
 			{
-				newMusic = MusicID.WindyDay;
+				music = MusicID.WindyDay;
 			}
 			else
 			{
-				newMusic = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
+				music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Confection");
 			}
 		}
 		else if (Main._shouldUseStormMusic)
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.Eerie;
+				music = MusicID.Eerie;
 			}
 			else
 			{
-				newMusic = MusicID.Monsoon;
+				music = MusicID.Storm;
 			}
 		}
 		else if (WorldGen.oceanDepths((int)(Main.screenPosition.X + (float)(Main.screenWidth / 2)) / 16, (int)(Main.screenPosition.Y + (float)(Main.screenHeight / 2)) / 16))
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.Eerie;
+				music = MusicID.Eerie;
 			}
-			else if (flag10)
+			else if (inTown)
 			{
 				if (Main.dayTime)
 				{
-					newMusic = MusicID.TownDay;
+					music = MusicID.TownDay;
 				}
 				else
 				{
-					newMusic = MusicID.TownNight;
+					music = MusicID.TownNight;
 				}
 			}
 			else
 			{
-				newMusic = (Main.dayTime ? MusicID.Ocean : MusicID.OceanNight);
-			}
-		}
-		else if (Main.LocalPlayer.ZoneDesert)
-		{
-			if ((double)Main.LocalPlayer.position.Y >= Main.worldSurface * 16.0)
-			{
-				int num6 = (int)(Main.LocalPlayer.Center.X / 16f);
-				int num7 = (int)(Main.LocalPlayer.Center.Y / 16f);
-				if (WorldGen.InWorld(num6, num7) && (WallID.Sets.Conversion.Sandstone[Main.tile[num6, num7].WallType] || WallID.Sets.Conversion.HardenedSand[Main.tile[num6, num7].WallType]))
-				{
-					newMusic = MusicID.UndergroundDesert;
-				}
-				else
-				{
-					newMusic = MusicID.Desert;
-				}
-			}
-			else
-			{
-				newMusic = MusicID.Desert;
+				music = (Main.dayTime ? MusicID.OceanDay : MusicID.OceanNight);
 			}
 		}
 		else if (Main.remixWorld)
 		{
-			newMusic = (Main.dayTime ? MusicID.SpaceDay : MusicID.Space);
+			music = (Main.dayTime ? MusicID.SpaceDay : MusicID.SpaceNight);
 		}
 		else if (!Main.dayTime)
 		{
 			if (Main.bloodMoon)
 			{
-				newMusic = MusicID.Eerie;
+				music = MusicID.Eerie;
 			}
 			else if (Main.cloudAlpha > 0f && !Main.gameMenu)
 			{
-				newMusic = MusicID.Rain;
+				music = MusicID.Rain;
 			}
 			else
 			{
-				newMusic = MusicID.Night;
+				music = MusicID.OverworldNight;
 			}
 		}
-		return newMusic;
+		return music;
 	}
 
 	public override string MapBackground => BackgroundPath;

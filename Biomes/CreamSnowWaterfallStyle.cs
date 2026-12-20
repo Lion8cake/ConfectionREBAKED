@@ -1,10 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using System.Reflection;
 using Terraria;
-using Terraria.GameContent;
-using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 using static Terraria.WaterfallManager;
 
@@ -13,11 +9,11 @@ namespace TheConfectionRebirth.Biomes
     public class CreamSnowWaterfallStyle : ConfectionModWaterfallStyle
     {
 		public override bool PreDraw(int currentWaterfallData, int i, int j, SpriteBatch spriteBatch) {
-			int waterfallDist = (int)typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			int rainFrameForeground = (int)typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			int rainFrameBackground = (int)typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			int snowFrameForeground = (int)typeof(WaterfallManager).GetField("snowFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			WaterfallData[] waterfalls = (WaterfallData[])typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
+			int waterfallDist = Main.instance.waterfallManager.GetWaterfallDist();
+			int rainFrameForeground = Main.instance.waterfallManager.GetRainFrameForeground();
+			int rainFrameBackground = Main.instance.waterfallManager.GetRainFrameBackground();
+			int snowFrameForeground = Main.instance.waterfallManager.GetSnowFrameForeground();
+			WaterfallData[] waterfalls = Main.instance.waterfallManager.GetWaterfalls();
 			int num15;
 			if (Main.drewLava) {
 				return false;

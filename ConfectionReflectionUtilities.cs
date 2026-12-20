@@ -5,10 +5,10 @@ using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 using Terraria.UI;
+using static Terraria.WaterfallManager;
 
 namespace TheConfectionRebirth 
 {
-	//Massive thanks to the owner of polarities for helping me with this utility system for wind, single handedly introduced me to the whole wind system and tile drawing functions
 	public static class ConfectionReflectionUtilities {
 		public static void Load() {
 			_addSpecialPointSpecialPositions = typeof(TileDrawing).GetField("_specialPositions", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -35,6 +35,12 @@ namespace TheConfectionRebirth
 			_addDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
 
 			_addActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic);
+
+			_addWaterfallDist = typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_addRainFrameBackground = typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_addRainFrameForeground = typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_addWaterfalls = typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_addSnowFrameForeground = typeof(WaterfallManager).GetField("snowFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 		}
 
 		public static void Unload() {
@@ -55,6 +61,11 @@ namespace TheConfectionRebirth
 			_addGetShimmerEquivalentType = null;
 			_addFindDecraftAmount = null;
 			_addActColor = null;
+			_addWaterfallDist = null;
+			_addRainFrameBackground = null;
+			_addRainFrameForeground = null;
+			_addWaterfalls = null;
+			_addSnowFrameForeground = null;
 		}
 
 		public static FieldInfo _addSpecialPointSpecialPositions;
@@ -81,6 +92,12 @@ namespace TheConfectionRebirth
 		public static MethodInfo _addDamage_GetHitbox;
 
 		public static MethodInfo _addActColor;
+
+		public static FieldInfo _addWaterfallDist;
+		public static FieldInfo _addRainFrameForeground;
+		public static FieldInfo _addRainFrameBackground;
+		public static FieldInfo _addWaterfalls;
+		public static FieldInfo _addSnowFrameForeground;
 
 		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
@@ -294,6 +311,66 @@ namespace TheConfectionRebirth
 				return (Color)_addActColor.Invoke(tile, [oldColor]);
 			}
 			return Color.White;
+		}
+
+		public static int GetWaterfallDist(this WaterfallManager self)
+		{
+			if (_addWaterfallDist != null)
+			{
+				if (_addWaterfallDist.GetValue(self) is int waterfallDist)
+				{
+					return waterfallDist;
+				}
+			}
+			return 0;
+		}
+
+		public static int GetRainFrameForeground(this WaterfallManager self)
+		{
+			if (_addRainFrameForeground != null)
+			{
+				if (_addRainFrameForeground.GetValue(self) is int rainFrameForeground)
+				{
+					return rainFrameForeground;
+				}
+			}
+			return 0;
+		}
+
+		public static int GetRainFrameBackground(this WaterfallManager self)
+		{
+			if (_addRainFrameBackground != null)
+			{
+				if (_addRainFrameBackground.GetValue(self) is int rainFrameBackground)
+				{
+					return rainFrameBackground;
+				}
+			}
+			return 0;
+		}
+
+		public static WaterfallData[] GetWaterfalls(this WaterfallManager self)
+		{
+			if (_addWaterfalls != null)
+			{
+				if (_addWaterfalls.GetValue(self) is WaterfallData[] waterfalls)
+				{
+					return waterfalls;
+				}
+			}
+			return System.Array.Empty<WaterfallData>();
+		}
+
+		public static int GetSnowFrameForeground(this WaterfallManager self)
+		{
+			if (_addSnowFrameForeground != null)
+			{
+				if (_addSnowFrameForeground.GetValue(self) is int snowFrameForeground)
+				{
+					return snowFrameForeground;
+				}
+			}
+			return 0;
 		}
 	}
 }

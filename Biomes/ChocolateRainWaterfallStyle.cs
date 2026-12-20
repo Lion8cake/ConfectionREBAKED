@@ -1,7 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 using static Terraria.WaterfallManager;
@@ -11,10 +9,10 @@ namespace TheConfectionRebirth.Biomes
     public class ChocolateRainWaterfallStyle : ConfectionModWaterfallStyle
     {
 		public override bool PreDraw(int i, int x, int y, SpriteBatch spriteBatch) {
-			int waterfallDist = (int)typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			int rainFrameForeground = (int)typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			int rainFrameBackground = (int)typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
-			WaterfallData[] waterfalls = (WaterfallData[])typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.waterfallManager);
+			int waterfallDist = Main.instance.waterfallManager.GetWaterfallDist();
+			int rainFrameForeground = Main.instance.waterfallManager.GetRainFrameForeground();
+			int rainFrameBackground = Main.instance.waterfallManager.GetRainFrameBackground();
+			WaterfallData[] waterfalls = Main.instance.waterfallManager.GetWaterfalls();
 			int num15;
 			if (Main.drewLava) {
 				return false;
