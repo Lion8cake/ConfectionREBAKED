@@ -6,7 +6,8 @@ namespace TheConfectionRebirth.EmoteBubbles
 {
 	public class ItemSlammer : ModEmoteBubble
 	{
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			AddToCategory(EmoteID.Category.Items);
 		}
 
