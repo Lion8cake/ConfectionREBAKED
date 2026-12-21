@@ -1,8 +1,5 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -41,10 +38,9 @@ namespace TheConfectionRebirth.NPCs
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.CrookedCookie")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.CrookedCookie")
+			]);
         }
 
         public override void AI()

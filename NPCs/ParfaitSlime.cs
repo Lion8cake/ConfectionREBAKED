@@ -45,15 +45,14 @@ namespace TheConfectionRebirth.NPCs
             AnimationType = NPCID.Crimslime;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<ParfaitSlimeBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.ParfaitSlime")
-            });
+            ]);
         }
 
 		public override void OnSpawn(IEntitySource source)
@@ -243,12 +242,12 @@ namespace TheConfectionRebirth.NPCs
             npcLoot.Add(ItemDropRule.NormalvsExpert(ItemID.SlimeStaff, 10000, 7000));
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

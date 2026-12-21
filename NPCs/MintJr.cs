@@ -37,15 +37,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.aiStyle = -1;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<MintJrBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.MintJr")
-            });
+            ]);
         }
 
 		public override void AI() {

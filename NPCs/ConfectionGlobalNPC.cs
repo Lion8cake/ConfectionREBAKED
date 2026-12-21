@@ -6,7 +6,6 @@ using Terraria.ModLoader;
 using static Terraria.GameContent.ItemDropRules.Chains;
 using static Terraria.GameContent.ItemDropRules.Conditions;
 using TheConfectionRebirth.ModSupport;
-using TheConfectionRebirth.Items.Placeable;
 using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Buffs.NeapoliniteBuffs;
@@ -19,6 +18,8 @@ using Terraria.DataStructures;
 using System.Collections.Generic;
 using Terraria.GameContent.Events;
 using Terraria.Localization;
+using System.Net.Http.Headers;
+using TheConfectionRebirth.Tiles;
 
 namespace TheConfectionRebirth.NPCs
 {
@@ -161,10 +162,10 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
+		public override void EditSpawnPool(IDictionary<int, float> pool, NPC.Spawner spawner)
 		{
-			SpawnNPC_ConfectionNPC(spawnInfo, 0, out bool blockVanillaSpawn);
-			if (blockVanillaSpawn)
+			SpawnAnConfectionNPC(spawner, 0, out bool doVanillaSpawns);
+			if (!doVanillaSpawns)
 			{
 				if (pool.ContainsKey(0))
 				{
@@ -173,30 +174,15 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		private static int SpawnNPC_TryFindingProperGroundTileType(int spawnTileType, int x, int y)
-		{
-			if (!NPC.IsValidSpawningGroundTile(x, y))
-			{
-				for (int i = y + 1; i < y + 30; i++)
-				{
-					if (NPC.IsValidSpawningGroundTile(x, i))
-					{
-						return Main.tile[x, i].TileType;
-					}
-				}
-			}
-			return spawnTileType;
-		}
-
 		/// <summary>
 		/// Used to repeat less code and to have all the spawn conditions in 1 place, this is to get as close as possible to vanilla spawning
 		/// </summary>
 		/// <param name="spawnInfo"></param>
 		/// <param name="npcType"></param>
 		/// <returns></returns>
-		public static float SpawnNPC_ConfectionNPC(NPCSpawnInfo spawnInfo, int npcType)
+		public static float SpawnAnConfectionNPC(NPC.Spawner spawner, int npcType)
 		{
-			return SpawnNPC_ConfectionNPC(spawnInfo, npcType, out _);
+			return SpawnAnConfectionNPC(spawner, npcType, out _);
 		}
 
 		/// <summary>
@@ -206,493 +192,307 @@ namespace TheConfectionRebirth.NPCs
 		/// <param name="npcType"></param>
 		/// <param name="blockVanillaSpawn"></param>
 		/// <returns></returns>
-		public static float SpawnNPC_ConfectionNPC(NPCSpawnInfo spawnInfo, int npcType, out bool blockVanillaSpawn)
+		public static float SpawnAnConfectionNPC(NPC.Spawner spawner, int npcType, out bool doVanillaSpawn)
 		{
-			blockVanillaSpawn = false;
-			int x = spawnInfo.SpawnTileX;
-			int y = spawnInfo.SpawnTileY;
-			Player player = spawnInfo.Player;
-			int spawnTile = spawnInfo.SpawnTileType;
-			int tileType = Main.tile[x, y].TileType; //num56
-			tileType = SpawnNPC_TryFindingProperGroundTileType(tileType, x, y);
-			int wall = Main.tile[x, y - 1].WallType; //num58
-			if (Main.tile[x, y - 2].WallType == 244 || Main.tile[x, y].WallType == 244)
-			{
-				wall = 244;
-			}
-			//called surface yet gets above the ROCK layer not surface, this includes the dirt layer too
-			bool surface = (double)y <= Main.rockLayer; //num9
-														//true surface and its additional conditions
-			bool surface2 = (double)y <= Main.worldSurface; //num13
-			bool dirtLayer = (double)y >= Main.rockLayer; //num14
-			bool raining = Main.cloudAlpha > 0f; //num17
-			bool beach = (double)y <= Main.worldSurface && (x < WorldGen.beachDistance || x > Main.maxTilesX - WorldGen.beachDistance); //num16
-			if (Main.remixWorld)
-			{
-				raining = Main.raining;
-				dirtLayer = ((double)y > Main.worldSurface && (double)y < Main.rockLayer);
-				surface = (double)y > Main.rockLayer && y <= Main.maxTilesY - 190;
-				if (player.ZoneCorrupt || player.ZoneCrimson)
-				{
-					beach = false;
-				}
-				if ((double)x < (double)Main.maxTilesX * 0.43 || (double)x > (double)Main.maxTilesX * 0.57)
-				{
-					if ((double)y > Main.rockLayer - 200.0 && y < Main.maxTilesY - 200 && Main.rand.Next(2) == 0)
-					{
-						beach = true;
-					}
-				}
-				if ((double)y > Main.rockLayer - 20.0)
-				{
-					if (y <= Main.maxTilesY - 190 && !Main.rand.NextBool(3))
-					{
-						surface2 = true;
-						Main.dayTime = false;
-						if (Main.rand.NextBool(2))
-						{
-							Main.dayTime = true;
-						}
-					}
-					else if ((Main.bloodMoon || (Main.eclipse && Main.dayTime)) && (double)x > (double)Main.maxTilesX * 0.38 + 50.0 && (double)x < (double)Main.maxTilesX * 0.62)
-					{
-						surface2 = true;
-					}
-				}
-			}
+			// TODO: Test when done to see if current spawns actually spawn and vanilla spawns are blocked
+			// Current NPCs that do not spawn but call this method:
+			// Chocolate Bunny
+			// Chocolate Frog
+			// Crazy Cone
+			// Creamsand Witch
+			// Dudley
+			// Foamin' Float
+			// Gummy Worm
+			// Icecream Gal
+			// Icecreamer
+			// Prickster
+			// Wild Willy
+			// Unfirm...?
+			//
+			// based on the Terraria.NPC.Spawner.SpawnAnNPC method, use that as a guide to implement certain NPCs
+			// Also make sure to optimise conditions
 
-			//spawning, adapted from vanilla SpawnNPC method in NPC.cs
-			if (!((player.ZoneTowerNebula) || (player.ZoneTowerVortex) || (player.ZoneTowerStardust) || (player.ZoneTowerSolar) || (spawnInfo.Sky) || (spawnInfo.Invasion) || (wall == 244 && !Main.remixWorld) || (Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY].WallType == 62 || spawnInfo.SpiderCave)))
+			doVanillaSpawn = true;
+
+			if (spawner.ZoneTowerNebula)
 			{
-				if ((NPC.SpawnTileOrAboveHasAnyWallInSet(x, y, WallID.Sets.AllowsUndergroundDesertEnemiesToSpawn) || spawnInfo.DesertCave) && WorldGen.checkUnderground(x, y))
+			}
+			else if (spawner.ZoneTowerVortex)
+			{
+			}
+			else if (spawner.ZoneTowerStardust)
+			{
+			}
+			else if (spawner.ZoneTowerSolar)
+			{
+			}
+			else if (spawner.skyMob)
+			{
+			}
+			else if (spawner.invaders)
+			{
+			}
+			else if (spawner.SpawnWallType == WallID.LivingWoodUnsafe && !Main.remixWorld)
+			{
+			}
+			else if ((Main.tile[spawner.SpawnTileX, spawner.SpawnTileY].WallType == WallID.SpiderUnsafe || spawner.spawnSpider) && spawner.CheckToSpawnSpider(spawner.SpawnTileX, spawner.SpawnTileY))
+			{
+			}
+			else if ((NPC.Spawner.SpawnTileOrAboveHasAnyWallInSet(spawner.SpawnTileX, spawner.SpawnTileY, WallID.Sets.AllowsUndergroundDesertEnemiesToSpawn) || spawner.spawnUndergroundDesert) && WorldGen.checkUnderground(spawner.SpawnTileX, spawner.SpawnTileY))
+			{
+				if (Main.hardMode && Main.rand.Next(5) != 0)
 				{
-					//spawn Sugar ghoul here
-					float num68 = 1.15f;
-					if ((double)y > (Main.rockLayer * 2.0 + (double)Main.maxTilesY) / 3.0)
+					List<int> list = new List<int>();
+					
+					if (spawner.ZoneCorrupt)
 					{
-						num68 *= 0.5f;
+						list.Add(NPCID.DesertGhoulCorruption);
+						list.Add(NPCID.DesertGhoulCorruption);
 					}
-					else if ((double)y > Main.rockLayer)
+					if (spawner.ZoneCrimson)
 					{
-						num68 *= 0.85f;
+						list.Add(NPCID.DesertGhoulCrimson);
+						list.Add(NPCID.DesertGhoulCrimson);
 					}
-					else if (Main.hardMode && !Main.rand.NextBool(5))
+					if (spawner.ZoneHallow)
 					{
-						//blockVanillaSpawn = true; //dont need to block
-						switch (Main.rand.Next(3))
+						list.Add(NPCID.DesertGhoulHallow);
+						list.Add(NPCID.DesertGhoulHallow);
+					}
+					if (spawner.Player.InModBiome<ConfectionBiome>())
+					{
+						list.Add(ModContent.NPCType<SugarGhoul>());
+						list.Add(ModContent.NPCType<SugarGhoul>());
+					}
+					if (list.Count == 0)
+					{
+						list.Add(NPCID.DesertGhoul);
+						list.Add(NPCID.DesertGhoul);
+					}
+					if (spawner.ZoneCorrupt || spawner.ZoneCrimson)
+					{
+						list.Add(NPCID.DesertDjinn);
+						list.Add(NPCID.DesertLamiaDark);
+					}
+					else
+					{
+						list.Add(NPCID.DesertScorpionWalk);
+						list.Add(NPCID.DesertLamiaLight);
+					}
+					list.Add(NPCID.DesertBeast);
+					int type = Utils.SelectRandom(Main.rand, list.ToArray());
+					float spawnChance = 0f;
+					if (type >= NPCID.Count)
+					{
+						doVanillaSpawn = false;
+					}
+					if (type == npcType)
+					{
+						spawnChance = 1f;
+					}
+					list.Clear();
+					return spawnChance;
+				}
+			}
+			else if ((!spawner.spawnFriendly || (!NPC.savedAngler && !NPC.AnyNPCs(376))) && spawner.waterTile && spawner.isOcean)
+			{
+			}
+			else if (!spawner.waterTile && !NPC.savedAngler && !NPC.AnyNPCs(376) && (spawner.SpawnTileX < WorldGen.beachDistance || spawner.SpawnTileX > Main.maxTilesX - WorldGen.beachDistance) && Main.tileSand[spawner.SpawnTileType] && ((double)spawner.SpawnTileY < Main.worldSurface || Main.remixWorld))
+			{
+			}
+			else if (spawner.spawnFriendly)
+			{
+			}
+			else if (spawner.ZoneDungeon)
+			{
+			}
+			else if (spawner.ZoneMeteor)
+			{
+			}
+			else
+			{
+				if (DD2Event.Ongoing && spawner.ZoneOldOneArmy)
+				{
+					return 0f;
+				}
+				if ((Main.remixWorld || (double)spawner.SpawnTileY <= Main.worldSurface) && !Main.dayTime && Main.snowMoon)
+				{
+				}
+				else if ((Main.remixWorld || (double)spawner.SpawnTileY <= Main.worldSurface) && !Main.dayTime && Main.pumpkinMoon)
+				{
+				}
+				else if (((double)spawner.SpawnTileY <= Main.worldSurface || (Main.remixWorld && (double)spawner.SpawnTileY > Main.rockLayer)) && Main.dayTime && Main.eclipse)
+				{
+				}
+				else if (spawner.CheckToSpawnUndergroundFairy(spawner.SpawnTileX, spawner.SpawnTileY))
+				{
+				}
+				else if (Main.hardMode && spawner.SpawnTileType == TileID.MushroomGrass && spawner.waterTile)
+				{
+				}
+				else if (Main.hardMode && (double)spawner.SpawnTileY > Main.worldSurface && spawner.RollLuck(Main.tenthAnniversaryWorld ? 50 : 75) == 0)
+				{
+					if (spawner.Player.InModBiome<ConfectionBiome>() && !NPC.AnyNPCs(ModContent.NPCType<BigMimicConfection>()))
+					{
+						doVanillaSpawn = false;
+						if (Main.rand.Next(2) == 0  && npcType == ModContent.NPCType<BigMimicConfection>())
+							return 1f;
+					}
+				}
+				else if (((spawner.SpawnTileType == TileID.LihzahrdBrick || spawner.SpawnTileType == TileID.WoodenSpikes) && spawner.ZoneLihzhardTemple) || (Main.remixWorld && spawner.ZoneLihzhardTemple))
+				{
+				}
+				else if (Sandstorm.Happening && spawner.ZoneSandstorm && TileID.Sets.Conversion.Sand[spawner.SpawnTileType] && NPC.Spawner.Spawning_SandstoneCheck(spawner.SpawnTileX, spawner.SpawnTileY))
+				{
+					if (!NPC.downedBoss1 && !Main.hardMode)
+					{
+					}
+					else if (Main.hardMode && !spawner.noWorms && Main.rand.Next(2) == 0)
+					{
+						if (ConfectionIDs.Sets.Confection[spawner.SpawnTileType])
 						{
-							case 0:
-								if (ModContent.NPCType<Dudley>() == npcType)
-								{
-									return 1f;
-								}
-								break;
-							default:
-								if (ModContent.NPCType<SugarGhoul>() == npcType)
-								{
-									return 1f;
-								}
-								break;
+							doVanillaSpawn = false;
+							if (npcType == ModContent.NPCType<SacchariteSharpnose>())
+							{
+								return 1f;
+							}
 						}
 					}
 				}
-				else if (spawnInfo.PlayerInTown)
+				else if (((Main.hardMode && spawner.underGround) || (Main.remixWorld && Main.rand.Next(2) == 0)) && !spawner.waterTile && (spawner.SpawnTileType == ModContent.TileType<Creamsand>() || spawner.SpawnTileType == ModContent.TileType<Creamstone>() || spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<BlueIce>()))
 				{
-					if (!((player.ZoneGraveyard) || (!spawnInfo.SafeRangeX && beach) || (spawnInfo.Water) || (tileType == TileID.SnowBlock || tileType == TileID.IceBlock) || (tileType == TileID.JungleGrass) || (tileType == TileID.Sand)))
+					doVanillaSpawn = false;
+					if (NPC.downedPlantBoss && (Main.remixWorld || (!Main.dayTime && Main.time < 16200.0)) && spawner.surfaceSpawn && spawner.RollLuck(10) == 0 && !NPC.AnyNPCs(ModContent.NPCType<RoyalCherryBug>()))
 					{
-						if ((tileType != ModContent.TileType<Tiles.CreamGrass>() && tileType != ModContent.TileType<Tiles.CreamGrassMowed>()) || !((double)y > Main.worldSurface))
+						if (npcType == ModContent.NPCType<RoyalCherryBug>())
 						{
-							return 0f;
+							return 1f;
 						}
-						blockVanillaSpawn = true;
-						bool flag27 = surface2;
-						if (Main.raining && y <= Main.UnderworldLayer)
+					}
+					else if (spawner.raining && !NPC.AnyNPCs(ModContent.NPCType<SherbetSlime>()) && spawner.RollLuck(10) == 0)
+					{
+						if (npcType == ModContent.NPCType<SherbetSlime>())
 						{
-							if (!Main.rand.NextBool(3))
+							return 1f;
+						}
+					}
+					else if (!Main.dayTime && Main.rand.Next(2) == 0)
+					{
+						if (npcType == ModContent.NPCType<Meowzer>())
+						{
+							return 1f;
+						}
+					}
+					else if (Main.rand.Next(10) == 0 || (spawner.ZoneWaterCandle && Main.rand.Next(10) == 0))
+					{
+						if (npcType == ModContent.NPCType<Rollercookie>())
+						{
+							return 1f;
+						}
+					}
+					else
+					{
+						if (npcType == ModContent.NPCType<Sprinkler>() || npcType == ModContent.NPCType<Sprinkling>())
+						{
+							return 1f;
+						}
+					}
+				}
+				else if ((spawner.SpawnTileType == TileID.Crimtane && spawner.ZoneCrimson) || spawner.SpawnTileType == TileID.CrimsonGrass || spawner.SpawnTileType == TileID.FleshIce || spawner.SpawnTileType == TileID.Crimstone || spawner.SpawnTileType == TileID.Crimsand || spawner.SpawnTileType == TileID.CrimsonJungleGrass || (Main.remixWorld && spawner.SpawnTileType == TileID.FleshBlock))
+				{
+				}
+				else if ((spawner.SpawnTileType == TileID.Demonite && spawner.ZoneCorrupt) || spawner.SpawnTileType == TileID.CorruptGrass || spawner.SpawnTileType == TileID.Ebonstone || spawner.SpawnTileType == TileID.Ebonsand || spawner.SpawnTileType == TileID.CorruptIce || spawner.SpawnTileType == TileID.CorruptJungleGrass || (Main.remixWorld && spawner.SpawnTileType == TileID.LesionBlock))
+				{
+				}
+				else if (spawner.surfaceSpawn)
+				{
+					bool flag17 = (float)Math.Abs(spawner.SpawnTileX - Main.maxTilesX / 2) / (float)(Main.maxTilesX / 2) > 0.33f;
+					if (flag17 && NPC.AnyDanger())
+					{
+						flag17 = false;
+					}
+					if (!spawner.ZoneGraveyard && Main.dayTime)
+					{
+						int num45 = Math.Abs(spawner.SpawnTileX - Main.spawnTileX);
+						if (!spawner.waterTile && num45 < Main.maxTilesX / 2 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
+						{
+							if (spawner.SpawnTileType == TileID.SnowBlock || spawner.SpawnTileType == TileID.IceBlock)
 							{
-								if (npcType == ModContent.NPCType<GummyWorm>())
+							}
+							else if (!NPC.TooWindyForButterflies && !spawner.raining && Main.dayTime && Main.rand.Next(NPC.butterflyChance) == 0 && spawner.surfaceSpawn)
+							{
+								doVanillaSpawn = false;
+								if (npcType == ModContent.NPCType<GrumbleBee>())
 								{
 									return 1f;
 								}
 							}
-							else if (!Main.rand.NextBool(3))
+						}
+						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.dayTime && Main.time < 18000.0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>()) && Main.rand.Next(4) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface && NPC.CountNPCS(ModContent.NPCType<Pip>()) + NPC.CountNPCS(ModContent.NPCType<Birdnana>()) < 6)
+						{
+							doVanillaSpawn = false;
+							if (npcType == ModContent.NPCType<Pip>() || npcType == ModContent.NPCType<Birdnana>())
 							{
-								if (npcType == ModContent.NPCType<ChocolateFrog>())
-								{
-									return 1f;
-								}
+								return 1f;
 							}
 						}
-						else if (!NPC.TooWindyForButterflies && !Main.dayTime && Main.rand.NextBool(NPC.fireFlyFriendly) && flag27)
+						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
+						{
+							doVanillaSpawn = false;
+							if (npcType == ModContent.NPCType<Pip>() || npcType == ModContent.NPCType<Birdnana>())
+							{
+								return 1f;
+							}
+						}
+						else if (!spawner.SafeRangeX && spawner.SpawnTileType == TileID.Sand && (spawner.SpawnTileX < WorldGen.beachDistance || spawner.SpawnTileX > Main.maxTilesX - WorldGen.beachDistance))
+						{
+						}
+						else if (spawner.SpawnTileType == TileID.Sand && !spawner.waterTile)
+						{
+						}
+						else if (!spawner.waterTile)
+						{
+						}
+						return 0f;
+					}
+					if (!spawner.ZoneGraveyard && !NPC.TooWindyForButterflies && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>()) && !spawner.raining && Main.rand.Next(NPC.fireFlyChance) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface)
+					{
+						if (spawner.SpawnTileType == ModContent.TileType<CreamGrass>())
 						{
 							if (npcType == ModContent.NPCType<CherryBug>())
 							{
-								if (Main.rand.NextBool(NPC.fireFlyMultiple))
-								{
-									NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8 - 16, y * 16, npcType);
-								}
-								if (Main.rand.NextBool(NPC.fireFlyMultiple))
-								{
-									NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8 + 16, y * 16, npcType);
-								}
-								if (Main.rand.NextBool(NPC.fireFlyMultiple))
-								{
-									NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8, y * 16 - 16, npcType);
-								}
-								if (Main.rand.NextBool(NPC.fireFlyMultiple))
-								{
-									NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8, y * 16 + 16, npcType);
-								}
 								return 1f;
 							}
 						}
-						else if (Main.dayTime && Main.time < 18000.0 && !Main.rand.NextBool(3) && flag27)
+						return 0f;
+					}
+				}
+				else if (spawner.underGround)
+				{
+				}
+				else if (spawner.SpawnTileY > Main.maxTilesY - 190)
+				{
+				}
+				else if (spawner.CheckToSpawnRockGolem(spawner.SpawnTileX, spawner.SpawnTileY, spawner.SpawnTileType))
+				{
+				}
+				else if (!spawner.noWorms && Main.rand.Next(100) == 0 && spawner.Player.InModBiome<ConfectionBiome>())
+				{
+					if (Main.hardMode)
+					{
+						doVanillaSpawn = false;
+						if (ModContent.NPCType<GummyWyrmHead>() == npcType)
 						{
-							int num101 = Main.rand.Next(3);
-							switch (num101)
-							{
-								case 0:
-									if (npcType == ModContent.NPCType<Pip>())
-									{
-										return 1f;
-									}
-									break;
-								default:
-									if (npcType == ModContent.NPCType<Birdnana>())
-									{
-										return 1f;
-									}
-									break;
-							}
-						}
-						else if (!NPC.TooWindyForButterflies && !Main.raining && Main.dayTime && Main.rand.NextBool(NPC.butterflyChance) && flag27)
-						{
-							if (npcType == ModContent.NPCType<GrumbleBee>())
-							{
-								return 1f;
-							}
-						}
-						else if (Main.rand.NextBool(2) && flag27)
-						{
-							int num102 = Main.rand.Next(3);
-							switch (num102)
-							{
-								case 0:
-									if (npcType == ModContent.NPCType<Pip>())
-									{
-										return 1f;
-									}
-									break;
-								default:
-									if (npcType == ModContent.NPCType<Birdnana>())
-									{
-										return 1f;
-									}
-									break;
-							}
-						}
-						else if (!(y > Main.UnderworldLayer))
-						{
-							if (Main.remixWorld)
-							{
-								if ((double)y < Main.rockLayer && (double)y > Main.worldSurface)
-								{
-									if (npcType == ModContent.NPCType<ChocolateBunny>())
-									{
-										return 1f;
-									}
-								}
-							}
-							else if (!((double)y >= Main.rockLayer && y <= Main.UnderworldLayer))
-							{
-								if (npcType == ModContent.NPCType<ChocolateBunny>())
-								{
-									return 1f;
-								}
-							}
+							return 1f;
 						}
 					}
 				}
-				else if (!((player.ZoneDungeon) || (player.ZoneMeteor) || (DD2Event.Ongoing && player.ZoneOldOneArmy) || ((Main.remixWorld || (double)y <= Main.worldSurface) && !Main.dayTime && Main.snowMoon) || ((Main.remixWorld || (double)y <= Main.worldSurface) && !Main.dayTime && Main.pumpkinMoon) || (((double)y <= Main.worldSurface || (Main.remixWorld && (double)y > Main.rockLayer)) && Main.dayTime && Main.eclipse) || (Main.hardMode && spawnTile == TileID.MushroomGrass && spawnInfo.Water)))
+				else if (Main.hardMode && (spawner.Player.InModBiome<ConfectionBiome>() & (Main.rand.Next(2) == 0)))
 				{
-					if (Main.hardMode && (double)y > Main.worldSurface && player.RollLuck(Main.tenthAnniversaryWorld ? 25 : 75) == 0) //biome mimic
+					doVanillaSpawn = false;
+					if (npcType == ModContent.NPCType<ParfaitSlime>())
 					{
-						if (Main.rand.NextBool(2) && player.InModBiome(ModContent.GetInstance<ConfectionBiome>()) && !NPC.AnyNPCs(ModContent.NPCType<BigMimicConfection>()))
-						{
-							blockVanillaSpawn = true;
-							if (npcType == ModContent.NPCType<BigMimicConfection>())
-							{
-								return 1f;
-							}
-						}
-					}
-					else if (!((((tileType == TileID.LihzahrdBrick || tileType == TileID.WoodenSpikes) && spawnInfo.Lihzahrd) || (Main.remixWorld && spawnInfo.Lihzahrd)) || (tileType == TileID.JungleGrass && ((!Main.remixWorld && (double)y > (Main.worldSurface + Main.rockLayer) / 2.0) || (Main.remixWorld && ((double)y < Main.rockLayer || Main.rand.NextBool(2)))))))
-					{
-						if (Sandstorm.Happening && player.ZoneSandstorm && TileID.Sets.Conversion.Sand[tileType] && NPC.Spawning_SandstoneCheck(x, y)) //confection sandstorm
-						{
-							if (!(!NPC.downedBoss1 && !Main.hardMode))
-							{
-								if (Main.hardMode && tileType == ModContent.TileType<Tiles.Creamsand>() && Main.rand.NextBool(3))
-								{
-									blockVanillaSpawn = true;
-									if (npcType == ModContent.NPCType<SweetGummy>())
-									{
-										return 1f;
-									}
-								}
-							}
-						}
-						else if (Main.hardMode && tileType == ModContent.TileType<Tiles.Creamsand>() && Main.rand.NextBool(2))
-						{
-							blockVanillaSpawn = true;
-							if (npcType == ModContent.NPCType<SweetGummy>())
-							{
-								return 1f;
-							}
-							else if (npcType == ModContent.NPCType<CreamsandWitchPhase1>() && Main.rand.NextBool(50)) //Temp, rework will have new spawning mechanics
-							{
-								return 1f;
-							}
-						}
-						else if (!(Main.hardMode && !spawnInfo.Water && surface && (tileType == TileID.Pearlsand || tileType == TileID.Pearlstone || tileType == TileID.HallowedGrass || tileType == TileID.HallowedIce)))
-						{
-							if (Main.hardMode && !spawnInfo.Water && surface && (tileType == ModContent.TileType<Tiles.Creamsand>() || tileType == ModContent.TileType<Tiles.Creamstone>() || tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.BlueIce>()))
-							{
-								blockVanillaSpawn = true;
-								if (NPC.downedPlantBoss && (Main.remixWorld || (!Main.dayTime && Main.time < 16200.0)) && surface2 && player.RollLuck(10) == 0 && !NPC.AnyNPCs(ModContent.NPCType<RoyalCherryBug>()))
-								{
-									if (npcType == ModContent.NPCType<RoyalCherryBug>())
-									{
-										return 1f;
-									}
-								}
-								else if (!raining || NPC.AnyNPCs(ModContent.NPCType<SherbetSlime>()) || !Main.rand.NextBool(12))
-								{
-									if (!Main.dayTime && Main.rand.NextBool(2))
-									{
-										if (player.RollLuck(500) == 0)
-										{
-											if (npcType == ModContent.NPCType<WildWilly>())
-											{
-												return 1f;
-											}
-										}
-										else
-										{
-											if (npcType == ModContent.NPCType<Meowzer>())
-											{
-												return 1f;
-											}
-										}
-									}
-									else
-									{
-										if (!Main.rand.NextBool(10) && (!player.ZoneWaterCandle || !Main.rand.NextBool(10)))
-										{
-											if (npcType == ModContent.NPCType<Sprinkler>() || npcType == ModContent.NPCType<Sprinkling>())
-											{
-												return 1f;
-											}
-										}
-										else
-										{
-											if (npcType == ModContent.NPCType<Rollercookie>())
-											{
-												return 1f;
-											}
-										}
-									}
-								}
-								else
-								{
-									if (npcType == ModContent.NPCType<SherbetSlime>())
-									{
-										return 1f;
-									}
-								}
-							}
-							else if (!spawnInfo.PlayerSafe && Main.hardMode && Main.rand.NextBool(50) && !spawnInfo.Water && dirtLayer && (tileType == ModContent.TileType<Tiles.Creamsand>() || tileType == ModContent.TileType<Tiles.Creamstone>() || tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.BlueIce>()))
-							{
-								blockVanillaSpawn = true;
-								if (npcType == ModContent.NPCType<CrazyCone>())
-								{
-									return 1f;
-								}
-							}
-							else if (!(((tileType == TileID.Crimtane && player.ZoneCrimson) || tileType == TileID.CrimsonGrass || tileType == TileID.FleshIce || tileType == TileID.Crimstone || tileType == TileID.Crimsand || tileType == TileID.CrimsonJungleGrass) || ((tileType == TileID.Demonite && player.ZoneCorrupt) || tileType == TileID.CorruptGrass || tileType == TileID.Ebonstone || tileType == TileID.Ebonsand || tileType == TileID.CorruptIce || tileType == TileID.CorruptJungleGrass)))
-							{
-								if (surface2)
-								{
-									bool flag32 = (float)Math.Abs(x - Main.maxTilesX / 2) / (float)(Main.maxTilesX / 2) > 0.33f;
-									if (flag32 && NPC.AnyDanger())
-									{
-										flag32 = false;
-									}
-									if (!player.ZoneGraveyard && Main.dayTime)
-									{
-										int num3 = Math.Abs(x - Main.spawnTileX);
-										if (!spawnInfo.Water && num3 < Main.maxTilesX / 2 && Main.rand.NextBool(15) && (tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.CreamGrassMowed>()))
-										{
-											blockVanillaSpawn = true;
-											if (!(tileType == TileID.SnowBlock || tileType == TileID.IceBlock))
-											{
-												if (!NPC.TooWindyForButterflies && !Main.raining && Main.dayTime && Main.rand.NextBool(NPC.butterflyChance) && surface2)
-												{
-													if (npcType == ModContent.NPCType<GrumbleBee>())
-													{
-														return 1f;
-													}
-												}
-												else
-												{
-													if (npcType == ModContent.NPCType<ChocolateBunny>())
-													{
-														return 1f;
-													}
-												}
-											}
-										}
-										else if (!spawnInfo.Water && num3 < Main.maxTilesX / 3 && Main.dayTime && Main.time < 18000.0 && (tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.CreamGrassMowed>()) && Main.rand.NextBool(4) && (double)y <= Main.worldSurface && NPC.CountNPCS(ModContent.NPCType<Birdnana>()) + NPC.CountNPCS(ModContent.NPCType<Pip>()) < 6)
-										{
-											blockVanillaSpawn = true;
-											int num4 = Main.rand.Next(3);
-											switch (num4)
-											{
-												case 0:
-													if (npcType == ModContent.NPCType<Pip>())
-													{
-														return 1f;
-													}
-													break;
-												default:
-													if (npcType == ModContent.NPCType<Birdnana>())
-													{
-														return 1f;
-													}
-													break;
-											}
-										}
-										else if (!spawnInfo.Water && num3 < Main.maxTilesX / 3 && Main.rand.NextBool(15) && (tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.CreamGrassMowed>()))
-										{
-											blockVanillaSpawn = true;
-											int num5 = Main.rand.Next(3);
-											switch (num5)
-											{
-												case 0:
-													if (npcType == ModContent.NPCType<Pip>())
-													{
-														return 1f;
-													}
-													break;
-												default:
-													if (npcType == ModContent.NPCType<Birdnana>())
-													{
-														return 1f;
-													}
-													break;
-											}
-										}
-									}
-									else
-									{
-										if (!player.ZoneGraveyard && !NPC.TooWindyForButterflies && (tileType == ModContent.TileType<Tiles.CreamGrass>() || tileType == ModContent.TileType<Tiles.CreamGrassMowed>()) && !Main.raining && Main.rand.NextBool(NPC.fireFlyChance) && (double)y <= Main.worldSurface)
-										{
-											blockVanillaSpawn = true;
-											if (npcType == ModContent.NPCType<CherryBug>())
-											{
-												if (Main.rand.NextBool(NPC.fireFlyMultiple))
-												{
-													NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8 - 16, y * 16, npcType);
-												}
-												if (Main.rand.NextBool(NPC.fireFlyMultiple))
-												{
-													NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8 + 16, y * 16, npcType);
-												}
-												if (Main.rand.NextBool(NPC.fireFlyMultiple))
-												{
-													NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8, y * 16 - 16, npcType);
-												}
-												if (Main.rand.NextBool(NPC.fireFlyMultiple))
-												{
-													NPC.NewNPC(NPC.GetSource_NaturalSpawn(), x * 16 + 8, y * 16 + 16, npcType);
-												}
-												return 1f;
-											}
-										}
-									}
-								}
-								else if (!((surface) || (y > Main.maxTilesY - 190)))
-								{
-									if ((tileType == ModContent.TileType<Tiles.Creamsand>() || tileType == ModContent.TileType<Tiles.Creamstone>() || tileType == ModContent.TileType<Tiles.BlueIce>()) && Main.hardMode && !spawnInfo.PlayerSafe && Main.rand.NextBool(8) && NPC.CountNPCS(ModContent.NPCType<Iscreamer>()) < 3)
-									{
-										blockVanillaSpawn = true;
-										if (npcType == ModContent.NPCType<Iscreamer>())
-										{
-											return 1f;
-										}
-									}
-									else if ((spawnTile == TileID.SnowBlock || spawnTile == TileID.IceBlock || spawnTile == TileID.BreakableIce || spawnTile == TileID.CorruptIce || spawnTile == TileID.HallowedIce || spawnTile == TileID.FleshIce || spawnTile == ModContent.TileType<Tiles.BlueIce>()) && !spawnInfo.PlayerSafe && Main.hardMode && player.InModBiome(ModContent.GetInstance<ConfectionBiome>()) && Main.rand.NextBool(30))
-									{
-										//blockVanillaSpawn = true; //dont block
-										if (npcType == ModContent.NPCType<StripedPigron>())
-										{
-											return 1f;
-										}
-									}
-									else if (!Main.rand.NextBool(2))
-									{
-										if (Main.hardMode && (player.InModBiome(ModContent.GetInstance<ConfectionBiome>()) && Main.rand.NextBool(2)))
-										{
-											if (npcType == ModContent.NPCType<ParfaitSlime>())
-											{
-												return 1f;
-											}
-										}
-										else
-										{
-											if (!(player.ZoneJungle))
-											{
-												if (!(player.ZoneGlowshroom && (spawnTile == TileID.MushroomGrass || spawnTile == TileID.MushroomBlock)))
-												{
-													if (Main.hardMode && player.InModBiome(ModContent.GetInstance<ConfectionBiome>()))
-													{
-														blockVanillaSpawn = true;
-														if (Main.rand.NextBool(5))
-														{
-															if (npcType == ModContent.NPCType<FoaminFloat>())
-															{
-																return 1f;
-															}
-														}
-														else if (Main.rand.NextBool(50) && !player.ZoneSnow)
-														{
-															if (npcType == ModContent.NPCType<GummyWyrmHead>())
-															{
-																return 1f;
-															}
-														}
-														else if (Main.rand.NextBool(80))
-														{
-															if (npcType == ModContent.NPCType<IcecreamGal>())
-															{
-																return 1f;
-															}
-														}
-														else
-														{
-															if (npcType == ModContent.NPCType<Prickster>())
-															{
-																return 1f;
-															}
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
+						return 1f;
 					}
 				}
 			}
@@ -1034,7 +834,7 @@ namespace TheConfectionRebirth.NPCs
 
 			if (npc.type == NPCID.Gastropod)
 			{
-				npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ShellBlock>(), 2, 15, 25));
+				npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Placeable.ShellBlock> (), 2, 15, 25));
 			}
 
 			if (npc.type == NPCID.BloodMummy)
@@ -1226,19 +1026,19 @@ namespace TheConfectionRebirth.NPCs
 		{
 			if (shop.NpcType == NPCID.Dryad)
 			{
-				shop.InsertAfter(ItemID.HallowedGrassEcho, ModContent.ItemType<CreamgrassWall>(), Condition.Hardmode, confectionworld);
-				shop.InsertAfter(ItemID.HallowedSeeds, ModContent.ItemType<CreamBeans>(), Condition.Hardmode, confectionworld, Condition.NotInGraveyard);
-				shop.InsertAfter(ItemID.HallowedSeeds, ModContent.ItemType<CreamBeans>(), Condition.Hardmode, hallowworld, Condition.InGraveyard);
+				shop.InsertAfter(ItemID.HallowedGrassEcho, ModContent.ItemType<Items.Placeable.CreamgrassWall>(), Condition.Hardmode, confectionworld);
+				shop.InsertAfter(ItemID.HallowedSeeds, ModContent.ItemType<Items.Placeable.CreamBeans>(), Condition.Hardmode, confectionworld, Condition.NotInGraveyard);
+				shop.InsertAfter(ItemID.HallowedSeeds, ModContent.ItemType<Items.Placeable.CreamBeans>(), Condition.Hardmode, hallowworld, Condition.InGraveyard);
 				shop.InsertAfter(ItemID.HallowedSeeds, ItemID.HallowedSeeds, Condition.Hardmode, confectionworld, Condition.InGraveyard);
 
-				shop.InsertAfter(ItemID.PottedHallowCedar, ModContent.ItemType<PottedConfectionCedar>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseFull);
-				shop.InsertAfter(ItemID.PottedHallowCedar, ModContent.ItemType<PottedConfectionCedar>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaningGibbous);
-				shop.InsertAfter(ItemID.PottedHallowTree, ModContent.ItemType<PottedConfectionTree>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseThirdQuarter);
-				shop.InsertAfter(ItemID.PottedHallowTree, ModContent.ItemType<PottedConfectionTree>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaningCrescent);
-				shop.InsertAfter(ItemID.PottedHallowPalm, ModContent.ItemType<PottedConfectionPalm>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseNew);
-				shop.InsertAfter(ItemID.PottedHallowPalm, ModContent.ItemType<PottedConfectionPalm>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaxingCrescent);
-				shop.InsertAfter(ItemID.PottedHallowBamboo, ModContent.ItemType<PottedConfectionBamboo>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseFirstQuarter);
-				shop.InsertAfter(ItemID.PottedHallowBamboo, ModContent.ItemType<PottedConfectionBamboo>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaxingGibbous);
+				shop.InsertAfter(ItemID.PottedHallowCedar, ModContent.ItemType<Items.Placeable.PottedConfectionCedar>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseFull);
+				shop.InsertAfter(ItemID.PottedHallowCedar, ModContent.ItemType<Items.Placeable.PottedConfectionCedar>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaningGibbous);
+				shop.InsertAfter(ItemID.PottedHallowTree, ModContent.ItemType<Items.Placeable.PottedConfectionTree>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseThirdQuarter);
+				shop.InsertAfter(ItemID.PottedHallowTree, ModContent.ItemType<Items.Placeable.PottedConfectionTree>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaningCrescent);
+				shop.InsertAfter(ItemID.PottedHallowPalm, ModContent.ItemType<Items.Placeable.PottedConfectionPalm>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseNew);
+				shop.InsertAfter(ItemID.PottedHallowPalm, ModContent.ItemType<Items.Placeable.PottedConfectionPalm>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaxingCrescent);
+				shop.InsertAfter(ItemID.PottedHallowBamboo, ModContent.ItemType<Items.Placeable.PottedConfectionBamboo>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseFirstQuarter);
+				shop.InsertAfter(ItemID.PottedHallowBamboo, ModContent.ItemType<Items.Placeable.PottedConfectionBamboo>(), Condition.Hardmode, confectionworld, Condition.MoonPhaseWaxingGibbous);
 
 				if (shop.TryGetEntry(ItemID.HallowedGrassEcho, out NPCShop.Entry entry))
 				{
@@ -1282,7 +1082,7 @@ namespace TheConfectionRebirth.NPCs
 			}
 			if (shop.NpcType == NPCID.WitchDoctor)
 			{
-				shop.InsertAfter(ItemID.HallowedWaterFountain, new Item(ModContent.ItemType<ConfectionWaterFountain>())
+				shop.InsertAfter(ItemID.HallowedWaterFountain, new Item(ModContent.ItemType<Items.Placeable.ConfectionWaterFountain>())
 				{
 					shopCustomPrice = Item.buyPrice(0, 4, 0, 0)
 				});
@@ -1296,7 +1096,7 @@ namespace TheConfectionRebirth.NPCs
 			}
 			if (shop.NpcType == NPCID.Painter && shop.Name == "Decor")
 			{
-				shop.InsertAfter(ItemID.Purity, new Item(ModContent.ItemType<ConfectionPainting>())
+				shop.InsertAfter(ItemID.Purity, new Item(ModContent.ItemType<Items.Placeable.ConfectionPainting>())
 				{
 					shopCustomPrice = Item.buyPrice(0, 1)
 				}, InConfection, paintingNotCondition);

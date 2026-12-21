@@ -41,7 +41,7 @@ namespace TheConfectionRebirth.NPCs
 			AnimationType = NPCID.Mummy;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<SweetGummyBanner>();
-			SpawnModBiomes = new int[2] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type, ModContent.GetInstance<SandConfectionUndergroundBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type, ModContent.GetInstance<SandConfectionUndergroundBiome>().Type];
 		}
 
 		public override void OnSpawn(IEntitySource source)
@@ -94,10 +94,10 @@ namespace TheConfectionRebirth.NPCs
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
+            bestiaryEntry.Info.AddRange([
 				new BestiaryBackground(ModContent.Request<Texture2D>("TheConfectionRebirth/Biomes/ConfectionDesertBiomeMapBackground")),
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.SweetGummy")
-            });
+            ]);
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)
@@ -109,12 +109,12 @@ namespace TheConfectionRebirth.NPCs
             npcLoot.Add(ItemDropRule.StatusImmunityItem(ItemID.TrifoldMap, 100));
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

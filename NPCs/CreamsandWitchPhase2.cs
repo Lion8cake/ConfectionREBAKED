@@ -6,7 +6,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Items;
-using TheConfectionRebirth.Items.Armor;
 using TheConfectionRebirth.Items.Armor.CreamsandWitchOutfit;
 using TheConfectionRebirth.Items.Banners;
 using TheConfectionRebirth.Items.Placeable;
@@ -18,10 +17,10 @@ namespace TheConfectionRebirth.NPCs
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[NPC.type] = 16;
-            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, new(0)
-            {
+			NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers
+			{
                 Velocity = 0.5f
-            });
+            };
         }
 
         public override void SetDefaults()
@@ -41,15 +40,14 @@ namespace TheConfectionRebirth.NPCs
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<CreamsandWitchBanner>();
 			NPC.rarity = 2;
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.CreamsandWitch")
-            });
+            ]);
         }
 
         public override void AI()

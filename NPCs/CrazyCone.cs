@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
 using System;
 using Terraria;
 using Terraria.GameContent;
@@ -42,15 +41,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.knockBackResist = 0.4f;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<CrazyConeBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.CrazyCone")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.CrazyCone")
+			]);
         }
 
 		public override void AI() {
@@ -158,12 +156,12 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

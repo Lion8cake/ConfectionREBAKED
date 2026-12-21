@@ -1,8 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Newtonsoft.Json.Linq;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -41,15 +37,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.value = 2000f;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<StripedPigronBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<IceConfectionUndergroundBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<IceConfectionUndergroundBiome>().Type];
 		}
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.StripedPigron")
-            });
+            ]);
         }
 
 		public override void AI()
@@ -218,9 +213,9 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void HitEffect(NPC.HitInfo hit)

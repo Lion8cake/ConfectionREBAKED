@@ -1,8 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using System;
-using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
@@ -35,7 +32,7 @@ namespace TheConfectionRebirth.NPCs
 			NPC.noGravity = true;
 			NPC.width = 100;
 			NPC.height = 24;
-			NPC.aiStyle = 103;
+			NPC.aiStyle = NPCAIStyleID.SandShark;
 			NPC.damage = 54;
 			NPC.defense = 26;
 			NPC.lifeMax = 450;
@@ -46,7 +43,7 @@ namespace TheConfectionRebirth.NPCs
 			NPC.behindTiles = true;
 			Banner = Type;
             BannerItem = ModContent.ItemType<SacchariteSharpnoseBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type];
         }
 
 		public override void FindFrame(int frameHeight)
@@ -125,12 +122,11 @@ namespace TheConfectionRebirth.NPCs
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Sandstorm,
 
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.SacchariteSharpnose")
-            });
+            ]);
         }
 
 		public override void ModifyNPCLoot(NPCLoot npcLoot)
@@ -141,12 +137,12 @@ namespace TheConfectionRebirth.NPCs
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CreamPuff>(), 25));
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

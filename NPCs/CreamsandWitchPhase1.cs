@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
@@ -9,17 +8,13 @@ namespace TheConfectionRebirth.NPCs
 {
     public class CreamsandWitchPhase1 : ModNPC
     {
-        //REWORK COMING...
-
-        //...uh roton, its been 7 months dude, 
-
         public override void SetStaticDefaults()
         {
-            NPCID.Sets.NPCBestiaryDrawModifiers value = new(0)
-            {
-                Hide = true
-            };
-            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+			NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers
+			{
+				Hide = true
+			};
+			NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
 
         public override void SetDefaults()
@@ -37,7 +32,7 @@ namespace TheConfectionRebirth.NPCs
             NPC.aiStyle = 22;
             AIType = NPCID.FloatyGross;
 			NPC.rarity = 2;
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type];
         }
 
         public override void FindFrame(int frameHeight)
@@ -69,12 +64,12 @@ namespace TheConfectionRebirth.NPCs
             }
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

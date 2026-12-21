@@ -41,6 +41,11 @@ namespace TheConfectionRebirth
 			_addRainFrameForeground = typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_addWaterfalls = typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_addSnowFrameForeground = typeof(WaterfallManager).GetField("snowFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+
+			_addCheckToSpawnSpider = typeof(NPC.Spawner).GetMethod("CheckToSpiderSpawn", BindingFlags.NonPublic | BindingFlags.Static);
+			_addCheckToSpawnUndergroundGnomes = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundGnomes", BindingFlags.NonPublic | BindingFlags.Instance);
+			_addCheckToSpawnUndergroundFairy = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundFairy", BindingFlags.NonPublic | BindingFlags.Instance);
+			_addCheckToSpawnRockGolem = typeof(NPC.Spawner).GetMethod("CheckToSpawnRockGolem", BindingFlags.NonPublic | BindingFlags.Instance);
 		}
 
 		public static void Unload() {
@@ -66,6 +71,10 @@ namespace TheConfectionRebirth
 			_addRainFrameForeground = null;
 			_addWaterfalls = null;
 			_addSnowFrameForeground = null;
+			_addCheckToSpawnSpider = null;
+			_addCheckToSpawnUndergroundGnomes = null;
+			_addCheckToSpawnUndergroundFairy = null;
+			_addCheckToSpawnRockGolem = null;
 		}
 
 		public static FieldInfo _addSpecialPointSpecialPositions;
@@ -98,6 +107,11 @@ namespace TheConfectionRebirth
 		public static FieldInfo _addRainFrameBackground;
 		public static FieldInfo _addWaterfalls;
 		public static FieldInfo _addSnowFrameForeground;
+
+		public static MethodInfo _addCheckToSpawnSpider;
+		public static MethodInfo _addCheckToSpawnUndergroundGnomes;
+		public static MethodInfo _addCheckToSpawnUndergroundFairy;
+		public static MethodInfo _addCheckToSpawnRockGolem;
 
 		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
@@ -377,6 +391,42 @@ namespace TheConfectionRebirth
 		{
 			bool unused = false; // Why?
 			self.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref unused, petProjID, buffTimeToGive);
+		}
+
+		public static bool CheckToSpawnSpider(this NPC.Spawner self, int spawnTileX, int spawnTileY)
+		{
+			if (_addCheckToSpawnSpider != null)
+			{
+				return (bool)_addCheckToSpawnSpider.Invoke(null, [spawnTileX, spawnTileY]);
+			}
+			return false;
+		}
+
+		public static bool CheckToSpawnUndergroundGnomes(this NPC.Spawner self, int spawnTileX, int spawnTileY, bool isAValidZoneAndTile, int gnomeChance)
+		{
+			if (_addCheckToSpawnUndergroundGnomes != null)
+			{
+				return (bool)_addCheckToSpawnUndergroundGnomes.Invoke(self, [spawnTileX, spawnTileY, isAValidZoneAndTile, gnomeChance]);
+			}
+			return false;
+		}
+
+		public static bool CheckToSpawnUndergroundFairy(this NPC.Spawner self, int spawnTileX, int spawnTileY)
+		{
+			if (_addCheckToSpawnUndergroundFairy != null)
+			{
+				return (bool)_addCheckToSpawnUndergroundFairy.Invoke(self, [spawnTileX, spawnTileY]);
+			}
+			return false;
+		}
+
+		public static bool CheckToSpawnRockGolem(this NPC.Spawner self, int spawnTileX, int spawnTileY, int spawnTileType)
+		{
+			if (_addCheckToSpawnRockGolem != null)
+			{
+				return (bool)_addCheckToSpawnRockGolem.Invoke(self, [spawnTileX, spawnTileY, spawnTileType]);
+			}
+			return false;
 		}
 	}
 }

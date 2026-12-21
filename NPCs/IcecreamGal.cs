@@ -1,7 +1,5 @@
 using Microsoft.Xna.Framework;
 using System;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
@@ -43,15 +41,14 @@ namespace TheConfectionRebirth.NPCs
             AnimationType = NPCID.Mummy; //I am NOT translating this into solid code
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<IcecreamGalBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.IcecreamGal")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.IcecreamGal")
+			]);
         }
 
 		public override void OnSpawn(IEntitySource source)
@@ -301,12 +298,12 @@ namespace TheConfectionRebirth.NPCs
             NPC.spriteDirection = NPC.direction;
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

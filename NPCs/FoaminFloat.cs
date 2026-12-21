@@ -8,15 +8,8 @@ using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Items.Banners;
-using Terraria.DataStructures;
-using System.IO;
-using Newtonsoft.Json.Linq;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Terraria.Audio;
 using TheConfectionRebirth.Projectiles;
 using TheConfectionRebirth.Buffs;
-using TheConfectionRebirth.Items.Armor.WonkyOutfit;
-using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.NPCs
 {
@@ -48,15 +41,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.knockBackResist = 0.7f;
 			Banner = Type;
             BannerItem = ModContent.ItemType<FoaminFloatBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
 		}
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.FoaminFloat")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.FoaminFloat")
+			]);
         }
 
 		public override bool? CanFallThroughPlatforms()
@@ -464,9 +456,9 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override bool CanHitPlayer(Player target, ref int cooldownSlot) {

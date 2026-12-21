@@ -29,7 +29,7 @@ namespace TheConfectionRebirth.NPCs
 
 		public override void SetDefaults()
         {
-			NPC.aiStyle = 26;
+			NPC.aiStyle = NPCAIStyleID.Unicorn;
 			NPC.knockBackResist = 0.3f;
 			NPC.value = 1000f;
 			NPC.damage = 58;
@@ -42,15 +42,14 @@ namespace TheConfectionRebirth.NPCs
             AIType = NPCID.Unicorn;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<RollerCookieBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-                
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Rollercookie")
-            });
+            ]);
         }
 
 		public override void OnSpawn(IEntitySource source)
@@ -123,9 +122,9 @@ namespace TheConfectionRebirth.NPCs
             NPC.frame = new(x * 66, y * 64, 66, 64);
         }
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void HitEffect(NPC.HitInfo hit)

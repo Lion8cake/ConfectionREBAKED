@@ -1,10 +1,4 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -13,7 +7,6 @@ using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Items.Armor.BirthdayOutfit;
-using TheConfectionRebirth.Items.Armor.CookieOutfit;
 using TheConfectionRebirth.Items.Banners;
 
 namespace TheConfectionRebirth.NPCs
@@ -35,7 +28,7 @@ namespace TheConfectionRebirth.NPCs
             AIType = NPCID.Unicorn;
             Banner = ModContent.NPCType<Rollercookie>();
             BannerItem = ModContent.ItemType<RollerCookieBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -43,10 +36,9 @@ namespace TheConfectionRebirth.NPCs
 			bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[ModContent.NPCType<Rollercookie>()], quickUnlock: true);
 			ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type] = ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[ModContent.NPCType<Rollercookie>()];
 
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-                
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.BirthdayCookie")
-            });
+			bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.BirthdayCookie")
+			]);
         }
 
 		public override void AI()

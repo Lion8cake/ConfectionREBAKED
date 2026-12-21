@@ -37,17 +37,17 @@ namespace TheConfectionRebirth.NPCs
 			NPC.noGravity = false;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<PricksterBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Prickster")
-            });
+            ]);
         }
 
+		// TODO: see if this needs remaking from AI 39
 		public override void AI()
 		{
 			if (NPC.target < 0 || Main.player[NPC.target].dead || NPC.direction == 0)
@@ -121,7 +121,7 @@ namespace TheConfectionRebirth.NPCs
 				}
 				NPC.defense = NPC.defDefense;
 				NPC.damage = NPC.defDamage;
-				NPC.knockBackResist = 0.3f * Main.GameModeInfo.KnockbackToEnemiesMultiplier;
+				NPC.knockBackResist = 0f; // Used to contain a retired method
 				NPC.ai[1] += 1f;
 				if (NPC.ai[1] >= 400f)
 				{
@@ -401,12 +401,12 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void ModifyNPCLoot(NPCLoot npcLoot)
+		public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Saccharite>(), 1, 2, 8));
 			npcLoot.Add(ItemDropRule.Common(ItemID.AdhesiveBandage, 100, 1, 1));

@@ -1,10 +1,5 @@
 using Terraria.Audio;
 using System;
-using System.IO;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ID;
@@ -14,7 +9,6 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using ReLogic.Content;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Items.Banners;
@@ -459,15 +453,15 @@ namespace TheConfectionRebirth.NPCs {
 			NPC.behindTiles = true;
 			NPC.scale = 1f;
 			NPC.value = 300f;
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<GummyWyrmBanner>();
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) { 
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
+			bestiaryEntry.Info.AddRange([
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.GummyWyrm")
-			});
+			]);
 		}
 
 		protected override void Draw(SpriteBatch spriteBatch, Texture2D texture, Vector2 screenPos, Color drawColor) {
@@ -520,9 +514,9 @@ namespace TheConfectionRebirth.NPCs {
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Weapons.GummyWormWhip>(), 100));
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 	}
 

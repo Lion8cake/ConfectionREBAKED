@@ -42,10 +42,10 @@ namespace TheConfectionRebirth {
 			};
 
 			/// <summary>
-			/// Used for generating walls in the confection hardmode V
+			/// List of tiles that are used for various things such as spawning sandsharks and generatings walls in the hardmode V
 			/// </summary>
 			public static bool[] Confection = TileID.Sets.Factory.CreateNamedSet("Confection")
-				.Description("Used for generating walls in the confection hardmode V")
+				.Description("List of tiles that are used for various things such as spawning sandsharks and generatings walls in the hardmode V")
 				.RegisterBoolSet();
 
 			/// <summary>

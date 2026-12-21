@@ -1,8 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
@@ -10,7 +8,6 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.NPCs
 {
-
     public class Sprinkler_Halloween2 : Sprinkler
     {
 		public override void SetStaticDefaults()

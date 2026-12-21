@@ -30,15 +30,14 @@ namespace TheConfectionRebirth.NPCs
             AnimationType = NPCID.PresentMimic;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<HungerBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionSurfaceBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<SandConfectionSurfaceBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Hunger")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Hunger")
+			]);
         }
 
 		public override void AI() {

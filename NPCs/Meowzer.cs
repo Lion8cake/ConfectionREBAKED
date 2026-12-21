@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
@@ -14,9 +13,7 @@ using TheConfectionRebirth.Items.Banners;
 using TheConfectionRebirth.Items.Placeable;
 using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Projectiles;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using System.IO;
-using System.Data.OleDb;
 using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.NPCs
@@ -60,18 +57,17 @@ namespace TheConfectionRebirth.NPCs
 			NPC.DeathSound = SoundID.Item2;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<MeowzerBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 		{
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+			bestiaryEntry.Info.AddRange([
 				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
 				new BestiaryBackground(ModContent.Request<Texture2D>("TheConfectionRebirth/Biomes/ConfectionBiomeMapBackground"), new Color(35, 40, 40)),
 				new BestiaryBackgroundOverlay(Main.Assets.Request<Texture2D>("Images/MapBGOverlay4"), Color.White),
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Meowzer")
-			});
+			]);
 		}
 
 		public override void SendExtraAI(BinaryWriter writer)
@@ -686,9 +682,9 @@ namespace TheConfectionRebirth.NPCs
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PastryTart>(), 95, 1));
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 	}
 }

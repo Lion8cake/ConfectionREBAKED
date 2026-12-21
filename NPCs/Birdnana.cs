@@ -1,12 +1,7 @@
-﻿using Microsoft.Xna.Framework;
-using MonoMod.Cil;
-using System;
-using Terraria;
-using Terraria.Audio;
+﻿using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Items.Banners;
@@ -58,9 +53,9 @@ namespace TheConfectionRebirth.NPCs
 			});
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo) 
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void FindFrame(int frameHeight)

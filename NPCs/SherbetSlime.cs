@@ -1,8 +1,4 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Newtonsoft.Json.Linq;
 using System;
-using System.CommandLine.Invocation;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
@@ -30,7 +26,7 @@ namespace TheConfectionRebirth.NPCs
         {
 			NPC.width = 66;
 			NPC.height = 46;
-			NPC.aiStyle = 1;
+			NPC.aiStyle = NPCAIStyleID.Slime;
 			NPC.damage = 85;
 			NPC.defense = 22;
 			NPC.lifeMax = 420;
@@ -41,17 +37,16 @@ namespace TheConfectionRebirth.NPCs
 			NPC.rarity = 1;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<SherbetSlimeBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Rain,
 
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.SherbetSlime")
-            });
+            ]);
         }
 
 		public override bool PreAI()
@@ -247,12 +242,12 @@ namespace TheConfectionRebirth.NPCs
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SherbetBricks>(), 1, 30, 60));
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void HitEffect(NPC.HitInfo hit)
+		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
             {

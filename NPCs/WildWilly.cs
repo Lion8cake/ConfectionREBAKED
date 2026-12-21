@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
@@ -8,8 +7,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Items;
-using TheConfectionRebirth.Items.Armor;
-using TheConfectionRebirth.Items.Armor.BirthdayOutfit;
 using TheConfectionRebirth.Items.Armor.WonkyOutfit;
 using TheConfectionRebirth.Items.Banners;
 
@@ -43,18 +40,17 @@ namespace TheConfectionRebirth.NPCs
 			AnimationType = NPCID.DoctorBones;
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<WildWillyBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 		{
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+			bestiaryEntry.Info.AddRange([
 				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
 				new BestiaryBackground(ModContent.Request<Texture2D>("TheConfectionRebirth/Biomes/ConfectionBiomeMapBackground"), new Color(35, 40, 40)),
 				new BestiaryBackgroundOverlay(Main.Assets.Request<Texture2D>("Images/MapBGOverlay4"), Color.White),
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.WildWilly")
-			});
+			]);
 		}
 
 		public override void ModifyNPCLoot(NPCLoot npcLoot)
@@ -63,9 +59,9 @@ namespace TheConfectionRebirth.NPCs
 			npcLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, ModContent.ItemType<WonkyHat>(), ModContent.ItemType<WonkyCoat>(), ModContent.ItemType<WonkyTrousers>()));
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void HitEffect(NPC.HitInfo hit)

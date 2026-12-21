@@ -33,15 +33,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.aiStyle = -1;
             Banner = NPC.type;
             BannerItem = ModContent.ItemType<DudleyBanner>();
-            SpawnModBiomes = new int[1] { ModContent.GetInstance<SandConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<SandConfectionUndergroundBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Dudley")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Dudley")
+			]);
         }
 
 		public override void AI()
@@ -381,12 +380,12 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
-        public override void FindFrame(int frameHeight)
+		public override void FindFrame(int frameHeight)
         {
 			if (NPC.velocity == Vector2.Zero && NPC.ai[3] >= 300)
 			{

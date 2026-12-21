@@ -1,15 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using MonoMod.Cil;
-using System;
-using Terraria;
-using Terraria.Audio;
+﻿using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 using TheConfectionRebirth.Biomes;
-using TheConfectionRebirth.Dusts;
-using TheConfectionRebirth.Items.Banners;
 
 namespace TheConfectionRebirth.NPCs
 {
@@ -35,7 +28,7 @@ namespace TheConfectionRebirth.NPCs
 		public override void SetDefaults() {
 			NPC.width = 10;
 			NPC.height = 4;
-			NPC.aiStyle = 66;
+			NPC.aiStyle = NPCAIStyleID.CritterWorm;
 			NPC.damage = 0;
 			NPC.defense = 0;
 			NPC.lifeMax = 5;
@@ -43,16 +36,15 @@ namespace TheConfectionRebirth.NPCs
 			NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.npcSlots = 0.1f;
 			NPC.catchItem = ModContent.ItemType<Items.GummyWorm>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+			bestiaryEntry.Info.AddRange([
 				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Rain,
 
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.GummyWorm")
-			});
+			]);
 		}
 
 		public override void FindFrame(int frameHeight)
@@ -108,9 +100,9 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo) 
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void HitEffect(NPC.HitInfo hit) {

@@ -1,13 +1,9 @@
-﻿using Microsoft.Xna.Framework;
-using MonoMod.Cil;
-using System;
+﻿using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Items.Banners;
@@ -44,19 +40,18 @@ namespace TheConfectionRebirth.NPCs
 			NPC.catchItem = ModContent.ItemType<Items.ChocolateBunny>();
 			Banner = NPC.type;
 			BannerItem = ModContent.ItemType<ChocolateBunnyBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+			bestiaryEntry.Info.AddRange([
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.ChocolateBunny")
-			});
+			]);
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo) 
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void OnSpawn(IEntitySource source)

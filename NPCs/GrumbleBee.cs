@@ -39,14 +39,13 @@ namespace TheConfectionRebirth.NPCs
 			NPC.npcSlots = 0.25f;
 			NPC.noGravity = true;
 			NPC.catchItem = ModContent.ItemType<Items.GrumbleBee>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionBiome>().Type];
 		}
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+			bestiaryEntry.Info.AddRange([
 				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.GrumbleBee")
-			});
+			]);
 		}
 
 		public override void FindFrame(int frameHeight)
@@ -77,9 +76,9 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public override float SpawnChance(NPCSpawnInfo spawnInfo) 
+		public override float SpawnChance(NPC.Spawner spawner)
 		{
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
 
 		public override void HitEffect(NPC.HitInfo hit) 

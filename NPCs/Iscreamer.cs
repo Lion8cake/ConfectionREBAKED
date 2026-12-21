@@ -42,15 +42,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.aiStyle = -1;
 			Banner = NPC.type;
             BannerItem = ModContent.ItemType<IscreamerBanner>();
-            SpawnModBiomes = new int[] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+            SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
 		}
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
-                new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Iscreamer")
-            });
+            bestiaryEntry.Info.AddRange([
+				new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.Iscreamer")
+			]);
         }
 
 		public override void OnSpawn(IEntitySource source)
@@ -431,11 +430,11 @@ namespace TheConfectionRebirth.NPCs
 			npcLoot.Add(ItemDropRule.Food(ModContent.ItemType<Brownie>(), 150));
 		}
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-			return ConfectionGlobalNPC.SpawnNPC_ConfectionNPC(spawnInfo, Type);
+		public override float SpawnChance(NPC.Spawner spawner)
+		{
+			return ConfectionGlobalNPC.SpawnAnConfectionNPC(spawner, Type);
 		}
-		
+
 		public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.netMode == NetmodeID.Server)
