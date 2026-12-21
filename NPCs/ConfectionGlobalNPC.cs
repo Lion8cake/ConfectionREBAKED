@@ -18,7 +18,6 @@ using TheConfectionRebirth.Projectiles;
 using Terraria.DataStructures;
 using System.Collections.Generic;
 using Terraria.GameContent.Events;
-using Steamworks;
 using Terraria.Localization;
 
 namespace TheConfectionRebirth.NPCs
@@ -851,7 +850,7 @@ namespace TheConfectionRebirth.NPCs
 		{
 			public bool CanDrop(DropAttemptInfo info)
 			{
-				return ConfectionWorldGeneration.confectionorHallow;
+				return ConfectionWorldGeneration.confection;
 			}
 
 			public bool CanShowItemDropInUI()
@@ -871,7 +870,7 @@ namespace TheConfectionRebirth.NPCs
 		{
 			public bool CanDrop(DropAttemptInfo info)
 			{
-				return !ConfectionWorldGeneration.confectionorHallow;
+				return !ConfectionWorldGeneration.confection;
 			}
 
 			public bool CanShowItemDropInUI()
@@ -979,29 +978,12 @@ namespace TheConfectionRebirth.NPCs
 			globalLoot.RemoveWhere(
 				rule => rule is ItemDropWithConditionRule drop
 					&& drop.itemId == ItemID.SoulofNight
-					&& drop.condition is Conditions.SoulOfNight
+					&& drop.condition is SoulOfNight
 			);
 		}
 
 		public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
 		{
-			static bool TwinsDrops(DropAttemptInfo info)
-			{
-				NPC npc = info.npc;
-				if (npc is null)
-				{
-					return false;
-				}
-				if (npc.type == NPCID.Retinazer)
-				{
-					return !NPC.AnyNPCs(NPCID.Spazmatism);
-				}
-				else if (npc.type == NPCID.Spazmatism)
-				{
-					return !NPC.AnyNPCs(NPCID.Retinazer);
-				}
-				return false;
-			}
 			if (npc.type == NPCID.Retinazer || npc.type == NPCID.Spazmatism)
 			{
 				try
@@ -1130,14 +1112,14 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		private static IItemDropRule FindDarkShard(NPCLoot loot)
+		private static CommonDrop FindDarkShard(NPCLoot loot)
 		{
 			foreach (IItemDropRule item in loot.Get(false))
 			{
 				CommonDrop c = (CommonDrop)(object)((item is CommonDrop) ? item : null);
 				if (c != null && c.itemId == ItemID.DarkShard)
 				{
-					return (IItemDropRule)(object)c;
+					return c;
 				}
 			}
 			return null;
@@ -1151,27 +1133,30 @@ namespace TheConfectionRebirth.NPCs
 				modifiers.Defense *= 0;
 			}
 		}
-		public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
-		{
-			if (Main.player[projectile.owner].HasBuff(ModContent.BuffType<VanillaValorV>()) && !ConfectionIDs.Sets.IsEnemyVanillaCritImmune[npc.type])
-			{
-				modifiers.HideCombatText();
-				modifiers.Defense *= 0;
-			}
 
-			if (!projectile.npcProj && !projectile.trap && projectile.IsMinionOrSentryRelated)
-			{
-				float projTagMultiplier = ProjectileID.Sets.SummonTagDamageMultiplier[projectile.type];
-				if (npc.HasBuff<SacchariteLashTagDamage>())
-				{
-					modifiers.FlatBonusDamage += 10 * projTagMultiplier;
-				}
-				if (npc.HasBuff<GummyWormWhipTagDamage>())
-				{
-					modifiers.FlatBonusDamage += 8 * projTagMultiplier;
-				}
-			}
-		}
+		// TODO: check to see if this code is nessisary anymore, whip tag damage has been completely reworked
+
+		//public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
+		//{
+		//	if (Main.player[projectile.owner].HasBuff(ModContent.BuffType<VanillaValorV>()) && !ConfectionIDs.Sets.IsEnemyVanillaCritImmune[npc.type])
+		//	{
+		//		modifiers.HideCombatText();
+		//		modifiers.Defense *= 0;
+		//	}
+
+		//	if (!projectile.npcProj && !projectile.trap && projectile.IsMinionOrSentryRelated)
+		//	{
+		//		float projTagMultiplier = ProjectileID.Sets.SummonTagDamageMultiplier[projectile.type];
+		//		if (npc.HasBuff<SacchariteLashTagDamage>())
+		//		{
+		//			modifiers.FlatBonusDamage += 10 * projTagMultiplier;
+		//		}
+		//		if (npc.HasBuff<GummyWormWhipTagDamage>())
+		//		{
+		//			modifiers.FlatBonusDamage += 8 * projTagMultiplier;
+		//		}
+		//	}
+		//}
 
 		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
 		{
@@ -1179,8 +1164,8 @@ namespace TheConfectionRebirth.NPCs
 			{
 				if (hit.Crit)
 				{
-					Color color3 = new(230, 196, 125);
-					CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y, npc.width, npc.height), color3, hit.Damage, true);
+					Color vanillaColor = new(230, 196, 125);
+					CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y, npc.width, npc.height), vanillaColor, hit.Damage, true);
 				}
 				else
 				{
@@ -1195,8 +1180,8 @@ namespace TheConfectionRebirth.NPCs
 			{
 				if (hit.Crit)
 				{
-					Color color2 = new(230, 196, 125);
-					CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y, npc.width, npc.height), color2, hit.Damage, true);
+					Color vanillaColor = new(230, 196, 125);
+					CombatText.NewText(new Rectangle((int)npc.position.X, (int)npc.position.Y, npc.width, npc.height), vanillaColor, hit.Damage, true);
 				}
 				else
 				{
@@ -1228,14 +1213,14 @@ namespace TheConfectionRebirth.NPCs
 			}
 		}
 
-		public static Condition InConfection = new Condition("Mods.TheConfectionRebirth.InConfection", () => Main.LocalPlayer.InModBiome<ConfectionBiome>());
-		public static Condition NotInConfection = new Condition("Mods.TheConfectionRebirth.NotInConfection", () => !Main.LocalPlayer.InModBiome<ConfectionBiome>());
+		public static Condition InConfection = new("Mods.TheConfectionRebirth.InConfection", () => Main.LocalPlayer.InModBiome<ConfectionBiome>());
+		public static Condition NotInConfection = new("Mods.TheConfectionRebirth.NotInConfection", () => !Main.LocalPlayer.InModBiome<ConfectionBiome>());
 
-		public static Condition confectionworld = new Condition("Mods.TheConfectionRebirth.TheConfection", () => ConfectionWorldGeneration.confectionorHallow);
+		public static Condition confectionworld = new("Mods.TheConfectionRebirth.TheConfection", () => ConfectionWorldGeneration.confection);
 
-		public static Condition hallowworld = new Condition("Mods.TheConfectionRebirth.TheHallow", () => !ConfectionWorldGeneration.confectionorHallow);
+		public static Condition hallowworld = new("Mods.TheConfectionRebirth.TheHallow", () => !ConfectionWorldGeneration.confection);
 
-		public static Condition paintingNotCondition = new Condition("Mods.TheConfectionRebirth.NotInSeveralBiomes", () => (!Main.LocalPlayer.ZoneJungle && !Main.LocalPlayer.ZoneDesert && !Main.LocalPlayer.ZoneSnow && !Main.bloodMoon));
+		public static Condition paintingNotCondition = new("Mods.TheConfectionRebirth.NotInSeveralBiomes", () => (!Main.LocalPlayer.ZoneJungle && !Main.LocalPlayer.ZoneDesert && !Main.LocalPlayer.ZoneSnow && !Main.bloodMoon));
 
 		public override void ModifyShop(NPCShop shop)
 		{

@@ -28,7 +28,7 @@ namespace TheConfectionRebirth.NPCs
         {
 			NPC.width = 28;
 			NPC.height = 44;
-			NPC.aiStyle = 87;
+			NPC.aiStyle = NPCAIStyleID.BiomeMimic;
 			NPC.damage = 90;
 			NPC.defense = 34;
 			NPC.lifeMax = 3500;
@@ -39,15 +39,14 @@ namespace TheConfectionRebirth.NPCs
 			NPC.rarity = 5;
 			Banner = Type;
 			BannerItem = ModContent.ItemType<ConfectionMimicBanner>();
-			SpawnModBiomes = new int[1] { ModContent.GetInstance<ConfectionUndergroundBiome>().Type };
+			SpawnModBiomes = [ModContent.GetInstance<ConfectionUndergroundBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-
+            bestiaryEntry.Info.AddRange([
                 new FlavorTextBestiaryInfoElement("Mods.TheConfectionRebirth.Bestiary.BigMimicConfection")
-            });
+            ]);
         }
 
 		public override void FindFrame(int frameHeight)
