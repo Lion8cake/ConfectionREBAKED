@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,12 +10,17 @@ namespace TheConfectionRebirth.Gores
 {
     public class CreamDroplet : ModGore
     {
+		public override void SetStaticDefaults()
+		{
+			ChildSafety.SafeGore[Type] = true;
+		}
+
         public override void OnSpawn(Gore gore, IEntitySource source)
         {
             gore.numFrames = 15;
             gore.behindTiles = true;
             gore.timeLeft = Gore.goreTime * 3;
-        }
+		}
 
         public override bool Update(Gore gore)
         {
