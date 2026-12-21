@@ -1,10 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Projectiles;
 
@@ -16,6 +13,7 @@ namespace TheConfectionRebirth.Buffs
 		{
 			Main.buffNoSave[Type] = true;
 			Main.buffNoTimeDisplay[Type] = true;
+			BuffID.Sets.BuffTextHandlers.Add(Type, new CachedProjectileCounterBuffTextHandler(ModContent.ProjectileType<ToothFairy>()));
 		}
 
 		public sealed override void Update(Player player, ref int buffIndex)

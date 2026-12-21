@@ -1,8 +1,9 @@
 using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.Utilities;
 
 namespace TheConfectionRebirth.Buffs
 {
@@ -13,16 +14,23 @@ namespace TheConfectionRebirth.Buffs
             Main.debuff[Type] = true;
             Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
-			BuffID.Sets.LongerExpertDebuff[Type] = true;
+			BuffID.Sets.BuffTimeIsExtendedWithGameDifficulty[Type] = true;
 			BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)
         {
-			player.cursed = true;
-			player.sticky = true;
-			player.GetModPlayer<ConfectionPlayer>().candySuffocation = true;
-			player.Hurt(PlayerDeathReason.ByCustomReason("FoaminSuffocation"), 5, 0);
-        }
+            player.cursed = true;
+            player.sticky = true;
+            player.GetModPlayer<ConfectionPlayer>().candySuffocation = true;
+
+            LocalizedText[] deathReasons = Language.FindAll(Lang.CreateDialogFilter("Mods.TheConfectionRebirth.PlayerDeathReason.ChokedOutByRootbeer."));
+            WeightedRandom<NetworkText> deathmessage = new();
+            for (int i = 0; i < deathReasons.Length; i++)
+            {
+                deathmessage.Add(deathReasons[i].ToNetworkText(player.name));
+            }
+			player.Hurt(PlayerDeathReason.ByCustomReason(deathmessage), 5, 0);
+		}
     }
 }

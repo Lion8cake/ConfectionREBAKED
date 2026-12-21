@@ -372,5 +372,11 @@ namespace TheConfectionRebirth
 			}
 			return 0;
 		}
+
+		public static void BuffHandle_SpawnPetIfNeededAndSetTime(this Player self, int buffIndex, int petProjID, int buffTimeToGive = 18000)
+		{
+			bool unused = false; // Why?
+			self.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref unused, petProjID, buffTimeToGive);
+		}
 	}
 }
