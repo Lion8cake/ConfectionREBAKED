@@ -43,7 +43,7 @@ namespace TheConfectionRebirth.ModSupport
 		[JITWhenModsEnabled("AltLibrary")]
 		public static void ConvertConfectionSaveData()
 		{
-			if (ConfectionWorldGeneration.confectionorHallow)
+			if (ConfectionWorldGeneration.confection)
 			{
 				WorldBiomeManager.WorldHallowBiome = ModContent.GetInstance<ConfectionBiomeAlt>();
 			}
@@ -54,11 +54,11 @@ namespace TheConfectionRebirth.ModSupport
 		{
 			if (WorldBiomeManager.WorldHallowBiome == ModContent.GetInstance<ConfectionBiomeAlt>())
 			{
-				ConfectionWorldGeneration.confectionorHallow = true;
+				ConfectionWorldGeneration.confection = true;
 			}
 			else
 			{
-				ConfectionWorldGeneration.confectionorHallow = false;
+				ConfectionWorldGeneration.confection = false;
 			}
 		}
 
