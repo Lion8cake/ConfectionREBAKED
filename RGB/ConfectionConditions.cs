@@ -3,63 +3,65 @@ using System;
 using Terraria;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
-using static Terraria.GameContent.RGB.CommonConditions;
 
 namespace TheConfectionRebirth.RGB
 {
 	public static class ConfectionConditions 
 	{
-		private class SimpleCondition : ConditionBase
+		private class SimpleCondition : ChromaCondition
 		{
-			private Func<Player, bool> _condition;
+			private Func<bool> _condition;
 
-			public SimpleCondition(Func<Player, bool> condition)
+			public SimpleCondition(Func<bool> condition)
 			{
 				_condition = condition;
 			}
 
 			public override bool IsActive()
 			{
-				return _condition(CurrentPlayer);
+				return _condition();
+			}
+		}
+
+		private class SceneCondition : SimpleCondition
+		{
+			public SceneCondition(Func<SceneMetrics, bool> condition) : base(() => condition(Main.SceneMetrics))
+			{
 			}
 		}
 
 		public static class SurfaceBiome
 		{
-			public static readonly ChromaCondition Confection = new SimpleCondition((Player player) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ConfectionBiome.InModBiome(player) && player.ZoneOverworldHeight);
+			private class SurfaceCondition : SceneCondition
+			{
+				public SurfaceCondition(Func<SceneMetrics, bool> condition) : base((SceneMetrics scene) => scene.ZoneOverworldHeight && condition(scene))
+				{
+				}
+			}
+
+			public static readonly ChromaCondition Confection = new SurfaceCondition((SceneMetrics scene) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ConfectionBiome.InModBiome(scene.PerspectivePlayer));
 		}
 
 		public static class UndergroundBiome
 		{
-			public static readonly ChromaCondition ConfectionIce = new SimpleCondition((Player player) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && InIce(player) && ConfectionBiome.InModBiome(player));
-
-			public static readonly ChromaCondition Confection = new SimpleCondition((Player player) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ConfectionBiome.InModBiome(player) && !player.ZoneOverworldHeight);
-
-			public static readonly ChromaCondition ConfectionDesert = new SimpleCondition((Player player) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && InDesert(player) && ConfectionBiome.InModBiome(player));
-
-			private static bool InIce(Player player)
+			private class UndergroundCondition : SceneCondition
 			{
-				if (player.ZoneSnow)
+				public UndergroundCondition(Func<SceneMetrics, bool> condition) : base((SceneMetrics scene) => !scene.ZoneOverworldHeight && condition(scene))
 				{
-					return !player.ZoneOverworldHeight;
 				}
-				return false;
 			}
 
-			private static bool InDesert(Player player)
-			{
-				if (player.ZoneDesert)
-				{
-					return !player.ZoneOverworldHeight;
-				}
-				return false;
-			}
+			public static readonly ChromaCondition ConfectionIce = new UndergroundCondition((SceneMetrics scene) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && scene.ZoneSnow && ConfectionBiome.InModBiome(scene.PerspectivePlayer));
+
+			public static readonly ChromaCondition Confection = new UndergroundCondition((SceneMetrics scene) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ConfectionBiome.InModBiome(scene.PerspectivePlayer));
+
+			public static readonly ChromaCondition ConfectionDesert = new UndergroundCondition((SceneMetrics scene) => !Main.gameMenu && ModLoader.HasMod(nameof(TheConfectionRebirth)) && scene.ZoneDesert && ConfectionBiome.InModBiome(scene.PerspectivePlayer));
 		}
 
 		public static class Boss
 		{
 		}
 
-		public static readonly ChromaCondition InConfectionMenu = new SimpleCondition((Player player) => Main.gameMenu && !ConfectionReflectionUtilities.GetIsLoading() && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ModContent.GetInstance<ConfectionMenu>().IsSelected && !Main.drunkWorld);
+		public static readonly ChromaCondition InConfectionMenu = new SimpleCondition(() => Main.gameMenu && !ConfectionReflectionUtilities.GetIsLoading() && ModLoader.HasMod(nameof(TheConfectionRebirth)) && ModContent.GetInstance<ConfectionMenu>().IsSelected && !Main.drunkWorld);
 	}
 }
