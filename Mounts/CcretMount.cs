@@ -1,14 +1,8 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Linq;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ModLoader;
 using ReLogic.Content;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using Terraria.GameContent;
 
 namespace TheConfectionRebirth.Mounts
 {

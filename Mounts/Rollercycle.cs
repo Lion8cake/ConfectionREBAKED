@@ -1,10 +1,6 @@
-using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria.ID;
 using Terraria.Audio;
@@ -119,7 +115,7 @@ namespace TheConfectionRebirth.Mounts {
 				float knockback = 10f;
 				int NPCImmuneTime = 30;
 				int playerImmuneTime = 12;
-				player.CollideWithNPCs(hitbox, damage, knockback, NPCImmuneTime, playerImmuneTime, DamageClass.Summon);
+				player.CollideWithNPCs(hitbox, damage, knockback, NPCImmuneTime, playerImmuneTime, damageType: DamageClass.Summon);
 
 				Vector2 cycleBottom = player.position + new Vector2(player.width + 20, player.height - 20);
 				if (Collision.WetCollision(cycleBottom, 50, 20))
