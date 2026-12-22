@@ -5,7 +5,6 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -54,23 +53,23 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
-			SpriteEffects dir = (SpriteEffects)0;
+			SpriteEffects dir = 0;
 			if (Projectile.spriteDirection == -1)
 			{
 				dir = (SpriteEffects)1;
 			}
-			Vector2 pos = Projectile.position + new Vector2((float)Projectile.width, (float)Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition;
+			Vector2 pos = Projectile.position + new Vector2(Projectile.width, Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition;
 			Texture2D texture = TextureAssets.Projectile[Type].Value;
 			Color color = Projectile.GetAlpha(lightColor);
-			Vector2 origin = new Vector2((float)texture.Width, (float)texture.Height) / 2f;
+			Vector2 origin = new Vector2(texture.Width, texture.Height) / 2f;
 			float alpha = 0.3f;
 			Color color2 = new Color(255 - 80, 255 - 80, 255 - 80, 255) * alpha;
 			float size = Projectile.scale * 1.025f;
 			Vector2 rotPoint = new Vector2(2f * size, 0f);
 			double rot = Projectile.rotation;
-			Vector2 posRotation = Utils.RotatedBy(rotPoint, rot, default(Vector2));
+			Vector2 posRotation = Utils.RotatedBy(rotPoint, rot, default);
 			for (float offset = 0f; offset < 4f; offset += 1f)
 			{
 				Main.EntitySpriteDraw(texture, pos + -Projectile.velocity * offset * 1.25f, null, color2 * 0.7f, Projectile.rotation, origin, size, dir);
@@ -78,7 +77,7 @@ namespace TheConfectionRebirth.Projectiles
 			for (float offset = 0f; offset < 3f; offset += 1f)
 			{
 				double radians = offset * ((float)Math.PI / 2f);
-				Main.EntitySpriteDraw(texture, pos + posRotation.RotatedBy(radians, default(Vector2)), null, color2 * 0.9f, Projectile.rotation, origin, size, dir);
+				Main.EntitySpriteDraw(texture, pos + posRotation.RotatedBy(radians, default), null, color2 * 0.9f, Projectile.rotation, origin, size, dir);
 			}
 			Main.EntitySpriteDraw(texture, pos, null, color, Projectile.rotation, origin, Projectile.scale, dir);
 			return false;

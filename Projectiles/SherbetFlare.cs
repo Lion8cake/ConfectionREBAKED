@@ -4,18 +4,17 @@ using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 
 namespace TheConfectionRebirth.Projectiles
 {
 	public class SherbetFlare : ModProjectile
 	{
-		public override void SetDefaults() {
+		public override void SetDefaults() 
+		{
 			Projectile.netImportant = true;
 			Projectile.width = 6;
 			Projectile.height = 6;
-			Projectile.aiStyle = 33;
+			Projectile.aiStyle = ProjAIStyleID.Flare;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
 			Projectile.alpha = 255;
@@ -23,10 +22,13 @@ namespace TheConfectionRebirth.Projectiles
 			DrawOriginOffsetY = -10;
 		}
 
-		public override bool PreAI() {
-			if (Projectile.alpha > 0) {
+		public override bool PreAI() 
+		{
+			if (Projectile.alpha > 0) 
+			{
 				Projectile.alpha -= 50;
-				if (Projectile.alpha < 0) {
+				if (Projectile.alpha < 0) 
+				{
 					Projectile.alpha = 0;
 				}
 			}
@@ -81,21 +83,27 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if (Main.rand.NextBool(3)) {
-				target.AddBuff(24, 600);
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+		{
+			if (Main.rand.NextBool(3)) 
+			{
+				target.AddBuff(BuffID.OnFire, 600);
 			}
-			else {
-				target.AddBuff(24, 300);
+			else 
+			{
+				target.AddBuff(BuffID.OnFire, 300);
 			}
 		}
 
-		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-			if (Main.rand.NextBool(3)) {
-				target.AddBuff(24, 600, false);
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) 
+		{
+			if (Main.rand.NextBool(3)) 
+			{
+				target.AddBuff(BuffID.OnFire, 600);
 			}
-			else {
-				target.AddBuff(24, 300, false);
+			else 
+			{
+				target.AddBuff(BuffID.OnFire, 300);
 			}
 		}
 

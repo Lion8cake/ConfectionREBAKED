@@ -1,11 +1,8 @@
 using TheConfectionRebirth.Dusts;
-using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -15,7 +12,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 32;
 			Projectile.height = 32;
-			Projectile.aiStyle = 27;
+			Projectile.aiStyle = ProjAIStyleID.Beam;
 			Projectile.penetrate = 1;
 			Projectile.light = 0.2f;
 			Projectile.alpha = 0;

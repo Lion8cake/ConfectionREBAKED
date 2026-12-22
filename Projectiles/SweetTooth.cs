@@ -21,7 +21,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 22;
 			Projectile.height = 22;
-			Projectile.aiStyle = 75;
+			Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
 			Projectile.tileCollide = false;
@@ -134,7 +134,7 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			SpriteEffects dir = (SpriteEffects)0;
 			if (Projectile.spriteDirection == -1)
@@ -142,7 +142,7 @@ namespace TheConfectionRebirth.Projectiles
 				dir = (SpriteEffects)1;
 			}
 			Texture2D value154 = TextureAssets.Projectile[Projectile.type].Value;
-			if (Main.player[Projectile.owner].gravDir == -1f)
+			if (player.gravDir == -1f)
 			{
 				int dir2 = (int)dir;
 				dir = (SpriteEffects)(dir2 | 2);
@@ -151,9 +151,9 @@ namespace TheConfectionRebirth.Projectiles
 			int y17 = num254 * Projectile.frame;
 			Vector2 vector140 = (Projectile.position + new Vector2((float)Projectile.width, (float)Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition).Floor();
 			float num255 = 1f;
-			if (Main.player[Projectile.owner].shroomiteStealth && Main.player[Projectile.owner].inventory[Main.player[Projectile.owner].selectedItem].DamageType == DamageClass.Ranged)
+			if (player.shroomiteStealth && player.inventory[player.selectedItem].DamageType == DamageClass.Ranged)
 			{
-				float num256 = Main.player[Projectile.owner].stealth;
+				float num256 = player.stealth;
 				if ((double)num256 < 0.03)
 				{
 					num256 = 0.03f;
@@ -162,9 +162,9 @@ namespace TheConfectionRebirth.Projectiles
 				lightColor *= num256;
 				num255 = num256;
 			}
-			if (Main.player[Projectile.owner].setVortex && Main.player[Projectile.owner].inventory[Main.player[Projectile.owner].selectedItem].DamageType == DamageClass.Ranged)
+			if (player.setVortex && player.inventory[player.selectedItem].DamageType == DamageClass.Ranged)
 			{
-				float num257 = Main.player[Projectile.owner].stealth;
+				float num257 = player.stealth;
 				if ((double)num257 < 0.03)
 				{
 					num257 = 0.03f;

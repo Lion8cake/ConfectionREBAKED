@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Gores;
@@ -18,7 +18,7 @@ namespace TheConfectionRebirth.Projectiles
             Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 600;
-			Projectile.aiStyle = 1;
+			Projectile.aiStyle = ProjAIStyleID.Arrow;
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)

@@ -1,22 +1,19 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using System;
-using Terraria.GameContent.Drawing;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using TheConfectionRebirth.Dusts;
-using Terraria.Audio;
-using Microsoft.Xna.Framework.Audio;
 using Terraria.GameContent;
-using System.Collections.Generic;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
     public class SucrosaSlash : ModProjectile
     {
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			Main.projFrames[Type] = 4;
 		}
 
@@ -38,14 +35,16 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.stopsDealingDamageAfterPenetrateHits = true;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_Sucrosa(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 
 			hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : -1;
 		}
 
-		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_Sucrosa(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 		}
@@ -93,7 +92,8 @@ namespace TheConfectionRebirth.Projectiles
 
 		public override bool? CanCutTiles() => true;
 
-		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+		{
 			float coneLength2 = 94f * Projectile.scale;
 			float num21 = (float)Math.PI * 2f / 25f * Projectile.ai[0];
 			float maximumAngle2 = (float)Math.PI / 4f;
@@ -124,7 +124,7 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
         {
 			Vector2 vector = Projectile.Center - Main.screenPosition;
 			Asset<Texture2D> asset = TextureAssets.Projectile[Projectile.type];
@@ -154,7 +154,8 @@ namespace TheConfectionRebirth.Projectiles
 			Main.spriteBatch.Draw(asset.Value, vector, (Rectangle?)asset.Frame(1, 4, 0, 3), Color.White * 0.6f * num3, Projectile.rotation + Projectile.ai[0] * 0.01f, origin, num, effects, 0f);
 			Main.spriteBatch.Draw(asset.Value, vector, (Rectangle?)asset.Frame(1, 4, 0, 3), Color.White * 0.5f * num3, Projectile.rotation + Projectile.ai[0] * -0.05f, origin, num * 0.8f, effects, 0f);
 			Main.spriteBatch.Draw(asset.Value, vector, (Rectangle?)asset.Frame(1, 4, 0, 3), Color.White * 0.4f * num3, Projectile.rotation + Projectile.ai[0] * -0.1f, origin, num * 0.6f, effects, 0f);
-			for (float num5 = 0f; num5 < 8f; num5 += 1f) {
+			for (float num5 = 0f; num5 < 8f; num5 += 1f) 
+			{
 				float num6 = Projectile.rotation + Projectile.ai[0] * num5 * ((float)Math.PI * -2f) * 0.025f + Utils.Remap(num2, 0f, 1f, 0f, (float)Math.PI / 4f) * Projectile.ai[0];
 				Vector2 drawpos = vector + num6.ToRotationVector2() * ((float)asset.Width() * 0.5f - 6f) * num;
 				float num7 = num5 / 9f;
@@ -165,8 +166,9 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
         }
 
-		private static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Color drawColor, Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
-			Texture2D value = TextureAssets.Extra[98].Value;
+		private static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Color drawColor, Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) 
+		{
+			Texture2D value = TextureAssets.Extra[ExtrasID.SharpTears].Value;
 			Color color = shineColor * opacity * 0.5f;
 			color.A = (byte)0;
 			Vector2 origin = value.Size() / 2f;

@@ -7,7 +7,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -103,7 +102,7 @@ namespace TheConfectionRebirth.Projectiles
 			return true;
 		}
 
-		public override void PostDraw(Color lightColor)
+		public override void PostDraw(Player player, Color lightColor)
 		{
 			if (Projectile.timeLeft > 60)
 			{
@@ -111,7 +110,7 @@ namespace TheConfectionRebirth.Projectiles
 					Projectile.localAI[2]++;
 				else
 					Projectile.localAI[2]--;
-				Texture2D texture = (Texture2D)TextureAssets.Extra[98];
+				Texture2D texture = (Texture2D)TextureAssets.Extra[ExtrasID.SharpTears];
 				Vector2 pos = new Vector2(Projectile.localAI[0], Projectile.localAI[1]) - Main.screenPosition;
 				Vector2 orig = texture.Size() / 2;
 				Rectangle? frame = new Rectangle?();

@@ -10,14 +10,30 @@ namespace TheConfectionRebirth.Projectiles
 {
     public class SweetHook : ModProjectile
     {
-		private static Asset<Texture2D> chainTexture = ModContent.Request<Texture2D>("TheConfectionRebirth/Projectiles/SweetHook_Chain");
+		private static Asset<Texture2D> chainTexture;
+
+		public override void Load()
+		{
+			chainTexture = ModContent.Request<Texture2D>("TheConfectionRebirth/Projectiles/SweetHook_Chain");
+		}
+
+		public override void Unload()
+		{
+			chainTexture = null;
+		}
+
+		public override void SetStaticDefaults()
+		{
+			ProjectileID.Sets.GrappleLaunchBudget[Type] = 1;
+			ProjectileID.Sets.GrappleReplacementThreshold[Type] = 1;
+		}
 
 		public override void SetDefaults()
 		{
 			Projectile.width = 22;
 			Projectile.height = 22;
 			Projectile.netImportant = true;
-			Projectile.aiStyle = 7;
+			Projectile.aiStyle = ProjAIStyleID.Hook;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
 			Projectile.tileCollide = false;
@@ -33,42 +49,26 @@ namespace TheConfectionRebirth.Projectiles
 			grappleY += dirToPlayer.Y * hangDist;
 		}
 
-		public override bool PreDrawExtras()
+		public override bool PreDrawExtras(Player player)
 		{
-			Vector2 mountedCenter = Main.player[Projectile.owner].MountedCenter;
-			if (Main.player[Projectile.owner].mount.Active && Main.player[Projectile.owner].mount.Type == 52)
-			{
-				mountedCenter += new Vector2((float)(Main.player[Projectile.owner].direction * 14), -10f);
-			}
-			Texture2D value10 = (Texture2D)chainTexture;
+			Vector2 playerCenter = player.MountedCenter;
 			Vector2 center = Projectile.Center;
-			Rectangle? sourceRectangle = null;
-			Vector2 origin4 = new((float)value10.Width * 0.5f, (float)value10.Height * 0.5f);
-			float num105 = value10.Height;
-			Vector2 vector21 = mountedCenter - center;
-			float rotation8 = (float)Math.Atan2(vector21.Y, vector21.X) - 1.57f;
-			bool flag20 = true;
-			if (float.IsNaN(center.X) && float.IsNaN(center.Y))
+			Vector2 directionToPlayer = playerCenter - Projectile.Center;
+			float chainRotation = directionToPlayer.ToRotation() - MathHelper.PiOver2;
+			float distanceToPlayer = directionToPlayer.Length();
+
+			while (distanceToPlayer > 20f && !float.IsNaN(distanceToPlayer))
 			{
-				flag20 = false;
-			}
-			if (float.IsNaN(vector21.X) && float.IsNaN(vector21.Y))
-			{
-				flag20 = false;
-			}
-			while (flag20)
-			{
-				if (vector21.Length() < num105 + 1f)
-				{
-					flag20 = false;
-					continue;
-				}
-				Vector2 vector22 = vector21;
-				vector22.Normalize();
-				center += vector22 * num105;
-				vector21 = mountedCenter - center;
-				Color color25 = Lighting.GetColor((int)center.X / 16, (int)(center.Y / 16f));
-				Main.EntitySpriteDraw(value10, center - Main.screenPosition, sourceRectangle, color25, rotation8, origin4, 1f, (SpriteEffects)0);
+				directionToPlayer /= distanceToPlayer; 
+				directionToPlayer *= chainTexture.Height();
+
+				center += directionToPlayer; 
+				directionToPlayer = playerCenter - center;
+				distanceToPlayer = directionToPlayer.Length();
+
+				Color drawColor = Lighting.GetColor((int)center.X / 16, (int)(center.Y / 16));
+
+				Main.EntitySpriteDraw(chainTexture.Value, center - Main.screenPosition, chainTexture.Value.Bounds, drawColor, chainRotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 			}
 			return false;
 		}

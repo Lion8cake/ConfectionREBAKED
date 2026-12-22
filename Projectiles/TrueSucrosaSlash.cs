@@ -1,23 +1,24 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using System;
-using Terraria.GameContent.Drawing;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using TheConfectionRebirth.Dusts;
 using Terraria.GameContent;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
     public class TrueSucrosaSlash : ModProjectile
     {
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			Main.projFrames[Type] = 4;
 		}
 
-		public override void SetDefaults() {
+		public override void SetDefaults() 
+		{
 			Projectile.width = 16;
 			Projectile.height = 16;
 			Projectile.aiStyle = -1;
@@ -35,19 +36,22 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.stopsDealingDamageAfterPenetrateHits = true;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_TrueSucrosa(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 
 			hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
 		}
 
-		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_TrueSucrosa(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 		}
 
-		public override void AI() {
+		public override void AI() 
+		{
 			Projectile.localAI[0] += 1f;
 			Player player = Main.player[Projectile.owner];
 			float num = Projectile.localAI[0] / Projectile.ai[1];
@@ -107,20 +111,24 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		private void UpdateEnchantmentVisuals() {
-			if (Projectile.npcProj) {
+		private void UpdateEnchantmentVisuals() 
+		{
+			if (Projectile.npcProj) 
+			{
 				return;
 			}
 			Vector2 boxPosition = Projectile.position;
 			int boxWidth = Projectile.width;
 			int boxHeight = Projectile.height;
-			for (float num = -(float)Math.PI / 4f; num <= (float)Math.PI / 4f; num += (float)Math.PI / 2f) {
+			for (float num = -(float)Math.PI / 4f; num <= (float)Math.PI / 4f; num += (float)Math.PI / 2f) 
+			{
 				Rectangle r = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + num).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
 				Projectile.EmitEnchantmentVisualsAt(r.TopLeft(), r.Width, r.Height);
 			}
 		}
 
-		public override bool PreDraw(ref Color lightColor) {
+		public override bool PreDraw(Player player, ref Color lightColor) 
+		{
 			Vector2 vector = Projectile.Center - Main.screenPosition;
 			Asset<Texture2D> asset = TextureAssets.Projectile[Projectile.type];
 			Rectangle rectangle = asset.Frame(1, 4);
@@ -151,7 +159,8 @@ namespace TheConfectionRebirth.Projectiles
 			Main.spriteBatch.Draw(asset.Value, vector, (Rectangle?)asset.Frame(1, 4, 0, 3), Color.White * 0.5f * num3, Projectile.rotation + Projectile.ai[0] * -0.05f, origin, num * 0.8f, effects, 0f);
 			Main.spriteBatch.Draw(asset.Value, vector, (Rectangle?)asset.Frame(1, 4, 0, 3), Color.White * 0.4f * num3, Projectile.rotation + Projectile.ai[0] * -0.1f, origin, num * 0.6f, effects, 0f);
 			float num5 = num * 0.75f;
-			for (float num6 = 0f; num6 < 12f; num6 += 1f) {
+			for (float num6 = 0f; num6 < 12f; num6 += 1f) 
+			{
 				float num7 = Projectile.rotation + Projectile.ai[0] * num6 * ((float)Math.PI * -2f) * 0.025f + Utils.Remap(num2, 0f, 0.6f, 0f, 0.95504415f) * Projectile.ai[0];
 				Vector2 drawpos = vector + num7.ToRotationVector2() * ((float)asset.Width() * 0.5f - 6f) * num;
 				float num8 = num6 / 12f;
@@ -162,8 +171,9 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		private static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Color drawColor, Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
-			Texture2D value = TextureAssets.Extra[98].Value;
+		private static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Color drawColor, Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) 
+		{
+			Texture2D value = TextureAssets.Extra[ExtrasID.SharpTears].Value;
 			Color color = shineColor * opacity * 0.5f;
 			color.A = (byte)0;
 			Vector2 origin = value.Size() / 2f;

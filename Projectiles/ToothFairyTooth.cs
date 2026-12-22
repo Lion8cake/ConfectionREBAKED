@@ -1,10 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -114,7 +109,7 @@ namespace TheConfectionRebirth.Projectiles
             Projectile.velocity += disp * 0.1f;
             Projectile.rotation += Projectile.velocity.X * 10;
         }
-        public override bool PreDraw(ref Color lightColor)
+        public override bool PreDraw(Player player, ref Color lightColor)
         {
 
             float alphaRatio = 1;

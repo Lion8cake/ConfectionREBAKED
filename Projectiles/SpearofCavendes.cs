@@ -6,6 +6,7 @@ using Terraria.GameContent;
 using System;
 using ReLogic.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -18,7 +19,7 @@ namespace TheConfectionRebirth.Projectiles
         {
             Projectile.width = 18;
             Projectile.height = 18;
-            Projectile.aiStyle = 19;
+            Projectile.aiStyle = ProjAIStyleID.Spear;
             Projectile.penetrate = -1;
             Projectile.scale = 1.3f;
             Projectile.alpha = 0;
@@ -30,7 +31,8 @@ namespace TheConfectionRebirth.Projectiles
             Projectile.friendly = true;
         }
 
-		public override bool PreAI() {
+		public override bool PreAI() 
+		{
 			Player player = Main.player[Projectile.owner];
 			int duration = player.itemAnimationMax;
 
@@ -68,8 +70,9 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public bool SpearExtraLength(out Rectangle extensionBox) {
-			extensionBox = default(Rectangle);
+		public bool SpearExtraLength(out Rectangle extensionBox) 
+		{
+			extensionBox = default;
 			Player player = Main.player[Projectile.owner];
 			if (player.itemAnimation < player.itemAnimationMax / 3) {
 				return false;
@@ -93,7 +96,8 @@ namespace TheConfectionRebirth.Projectiles
 			return true;
 		}
 
-		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) 
+		{
 			Rectangle val;
 			Vector2 center = Projectile.Center;
 			if (SpearExtraLength(out var extensionBox)) {
@@ -117,11 +121,10 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor) {
-			SpriteEffects dir = (SpriteEffects)0;
+		public override bool PreDraw(Player player, ref Color lightColor) {
+			SpriteEffects dir = 0;
 			float num = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 2.355f;
 			Asset<Texture2D> asset = TextureAssets.Projectile[Projectile.type];
-			Player player = Main.player[Projectile.owner];
 			Rectangle value = asset.Frame();
 			Rectangle rect = Projectile.getRect();
 			Vector2 vector = Vector2.Zero;

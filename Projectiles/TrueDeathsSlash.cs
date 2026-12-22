@@ -1,22 +1,17 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using System;
-using Terraria.GameContent.Drawing;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using TheConfectionRebirth.Dusts;
-using Terraria.Audio;
-using Microsoft.Xna.Framework.Audio;
 using Terraria.GameContent;
-using System.Collections.Generic;
 
 namespace TheConfectionRebirth.Projectiles
 {
     public class TrueDeathsSlash : ModProjectile
     {
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			Main.projFrames[Type] = 4;
 		}
 
@@ -38,14 +33,16 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.stopsDealingDamageAfterPenetrateHits = true;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_TrueDeathsRaze(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 
 			hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
 		}
 
-		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) 
+		{
 			Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			ParticleSystem.AddParticle(new Spawn_TrueDeathsRaze(), positionInWorld, new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 		}
@@ -73,7 +70,7 @@ namespace TheConfectionRebirth.Projectiles
 					Vector2 vector = Projectile.Center + f.ToRotationVector2() * 84f * Projectile.scale;
 					if (Main.rand.Next(5) == 0) {
 						Dust dust = Dust.NewDustPerfect(vector, 169, null, 150, default(Color), 1.4f);
-						dust.noLight = (dust.noLightEmittence = true);
+						dust.noLight = (dust.noLightEmittance = true);
 					}
 					if (Main.rand.Next(2) == 0) {
 						Dust.NewDustPerfect(vector, 169, new Vector2(player.velocity.X * 0.2f + (float)(player.direction * 3), player.velocity.Y * 0.2f), 100, default(Color), 1.4f).noGravity = true;
@@ -125,7 +122,7 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
         {
 			Vector2 vector = Projectile.Center - Main.screenPosition;
 			Asset<Texture2D> asset = TextureAssets.Projectile[Projectile.type];
