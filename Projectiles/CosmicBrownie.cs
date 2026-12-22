@@ -1,9 +1,4 @@
-﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria;
@@ -22,7 +17,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 24;
 			Projectile.height = 24;
-			Projectile.aiStyle = 5;
+			Projectile.aiStyle = ProjAIStyleID.FallingStar;
 			Projectile.friendly = true;
 			Projectile.penetrate = 2;
 			Projectile.alpha = 50;
@@ -75,7 +70,7 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			SpriteEffects dir = (SpriteEffects)0;
 			if (Projectile.spriteDirection == -1)

@@ -1,12 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
@@ -19,7 +14,7 @@ namespace TheConfectionRebirth.Projectiles
 
 		public bool isEnchanted = false;
 
-		public override bool PreDraw(Projectile projectile, ref Color lightColor)
+		public override bool PreDraw(Projectile projectile, Player player, ref Color lightColor)
 		{
 			if (isEnchanted)
 			{

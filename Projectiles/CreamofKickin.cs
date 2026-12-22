@@ -1,12 +1,14 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
-using ReLogic.Content;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -18,7 +20,7 @@ namespace TheConfectionRebirth.Projectiles
 
 		public override void SetStaticDefaults()
 		{
-			ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
+			// ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true; // TODO: check if this needs to be reimplemented in AI
 			Main.projFrames[Projectile.type] = 2;
 		}
 
@@ -30,6 +32,7 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.aiStyle = -1;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
+			Projectile.drawLayer = ProjectileDrawLayerID.HeldProj;
 			Projectile.DamageType = DamageClass.Melee;
 			Projectile.usesLocalNPCImmunity = true;
 			Projectile.localNPCHitCooldown = 10;
@@ -431,21 +434,15 @@ namespace TheConfectionRebirth.Projectiles
 			//Projectile.AI_015_Flails_Dust(doFastThrowDust); //Spawn dusts from a flail like the Blue moon or sunfury
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
-			Player player = Main.player[Projectile.owner];
-			Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile);
-			if (Projectile.ai[2] > -1 && Main.projectile[(int)Projectile.ai[2]].active)
-			{
-				playerArmPosition = Main.projectile[(int)Projectile.ai[2]].Center;
-			}
-			playerArmPosition -= Vector2.UnitY * player.gfxOffY;
+			Vector2 armPosition = player.GetArmPosition();
 			Asset<Texture2D> asset = Projectile.frame == 0 ? chainAsset : chainAsset2;
 			Rectangle? sourceRectangle = null;
 			float num = 0f;
 			Vector2 origin = (sourceRectangle.HasValue ? (sourceRectangle.Value.Size() / 2f) : (asset.Size() / 2f));
 			Vector2 center = Projectile.Center;
-			Vector2 v = playerArmPosition.MoveTowards(center, 4f) - center;
+			Vector2 v = armPosition.MoveTowards(center, 4f) - center;
 			Vector2 vector = v.SafeNormalize(Vector2.Zero);
 			float num2 = (float)(sourceRectangle.HasValue ? sourceRectangle.Value.Height : asset.Height()) + num;
 			float rotation = vector.ToRotation() + (float)Math.PI / 2f;

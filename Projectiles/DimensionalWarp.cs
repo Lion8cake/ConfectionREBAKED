@@ -2,7 +2,9 @@
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 using TheConfectionRebirth.Buffs;
 
 namespace TheConfectionRebirth.Projectiles
@@ -107,7 +109,13 @@ namespace TheConfectionRebirth.Projectiles
 							{
 								if (telePlayer.HasBuff(ModContent.BuffType<GoneBananas>()))
 								{
-									telePlayer.Hurt(PlayerDeathReason.ByCustomReason("DimensionSplit"), telePlayer.statLife / 2, 0);
+									LocalizedText[] deathReasons = Language.FindAll(Lang.CreateDialogFilter("Mods.TheConfectionRebirth.PlayerDeathReason.DimensionSplit."));
+									WeightedRandom<NetworkText> deathmessage = new();
+									for (int l = 0; l < deathReasons.Length; l++)
+									{
+										deathmessage.Add(deathReasons[l].ToNetworkText(telePlayer.name));
+									}
+									telePlayer.Hurt(PlayerDeathReason.ByCustomReason(deathmessage), telePlayer.statLife / 2, 0);
 								}
 								telePlayer.AddBuff(ModContent.BuffType<GoneBananas>(), 360);
 							}
@@ -119,7 +127,7 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			if (Projectile.ai[0] == 2 || Projectile.ai[0] == 3)
 			{

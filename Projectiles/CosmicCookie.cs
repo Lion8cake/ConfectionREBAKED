@@ -1,16 +1,13 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Gores;
-using TheConfectionRebirth.Items.Weapons;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -20,7 +17,7 @@ namespace TheConfectionRebirth.Projectiles
         {
             Projectile.width = 24;
             Projectile.height = 24;
-			Projectile.aiStyle = 151;
+			Projectile.aiStyle = ProjAIStyleID.SuperStar;
 			Projectile.alpha = 255;
 			Projectile.tileCollide = true;
 			Projectile.DamageType = DamageClass.Ranged;
@@ -65,7 +62,7 @@ namespace TheConfectionRebirth.Projectiles
 			return false; //so the projectile still is classified as ai 151
 		}
 
-        public override bool PreDraw(ref Color lightColor)
+        public override bool PreDraw(Player player, ref Color lightColor)
         {
 			SpriteEffects dir = (SpriteEffects)0;
 			if (Projectile.spriteDirection == -1)
@@ -133,8 +130,10 @@ namespace TheConfectionRebirth.Projectiles
 			Damage_CosmicBrownie_Starfall();
 		}
 
-		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-			if (info.PvP) {
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) 
+		{
+			if (info.PvP) 
+			{
 				Damage_CosmicBrownie_Starfall();
 			}
 		}

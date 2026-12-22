@@ -1,16 +1,9 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using System;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
-using Terraria.GameContent.Golf;
 using Terraria.ID;
-using Terraria.Map;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Projectiles
@@ -21,7 +14,7 @@ namespace TheConfectionRebirth.Projectiles
         {
 			Projectile.width = 38;
 			Projectile.height = 40;
-			Projectile.aiStyle = 14;
+			Projectile.aiStyle = ProjAIStyleID.GroundProjectile;
 			Projectile.friendly = true;
 			Projectile.penetrate = 6;
 			Projectile.DamageType = DamageClass.Magic;

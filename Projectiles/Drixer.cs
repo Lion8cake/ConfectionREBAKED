@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.GameContent.Tile_Entities;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Projectiles
@@ -10,7 +12,7 @@ namespace TheConfectionRebirth.Projectiles
         {
 			Projectile.width = 22;
 			Projectile.height = 22;
-			Projectile.aiStyle = 20;
+			Projectile.aiStyle = ProjAIStyleID.Drill;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
 			Projectile.tileCollide = false;
@@ -23,6 +25,12 @@ namespace TheConfectionRebirth.Projectiles
 		public override bool OnTileCollide(Vector2 oldVelocity)
 		{
 			return false;
+		}
+
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item item, ref int aiStyle, ref int aiType)
+		{
+			aiStyle = ProjAIStyleID.Drill;
+			return true;
 		}
 	}
 }

@@ -1,7 +1,6 @@
 ﻿using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria;
-using System;
 using Microsoft.Xna.Framework;
 
 namespace TheConfectionRebirth.Projectiles
@@ -21,7 +20,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 16;
 			Projectile.height = 16;
-			Projectile.aiStyle = 67;
+			Projectile.aiStyle = ProjAIStyleID.CommonFollow;
 			Projectile.penetrate = -1;
 			Projectile.netImportant = true;
 			Projectile.timeLeft *= 5;

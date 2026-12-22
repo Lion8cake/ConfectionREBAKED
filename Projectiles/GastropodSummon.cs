@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using System;
-using Terraria.DataStructures;
 using TheConfectionRebirth.Buffs;
 using System.Collections.Generic;
 
@@ -13,11 +12,11 @@ namespace TheConfectionRebirth.Projectiles
 	{
 		public override void SetStaticDefaults() 
 		{
-			Main.projFrames[Projectile.type] = 4;
-			ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
-			Main.projPet[Projectile.type] = true;
-			ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-			ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+			Main.projFrames[Type] = 4;
+			ProjectileID.Sets.MinionTargetingFeature[Type] = true;
+			Main.projPet[Type] = true;
+			ProjectileID.Sets.MinionSacrificable[Type] = true;
+			ProjectileID.Sets.CultistIsResistantTo[Type] = true;
 		}
 
 		public override void SetDefaults()
@@ -62,6 +61,15 @@ namespace TheConfectionRebirth.Projectiles
 			if (player.GetModPlayer<ConfectionPlayer>().gastropodMinion)
 			{
 				Projectile.timeLeft = 2;
+			}
+
+			if (Projectile.localAI[0] <= 0f)
+			{
+				Projectile.drawLayer = ProjectileDrawLayerID.BehindProjectiles;
+			}
+			else
+			{
+				Projectile.drawLayer = ProjectileDrawLayerID.OverPlayers;
 			}
 
 			float distanceFromTarget = 1000f;
@@ -224,18 +232,6 @@ namespace TheConfectionRebirth.Projectiles
 		public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
 		{
 			return false;
-		}
-
-		public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-		{
-			if (Projectile.localAI[0] <= 0f)
-			{
-				behindProjectiles.Add(index);
-			}
-			else
-			{
-				overPlayers.Add(index);
-			}
 		}
 	}
 }

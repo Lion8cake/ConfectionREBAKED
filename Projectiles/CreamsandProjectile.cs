@@ -1,11 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Tiles;
@@ -22,7 +19,7 @@ namespace TheConfectionRebirth.Projectiles {
 			Projectile.knockBack = 6f;
 			Projectile.width = 10;
 			Projectile.height = 10;
-			Projectile.aiStyle = -1;
+			Projectile.aiStyle = -1; // normally 10
 			Projectile.friendly = true;
 			Projectile.hostile = true;
 			Projectile.penetrate = -1;
@@ -40,30 +37,64 @@ namespace TheConfectionRebirth.Projectiles {
 			}
 		}
 
-		public override void OnKill(int timeLeft) {
-			Point p = Projectile.Center.ToTileCoordinates();
-			if (p.X >= 0 && p.X < Main.maxTilesX && p.Y >= 0 && p.Y < Main.maxTilesY) {
-				Tile t = Main.tile[p.X, p.Y];
-				if (t.IsHalfBlock && Projectile.velocity.Y > 0f && Math.Abs(Projectile.velocity.Y) > Math.Abs(Projectile.velocity.X)) {
-					t = Main.tile[p.X, --p.Y];
-				}
-				if (Main.tileCut[t.TileType]) {
-					WorldGen.KillTile(p.X, p.Y);
-				}
-				if (!Main.tileSolid[t.TileType] || TileID.Sets.IsATreeTrunk[t.TileType]) {
-					Item.NewItem(WorldGen.GetItemSource_FromTileBreak(p.X, p.Y), p.X * 16, p.Y * 16, 16, 16, ModContent.ItemType<Items.Placeable.Creamsand>());
-					SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-				}
-				if (!t.HasTile && t.TileType != TileID.MinecartTrack) {
-					Tile tBelow = Main.tile[p.X, p.Y + 1];
-					if (tBelow.Slope != SlopeType.Solid) {
-						tBelow.Slope = SlopeType.Solid;
+		public override void OnKill(int timeLeft) 
+		{
+			int num15 = (int)(Projectile.position.X + (float)(Projectile.width / 2)) / 16;
+			int num16 = (int)(Projectile.position.Y + (float)(Projectile.height / 2)) / 16;
+			int num17 = 0;
+			int num18 = 2;
+			ProjectileID.Sets.FallingBlockTileItemInfo data = ProjectileID.Sets.FallingBlockTileItem[Projectile.type];
+			if (data != null)
+			{
+				num17 = data.TileType;
+				num18 = data.ItemType;
+			}
+			if (Main.tile[num15, num16].HasUnactuatedTile && Main.tile[num15, num16].IsHalfBlock && Projectile.velocity.Y > 0f && Math.Abs(Projectile.velocity.Y) > Math.Abs(Projectile.velocity.X))
+			{
+				num16--;
+			}
+			if (!Main.tile[num15, num16].HasTile && num17 >= 0)
+			{
+				bool flag = false;
+				bool flag2 = false;
+				if (num16 < Main.maxTilesY - 2)
+				{
+					Tile tile = Main.tile[num15, num16 + 1];
+					if (tile.HasTile)
+					{
+						if (WorldGen.BlockBelowMakesSandFall(num15, num16))
+						{
+							flag2 = true;
+						}
 					}
-					if (tBelow.IsHalfBlock) 
-						tBelow.IsHalfBlock = false;
-					WorldGen.PlaceTile(p.X, p.Y, ModContent.TileType<Tiles.Creamsand>(), forced: true);
-					WorldGen.SquareTileFrame(p.X, p.Y);
 				}
+				if (!flag2)
+				{
+					flag = WorldGen.PlaceTile(num15, num16, num17, mute: false, forced: true);
+				}
+				if (!flag2 && Main.tile[num15, num16].HasTile && Main.tile[num15, num16].TileType == num17)
+				{
+					if (Main.tile[num15, num16 + 1].IsHalfBlock || Main.tile[num15, num16 + 1].Slope != 0)
+					{
+						WorldGen.SlopeTile(num15, num16 + 1);
+						if (Main.netMode != NetmodeID.SinglePlayer)
+						{
+							NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 14, num15, num16 + 1);
+						}
+					}
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 1, num15, num16, num17);
+					}
+				}
+				else if (!flag && num18 > 0)
+				{
+					Item.RequestNewItem(new EntitySource_DropAsItem(Projectile), Projectile.Center + new Vector2(0f, -2f), num18);
+				}
+			}
+			else if (num18 > 0)
+			{
+				Item.RequestNewItem(new EntitySource_DropAsItem(Projectile), Projectile.Center, num18);
 			}
 		}
 

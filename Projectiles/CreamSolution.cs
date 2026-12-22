@@ -1,20 +1,17 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.ModSupport;
-using TheConfectionRebirth.ModSupport.Altlib;
-using TheConfectionRebirth.Tiles;
-//using TheConfectionRebirth.Walls;
 
 namespace TheConfectionRebirth.Projectiles
 {
-	public class CreamSolution : ModProjectile {
+	public class CreamSolution : ModProjectile 
+	{
 		public ref float Progress => ref Projectile.ai[0];
 
-		public override void SetDefaults() {
+		public override void SetDefaults() 
+		{
 			Projectile.width = 6;
 			Projectile.height = 6;
 			Projectile.friendly = true;
@@ -25,55 +22,63 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.ignoreWater = true;
 		}
 
-		public override bool? CanCutTiles() {
+		public override bool? CanCutTiles() 
+		{
 			return false;
 		}
 
-		public override void AI() {
-			int dustType = ModContent.DustType<Dusts.CreamSolution>();
+		public override bool? CanDamage()
+		{
+			return false;
+		}
 
-			if (Projectile.owner == Main.myPlayer) {
+		public override void AI() 
+		{
+			if (Projectile.timeLeft > 133)
+				Projectile.timeLeft = 133;
+
+			if (Projectile.owner == Main.myPlayer)
+			{
+				int size = (Projectile.ai[1] == 1f) ? 3 : 2;
+				Point tileCenter = Projectile.Center.ToTileCoordinates();
+
 				if (ConfectionModCalling.AltLibrary == null)
 					WorldGen.Convert((int)(Projectile.position.X + Projectile.width / 2) / 16, (int)(Projectile.position.Y + Projectile.height / 2) / 16, ModContent.GetInstance<ConfectionBiomeConversion>().Type, 2, true, true);
 				else
 					ConfectionModCalling.ConfectionSolutionConvert(Projectile);
 			}
 
-			if (Projectile.timeLeft > 133) {
-				Projectile.timeLeft = 133;
-			}
+			int spawnDustTreshold = 7;
+			if (Projectile.ai[1] == 1f)
+				spawnDustTreshold = 3;
 
-			if (Progress > 7f) {
+			if (Progress > (float)spawnDustTreshold)
+			{
 				float dustScale = 1f;
+				int dustType = ModContent.DustType<Dusts.CreamSolution>();
 
-				if (Progress == 8f) {
+				if (Progress == spawnDustTreshold + 1)
 					dustScale = 0.2f;
-				}
-				else if (Progress == 9f) {
+				else if (Progress == spawnDustTreshold + 2)
 					dustScale = 0.4f;
-				}
-				else if (Progress == 10f) {
+				else if (Progress == spawnDustTreshold + 3)
 					dustScale = 0.6f;
-				}
-				else if (Progress == 11f) {
+				else if (Progress == spawnDustTreshold + 4)
 					dustScale = 0.8f;
+
+				int dustArea = 0;
+				if (Projectile.ai[1] == 1f)
+				{
+					dustScale *= 1.2f;
+					dustArea = (int)(12f * dustScale);
 				}
 
-				Progress += 1f;
-
-
-				var dust = Dust.NewDustDirect(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, dustType, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100);
-
-				dust.noGravity = true;
-				dust.scale *= 1.75f;
-				dust.velocity.X *= 2f;
-				dust.velocity.Y *= 2f;
-				dust.scale *= dustScale;
-			}
-			else {
-				Progress += 1f;
+				Dust sprayDust = Dust.NewDustDirect(new Vector2(Projectile.position.X - dustArea, Projectile.position.Y - dustArea), Projectile.width + dustArea * 2, Projectile.height + dustArea * 2, dustType, Projectile.velocity.X * 0.4f, Projectile.velocity.Y * 0.4f, 100);
+				sprayDust.noGravity = true;
+				sprayDust.scale *= 1.75f * dustScale;
 			}
 
+			Progress++;
 			Projectile.rotation += 0.3f * Projectile.direction;
 		}
     }
