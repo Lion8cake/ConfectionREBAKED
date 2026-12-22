@@ -1,17 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ID;
 using Terraria;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent;
-using Terraria.Utilities;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Terraria.Audio;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -27,7 +20,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 20;
 			Projectile.height = 20;
-			Projectile.aiStyle = 152;
+			Projectile.aiStyle = ProjAIStyleID.SuperStarBeam;
 			Projectile.friendly = true;
 			Projectile.tileCollide = false;
 			Projectile.ignoreWater = true;
@@ -64,7 +57,7 @@ namespace TheConfectionRebirth.Projectiles
 			return new Color(255, 255, 255, 200);
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			SpriteEffects dir = (SpriteEffects)0;
 			if (Projectile.spriteDirection == -1)

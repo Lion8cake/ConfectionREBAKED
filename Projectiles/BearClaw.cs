@@ -13,7 +13,7 @@ namespace TheConfectionRebirth.Projectiles
             Projectile.height = 20;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
-            Projectile.aiStyle = 3;
+            Projectile.aiStyle = ProjAIStyleID.Boomerang;
             Projectile.timeLeft = 600;
             Projectile.DamageType = DamageClass.Melee;
         }

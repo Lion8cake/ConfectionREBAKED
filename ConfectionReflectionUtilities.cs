@@ -46,6 +46,10 @@ namespace TheConfectionRebirth
 			_addCheckToSpawnUndergroundGnomes = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundGnomes", BindingFlags.NonPublic | BindingFlags.Instance);
 			_addCheckToSpawnUndergroundFairy = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundFairy", BindingFlags.NonPublic | BindingFlags.Instance);
 			_addCheckToSpawnRockGolem = typeof(NPC.Spawner).GetMethod("CheckToSpawnRockGolem", BindingFlags.NonPublic | BindingFlags.Instance);
+
+			_addDamage_StartIteratingNPC = typeof(Projectile).GetMethod("Damage_StartIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
+			_addDamage_StopIteratingNPC = typeof(Projectile).GetMethod("Damage_StopIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
+			_addTryDoingOnHitEffects = typeof(Projectile).GetMethod("TryDoingOnHitEffects", BindingFlags.Instance | BindingFlags.NonPublic);
 		}
 
 		public static void Unload() {
@@ -75,6 +79,9 @@ namespace TheConfectionRebirth
 			_addCheckToSpawnUndergroundGnomes = null;
 			_addCheckToSpawnUndergroundFairy = null;
 			_addCheckToSpawnRockGolem = null;
+			_addDamage_StartIteratingNPC = null;
+			_addDamage_StopIteratingNPC = null;
+			_addTryDoingOnHitEffects = null;
 		}
 
 		public static FieldInfo _addSpecialPointSpecialPositions;
@@ -112,6 +119,10 @@ namespace TheConfectionRebirth
 		public static MethodInfo _addCheckToSpawnUndergroundGnomes;
 		public static MethodInfo _addCheckToSpawnUndergroundFairy;
 		public static MethodInfo _addCheckToSpawnRockGolem;
+
+		public static MethodInfo _addDamage_StartIteratingNPC;
+		public static MethodInfo _addDamage_StopIteratingNPC;
+		public static MethodInfo _addTryDoingOnHitEffects;
 
 		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
@@ -428,5 +439,29 @@ namespace TheConfectionRebirth
 			}
 			return false;
 		}
+
+		public static void Damage_StartIteratingNPC(this Projectile projectile, NPC targetNPC)
+		{
+			if (_addDamage_StartIteratingNPC != null)
+			{
+				_addDamage_StartIteratingNPC.Invoke(projectile, [targetNPC]);
+			}
+		}
+
+		public static void Damage_StopIteratingNPC(this Projectile projectile, NPC targetNPC)
+		{
+			if (_addDamage_StopIteratingNPC != null)
+			{
+				_addDamage_StopIteratingNPC.Invoke(projectile, [targetNPC]);
+			}
+		}
+
+		public static void TryDoingOnHitEffects(this Projectile projectile, Entity target)
+		{
+			if (_addTryDoingOnHitEffects != null)
+			{
+				_addTryDoingOnHitEffects.Invoke(projectile, [target]);
+			}
+		} 
 	}
 }

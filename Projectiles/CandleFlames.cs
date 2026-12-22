@@ -1,12 +1,20 @@
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Achievements;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
+using Terraria.Map;
 using Terraria.ModLoader;
+using Terraria.Testing;
+using Terraria.WorldBuilding;
 using TheConfectionRebirth.Buffs;
+using static System.Net.Mime.MediaTypeNames;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -28,275 +36,362 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.extraUpdates = 2;
 			Projectile.usesLocalNPCImmunity = true;
 			Projectile.localNPCHitCooldown = -1;
+			// aistyle = 193;
 		}
 
-		public override bool? CanDamage()
+		public override void ModifyDamageHitbox(ref Rectangle hitbox)
 		{
-			if (Projectile.localAI[0] >= 54f)
-				return false;
+			int newSize = (int)Utils.Remap(Projectile.localAI[0], 0f, 72f, 10f, 40f);
+			hitbox.Inflate(newSize, newSize);
+		}
 
-			Rectangle hitbox = Projectile.Damage_GetHitbox();
-			if (Projectile.owner == Main.myPlayer)
+		public override bool? CanHitNPC(NPC target)
+		{
+			Rectangle projRectangle = Projectile.Damage_GetHitbox();
+			int victimIndex = target.whoAmI;
+			int[] immuneArray = Projectile.localNPCImmunity;
+
+			bool ownedBySomeone = Projectile.OwnedBySomeone;
+			bool flag2 = !target.friendly;
+			if (Projectile.owner < 255 && !Main.player[Projectile.owner].CanNPCBeHitByPlayerOrPlayerProjectile(target, Projectile))
 			{
-				bool normalProj = !Projectile.npcProj && !Projectile.trap;
-				if (Projectile.damage > 0)
+				flag2 = false;
+			}
+			bool flag3 = target.friendly && !target.dontTakeDamageFromHostiles;
+			if ((!Projectile.friendly || (!flag2 && !NPCID.Sets.ZappingJellyfish[target.type])) && !(Projectile.hostile && flag3))
+			{
+				return false;
+			}
+			bool flag4 = Projectile.maxPenetrate == 1 && !Projectile.usesLocalNPCImmunity && !Projectile.usesIDStaticNPCImmunity;
+			if (!(Projectile.owner < 0 || target.immune[Projectile.owner] == 0 || flag4))
+			{
+				return false;
+			}
+			bool flag5 = false;
+
+			if (target.trapImmune && Projectile.trap)
+			{
+				flag5 = true;
+			}
+			else if (target.immortal && Projectile.npcProj)
+			{
+				flag5 = true;
+			}
+			if (flag5 || (!target.noTileCollide && Projectile.ownerHitCheck && !Projectile.CanHitWithMeleeWeapon(target)))
+			{
+				return false;
+			}
+			bool flag6 = false;
+			if (target.type == NPCID.SolarCrawltipedeTail)
+			{
+				Rectangle rect = target.getRect();
+				int num = 8;
+				rect.X -= num;
+				rect.Y -= num;
+				rect.Width += num * 2;
+				rect.Height += num * 2;
+				flag6 = Projectile.Colliding(projRectangle, rect);
+			}
+			else
+			{
+				flag6 = Projectile.Colliding(projRectangle, target.getRect());
+			}
+			if (!flag6)
+			{
+				return false;
+			}
+			if (NPCID.Sets.ZappingJellyfish[target.type])
+			{
+				if ((target.dontTakeDamage || !Main.player[Projectile.owner].CanNPCBeHitByPlayerOrPlayerProjectile(target, Projectile)) && (ProjectileID.Sets.IsAWhip[Projectile.type] || ProjectileID.Sets.AllowsContactDamageFromJellyfish[Projectile.type]))
 				{
-					int[] immunity = Projectile.localNPCImmunity;
-					bool lookThroughNPCs = true;
-					for (int i = 0; i < 200 && lookThroughNPCs; i++)
+					Main.player[Projectile.owner].TakeDamageFromJellyfish(victimIndex);
+				}
+				if (target.dontTakeDamage || !flag2)
+				{
+					return false;
+				}
+			}
+			bool flag7 = target.reflectsProjectiles;
+			if (flag7 && Projectile.CanBeReflected() && target.CanReflectProjectile(Projectile))
+			{
+				target.ReflectProjectile(Projectile);
+				// keepIterating = false; // what are we doing tmod...
+				return false;
+			}
+			bool flag9 = !target.immortal;
+			bool flag10 = false;
+			bool flag11 = false;
+			NPC.HitModifiers modifiers = target.GetIncomingStrikeModifiers(Projectile.DamageType, Projectile.direction);
+			modifiers.ArmorPenetration += Projectile.ArmorPenetration;
+			CombinedHooks.ModifyHitNPCWithProj(Projectile, target, ref modifiers);
+			float num5 = 1f;
+			bool crit = false;
+			float armorPenetrationPercent = 0f;
+			float num7 = 1000f;
+			if (ownedBySomeone)
+			{
+				if (Projectile.DamageType.UseStandardCritCalcs && Main.rand.Next(100) < Projectile.CritChance)
+				{
+					crit = true;
+				}
+				Main.player[Projectile.owner].TryConsumingTimerCrit(target.Hitbox, ref crit);
+			}
+			modifiers.SourceDamage *= num7 / 1000f;
+			var changes = new
+			{
+				AddProjectileTagDamage = Main.player[Projectile.owner].TagEffectStack.IsTaggedHit(Projectile, target)
+			};
+			if (changes.AddProjectileTagDamage)
+			{
+				modifiers.FlatBonusDamage += (float)Projectile.bonusTagDamage * ProjectileID.Sets.SummonTagDamageMultiplier[Projectile.type];
+			}
+			Main.player[Projectile.owner].TagEffectStack.ModifyHit(Projectile, target, ref modifiers);
+			float dmg = 1000f;
+			if (Projectile.trap && NPCID.Sets.BelongsToInvasionOldOnesArmy[target.type])
+			{
+				dmg /= 2f;
+			}
+			Vector2 center;
+			if (ownedBySomeone)
+			{
+				Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
+				ParticleOrchestraSettings settings = new ParticleOrchestraSettings
+				{
+					PositionInWorld = positionInWorld
+				};
+			}
+			if (ownedBySomeone)
+			{
+				int num27 = BannerSystem.NPCtoBanner(target.BannerID());
+				if (num27 >= 0)
+				{
+					Main.player[Main.myPlayer].lastCreatureHit = num27;
+				}
+			}
+			if (Main.netMode != 2 && ownedBySomeone && Main.player[Projectile.owner].GetBannerBuffEffect(target, out var effect))
+			{
+				Main.player[Projectile.owner].ApplyBannerOffenseBuff(effect, ref modifiers);
+			}
+			
+			if (Projectile.DamageType == DamageClass.Ranged && ownedBySomeone && Main.player[Projectile.owner].accPyroclast)
+			{
+				Projectile.TryMakingSnappingStoneStrike(new EntitySource_Parent(Projectile), Projectile, Projectile.owner, target, ref modifiers, 1);
+			}
+			if (Projectile.DamageType == DamageClass.Ranged && ownedBySomeone && Main.player[Projectile.owner].accSnappingStone)
+			{
+				Projectile.TryMakingSnappingStoneStrike(new EntitySource_Parent(Projectile), Projectile, Projectile.owner, target, ref modifiers, 0);
+			}
+			if (changes.AddProjectileTagDamage && ownedBySomeone && Main.player[Projectile.owner].accArmletOfRuin)
+			{
+				Projectile.TryMakingSnappingStoneStrike(new EntitySource_Parent(Projectile), Projectile, Projectile.owner, target, ref modifiers, 2);
+			}
+			int? num40 = null;
+			modifiers.ScalingArmorPenetration += armorPenetrationPercent;
+			modifiers.Knockback *= num5;
+			modifiers.TargetDamageMultiplier *= dmg / 1000f;
+			if (num40.HasValue)
+			{
+				modifiers.HitDirectionOverride = num40;
+			}
+			NPC.HitInfo strike = modifiers.ToHitInfo(Projectile.damage, crit, Projectile.knockBack, damageVariation: true, ownedBySomeone ? Main.player[Projectile.owner].luck : 0f);
+			num40 = strike.HitDirection;
+
+			Projectile.damage = (int)(Projectile.damage * 0.75); // Usually this is 0.85f, though here for balancing reasons we set it to 0.75
+			IgnightNPCs(victimIndex); // Inflicts the NPC with the debuff we want 
+
+			if (ownedBySomeone && Projectile.tagEffectType > 0)
+			{
+				Main.player[Projectile.owner].TagEffectStack.TryApplyTagToNPC(Projectile.tagEffectType, target);
+			}
+			if (ownedBySomeone && target.life > 5)
+			{
+				Projectile.TryDoingOnHitEffects(target);
+			}
+			if (ProjectileID.Sets.ImmediatelyUpdatesNPCBuffFlags[Projectile.type])
+			{
+				target.UpdateNPC_BuffSetFlags(lowerBuffTime: false);
+			}
+			NPCKillAttempt attempt = new NPCKillAttempt(target);
+			NPCDamageTracker.SetSourceForNextHit(target, PlayerNPCHitSource.FromProjectile(Projectile.type));
+			Invariant.Assert(Main.netMode == NetmodeID.SinglePlayer || Projectile.owner == Main.myPlayer, "Cannot simulate someone else's projectile dealing damage. ({0})", this);
+			Invariant.Assert(Main.netMode != NetmodeID.MultiplayerClient || ownedBySomeone, "Must be ownedBySomeone to do damage on client. ({0})", this);
+			int num50 = target.StrikeNPC(strike, fromNet: false, !ownedBySomeone);
+			if (ownedBySomeone && attempt.DidNPCDie())
+			{
+				Main.player[Projectile.owner].OnKillNPC(ref attempt, this);
+			}
+			if (ownedBySomeone && Main.player[Projectile.owner].accDreamCatcher && !target.HideStrikeDamage)
+			{
+				Main.player[Projectile.owner].addDPS(num50);
+			}
+			Main.player[Projectile.owner].TagEffectStack.OnHit(Projectile, target, strike);
+			flag11 |= num50 > 0 && target.lifeMax > 5 && Projectile.friendly && !Projectile.hostile;
+			
+			if (flag9 && Projectile.active && Projectile.timeLeft > 10 && target.active && target.type == NPCID.ShimmerSlime && Projectile.CanBeReflected())
+			{
+				target.ReflectProjectile(Projectile);
+				Projectile.penetrate++;
+			}
+			if (ownedBySomeone && flag9)
+			{
+				if ((flag10 || target.value > 0f) && Main.player[Projectile.owner].hasLuckyCoin && Main.rand.Next(5) == 0)
+				{
+					int num51 = 71;
+					if (Main.rand.Next(10) == 0)
 					{
-						NPC npc = Main.npc[i];
-						if (!npc.active)
-						{
-							continue;
-						}
-						if (!((!npc.dontTakeDamage || NPCID.Sets.ZappingJellyfish[npc.type]) && 
-							((!Projectile.usesLocalNPCImmunity && !Projectile.usesIDStaticNPCImmunity) || (Projectile.usesLocalNPCImmunity && immunity[i] == 0) || (Projectile.usesIDStaticNPCImmunity && Projectile.IsNPCIndexImmuneToProjectileType(Projectile.type, i)))))
-						{
-							continue;
-						}
-						bool canHitFlag = false;
-						bool? canHitNPCwithProj = CombinedHooks.CanHitNPCWithProj(Projectile, npc);
-						if (canHitNPCwithProj.HasValue)
-						{
-							if (canHitNPCwithProj != true)
-							{
-								continue;
-							}
-							canHitFlag = true;
-						}
-						npc.position += npc.netOffset;
-						bool isNotFriendly = !npc.friendly;
-						if (Projectile.owner < 255 && !Main.player[Projectile.owner].CanNPCBeHitByPlayerOrPlayerProjectile(npc, Projectile))
-						{
-							isNotFriendly = false;
-						}
-						if (canHitFlag || (Projectile.friendly && (isNotFriendly || NPCID.Sets.ZappingJellyfish[npc.type])) || (Projectile.hostile && (npc.friendly && !npc.dontTakeDamageFromHostiles)))
-						{
-							bool lastPenetrate = Projectile.maxPenetrate == 1 && !Projectile.usesLocalNPCImmunity && !Projectile.usesIDStaticNPCImmunity;
-							if (canHitFlag)
-							{
-								lastPenetrate = true;
-							}
-							if (Projectile.owner < 0 || npc.immune[Projectile.owner] == 0 || lastPenetrate)
-							{
-								bool flag10 = false;
-								if (Main.npc[i].immortal && Projectile.npcProj)
-								{
-									flag10 = true;
-								}
-								if (canHitFlag)
-								{
-									flag10 = false;
-								}
-								if (!flag10 && (npc.noTileCollide || !Projectile.ownerHitCheck || Projectile.CanHitWithMeleeWeapon(npc)))
-								{
-									if (Projectile.Colliding(hitbox, npc.getRect()))
-									{
-										if (NPCID.Sets.ZappingJellyfish[npc.type])
-										{
-											if (npc.dontTakeDamage || !isNotFriendly)
-											{
-												continue;
-											}
-										}
-										NPC.HitModifiers strikeMod = npc.GetIncomingStrikeModifiers(Projectile.DamageType, Projectile.direction);
-										strikeMod.ArmorPenetration += Projectile.ArmorPenetration;
-										CombinedHooks.ModifyHitNPCWithProj(Projectile, npc, ref strikeMod);
-										float knockBack = Projectile.knockBack;
-										bool crit = false;
-										int penetration = (int)Main.player[Projectile.owner].GetArmorPenetration(DamageClass.Generic);
-										float armorPenetrationPercent = 0f;
-
-										// penetration += 15; // Flame thrower has extra penetration points
-
-										if (normalProj)
-										{
-											if (Projectile.DamageType.UseStandardCritCalcs && Main.rand.Next(100) < Projectile.CritChance)
-											{
-												crit = true;
-											}
-										}
-										strikeMod.ScalingArmorPenetration += armorPenetrationPercent;
-										strikeMod.Knockback *= knockBack / Projectile.knockBack;
-										if (normalProj)
-										{
-											int npcID = Item.NPCtoBanner(npc.BannerID());
-											if (npcID >= 0)
-											{
-												Main.LocalPlayer.lastCreatureHit = npcID;
-											}
-										}
-										if (Main.netMode != NetmodeID.Server && normalProj)
-										{
-											Main.player[Projectile.owner].ApplyBannerOffenseBuff(npc, ref strikeMod);
-										}
-										NPC.HitInfo strike = strikeMod.ToHitInfo(Projectile.damage, crit, knockBack, damageVariation: true, normalProj ? Main.player[Projectile.owner].luck : 0f);
-										
-										// Flamethrower both multiplies the damage by 0.85 and ignights the NPC attacked
-										Projectile.damage = (int)(Projectile.damage * 0.75); // Nerfed to 0.75f to balancing reasons
-										IgnightNPCs(i); 
-
-										if (normalProj && npc.life > 5)
-										{
-											Main.player[Projectile.owner].OnHit(npc.Center.X, npc.Center.Y, npc);
-										}
-										if (ProjectileID.Sets.ImmediatelyUpdatesNPCBuffFlags[Projectile.type])
-										{
-											npc.UpdateNPC_BuffSetFlags(lowerBuffTime: false);
-										}
-
-										NPCKillAttempt killAttempt = new(npc);
-										int damage = npc.StrikeNPC(strike, fromNet: false, !normalProj);
-										if (normalProj && killAttempt.DidNPCDie())
-										{
-											Main.player[Projectile.owner].OnKillNPC(ref killAttempt, this);
-										}
-										if (normalProj && Main.player[Projectile.owner].accDreamCatcher && !npc.HideStrikeDamage)
-										{
-											Main.player[Projectile.owner].addDPS(damage);
-										}
-										if (Main.netMode != NetmodeID.SinglePlayer)
-										{
-											NetMessage.SendStrikeNPC(npc, in strike);
-										}
-										if (Projectile.usesIDStaticNPCImmunity)
-										{
-											if (Projectile.penetrate != 1 || Projectile.appliesImmunityTimeOnSingleHits)
-											{
-												npc.immune[Projectile.owner] = 0;
-												Projectile.perIDStaticNPCImmunity[Projectile.type][i] = Main.GameUpdateCount + (uint)Projectile.idStaticNPCHitCooldown;
-											}
-										}
-										if (Projectile.usesLocalNPCImmunity && Projectile.localNPCHitCooldown != -2)
-										{
-											npc.immune[Projectile.owner] = 0;
-											immunity[i] = Projectile.localNPCHitCooldown;
-										}
-										else if (Projectile.penetrate != 1 || Projectile.appliesImmunityTimeOnSingleHits)
-										{
-											npc.immune[Projectile.owner] = 10;
-										}
-										CombinedHooks.OnHitNPCWithProj(Projectile, npc, in strike, damage);
-										if (Projectile.penetrate > 0)
-										{
-
-											Projectile.penetrate--;
-											if (Projectile.penetrate == 0)
-											{
-												npc.position -= npc.netOffset;
-												if (Projectile.stopsDealingDamageAfterPenetrateHits)
-												{
-													Projectile.penetrate = -1;
-													Projectile.damage = 0;
-												}
-												lookThroughNPCs = false;
-											}
-										}
-
-										Projectile.numHits++;
-									}
-								}
-							}
-						}
-						npc.position -=	npc.netOffset;
+						num51 = 72;
 					}
-					if (Main.LocalPlayer.hostile)
+					if (Main.rand.Next(100) == 0)
 					{
-						for (int j = 0; j < 255; j++)
+						num51 = 73;
+					}
+					Main.rand.Next(1, 11);
+					Item.RequestNewItem(velocity: (Vector2?)new Vector2((float)Main.rand.Next(10, 31) * 0.2f * (float)num40.Value, (float)Main.rand.Next(-20, 1) * 0.2f), source: new EntitySource_OnHit(Projectile, target, "LuckyCoin"), center: target.Center, type: num51, stack: 1, prefix: 0, ownership: NewItemOwnership.ReserveForLocalPlayer, modifier: (Item.NewItemModifier)null);
+				}
+				
+				if (flag11)
+				{
+					if (target.canGhostHeal || flag10)
+					{
+						if (Main.player[Projectile.owner].ghostHeal && !Main.player[Projectile.owner].moonLeech)
 						{
-							if (j == Projectile.owner)
-							{
-								continue;
-							}
-							Player player = Main.player[j];
-							if (!player.active || player.dead || player.immune || !player.hostile || Projectile.playerImmune[j] > 0 || (Main.player[Main.myPlayer].team != 0 && Main.player[Main.myPlayer].team == player.team))
-							{
-								continue;
-							}
-							bool ownerHitCheck = !Projectile.ownerHitCheck;
-							if (Projectile.ownerHitCheck)
-							{
-								ownerHitCheck |= Projectile.CanHitWithMeleeWeapon(player);
-							}
-							if (!ownerHitCheck || !Projectile.Colliding(hitbox, player.getRect()) || !CombinedHooks.CanHitPvpWithProj(Projectile, player))
-							{
-								continue;
-							}
-
-							int ownerIndex = Projectile.owner;
-							if (ProjectileID.Sets.IsAGravestone[Projectile.type])
-							{
-								ownerIndex = (int)Projectile.ai[0];
-							}
-							PlayerDeathReason playerDeathReason = PlayerDeathReason.ByProjectile(ownerIndex, Projectile.whoAmI);
-
-							int dmg = Main.DamageVar((int)((float)Projectile.damage), Main.player[Projectile.owner].luck);
-							bool dodgeable = Projectile.IsDamageDodgable();
-							if (!player.immune)
-							{
-								IgnightPlayers(j);
-							}
-							Main.player[Projectile.owner].OnHit(player.Center.X, player.Center.Y, player);
-							int dmg2 = (int)player.Hurt(playerDeathReason, dmg, Projectile.direction, pvp: true, quiet: false, -1, dodgeable);
-							if (dmg2 > 0 && Main.player[Projectile.owner].ghostHeal && Projectile.friendly && !Projectile.hostile)
-							{
-								Projectile.ghostHeal(dmg2, new Vector2(player.Center.X, player.Center.Y), player);
-							}
-
-							if (Main.netMode != NetmodeID.SinglePlayer)
-							{
-								Player.HurtInfo hitInfo = new()
-								{
-									DamageSource = playerDeathReason,
-									Damage = dmg,
-									HitDirection = Projectile.direction,
-									PvP = true
-								};
-								NetMessage.SendPlayerHurt(j, hitInfo);
-							}
-							Projectile.playerImmune[j] = 40;
-							if (Projectile.penetrate > 0)
-							{
-								Projectile.penetrate--;
-								if (Projectile.penetrate == 0)
-								{
-									break;
-								}
-							}
+							Projectile.ghostHeal(num50, new Vector2(target.Center.X, target.Center.Y), target);
+						}
+						if (Main.player[Projectile.owner].ghostHurt)
+						{
+							Projectile.ghostHurt(num50, new Vector2(target.Center.X, target.Center.Y), target);
 						}
 					}
 				}
 			}
-
-			// Code here because technically the flamethrower executes it, but does nothing (incase any changes are made later to this weapon that may require this code)
-			if (Main.netMode == NetmodeID.Server || !Projectile.hostile || Main.myPlayer >= 255 || Projectile.damage <= 0)
-			{
-				return false;
-			}
-			int cooldown = CooldownSlot;
-
-			int localIndex = Main.myPlayer;
-			bool afflictPlayer = Main.player[localIndex].active && !Main.player[localIndex].dead && (!Main.player[localIndex].immune || cooldown != -1);
 			
-			
-			if (!afflictPlayer || !Projectile.Colliding(hitbox, Main.player[localIndex].getRect()) || !CombinedHooks.CanBeHitByProjectile(Main.player[localIndex], Projectile))
+			if (Projectile.usesIDStaticNPCImmunity)
 			{
-				return false;
-			}
-			int projDir = (!(Main.player[localIndex].position.X + (Main.player[localIndex].width / 2) < Projectile.position.X + (Projectile.width / 2))) ? 1 : (-1);
-			if (!Main.player[localIndex].CanParryAgainst(Main.player[localIndex].Hitbox, Projectile.Hitbox, Projectile.velocity))
-			{
-				int dmg = Main.DamageVar(Projectile.damage, 0f - Main.player[Projectile.owner].luck) * 2;
-				
-				bool canDodge = Projectile.IsDamageDodgable();
-				if (Main.player[localIndex].Hurt(PlayerDeathReason.ByProjectile(-1, Projectile.whoAmI), dmg, projDir, pvp: false, quiet: false, cooldown, canDodge, Projectile.ArmorPenetration) > 0.0 && !Main.player[localIndex].dead)
+				if (Projectile.penetrate != 1 || Projectile.appliesImmunityTimeOnSingleHits)
 				{
-					Projectile.StatusPlayer(localIndex);
+					target.immune[Projectile.owner] = 0;
+					Projectile.perIDStaticNPCImmunity[Projectile.immunityIdentity, victimIndex] = Main.GameUpdateCount + (uint)Projectile.idStaticNPCHitCooldown;
+				}
+			}
+				
+			if (Projectile.usesLocalNPCImmunity && Projectile.localNPCHitCooldown != -2)
+			{
+				target.immune[Projectile.owner] = 0;
+				immuneArray[victimIndex] = Projectile.localNPCHitCooldown;
+			}
+			else if (Projectile.penetrate != 1 || Projectile.appliesImmunityTimeOnSingleHits)
+			{
+				target.immune[Projectile.owner] = 10;
+			}
+			
+			if (Projectile.penetrate > 0)
+			{
+				Projectile.penetrate--;
+				if (Projectile.penetrate == 0)
+				{
+					if (Projectile.stopsDealingDamageAfterPenetrateHits)
+					{
+						Projectile.penetrate = -1;
+						Projectile.damage = 0;
+					}
+					// keepIterating = false; // Please tmod, add this to the hook params
+				}
+			}
+
+			Projectile.numHits++;
+			if (Projectile.CareForAttackCD)
+			{
+				Main.player[Projectile.owner].SetMeleeHitCooldown(victimIndex, Main.player[Projectile.owner].itemAnimation);
+			}
+			return false;
+		}
+
+		public override bool CanHitPvp(Player target)
+		{
+			float projectileSpecificDamageMultiplier = 1f;
+
+			int playerIndex = Projectile.owner;
+			PlayerDeathReason playerDeathReason = PlayerDeathReason.ByProjectile(playerIndex, Projectile.whoAmI);
+			int num = Main.DamageVar((int)((float)Projectile.damage * projectileSpecificDamageMultiplier), Main.player[Projectile.owner].luck);
+			bool dodgeable = Projectile.IsDamageDodgeable();
+			if (!target.immune)
+			{
+				IgnightPlayers(target.whoAmI);
+			}
+			Projectile.TryDoingOnHitEffects(target);
+			int num2 = (int)target.Hurt(playerDeathReason, num, Projectile.direction, pvp: true, quiet: false, cooldownCounter: -1, dodgeable: dodgeable);
+			if (num2 > 0 && Main.player[Projectile.owner].ghostHeal && Projectile.friendly && !Projectile.hostile)
+			{
+				Projectile.ghostHeal(num2, new Vector2(target.Center.X, target.Center.Y), target);
+			}
+			if (Main.netMode != NetmodeID.SinglePlayer)
+			{
+				Player.HurtInfo info = new Player.HurtInfo
+				{
+					DamageSource = playerDeathReason,
+					Damage = num,
+					HitDirection = Projectile.direction,
+					PvP = true
+				};
+				_ = ImmunityCooldownID.General;
+				NetMessage.SendPlayerHurt(target.whoAmI, info);
+			}
+			Projectile.playerImmune[target.whoAmI] = 40;
+			if (Projectile.penetrate > 0)
+			{
+				Projectile.penetrate--;
+				if (Projectile.penetrate == 0)
+				{
+					return false;
 				}
 			}
 			return false;
 		}
+
+		public override bool CanHitPlayer(Player target)
+		{
+			int num2 = Projectile.direction;
+			num2 = ((!(Main.player[Main.myPlayer].position.X + (float)(Main.player[Main.myPlayer].width / 2) < Projectile.position.X + (float)(Projectile.width / 2))) ? 1 : (-1));
+			bool flag2 = Main.player[Main.myPlayer].CanParryAgainst(Main.player[Main.myPlayer].Hitbox, Projectile.Hitbox, Projectile.velocity);
+			if (!flag2)
+			{
+				int num3 = Main.DamageVar(Projectile.damage, 0f - Main.player[Projectile.owner].luck);
+				if (!Projectile.reflected)
+				{
+					num3 = (int)((float)num3 * Projectile.hostileDamageScaling.Sample(Main.Difficulty));
+				}
+				int num4 = 2;
+				num3 *= num4;
+				if (Main.player[Main.myPlayer].deadMansSweater && Projectile.trap)
+				{
+					num3 = (int)((float)num3 * 0.5f);
+					num3 = Math.Min(num3, 300);
+				}
+				int num5 = num3;
+				bool dodgeable = Projectile.IsDamageDodgeable();
+				int playerIndex = -1;
+				if (Main.player[Main.myPlayer].Hurt(PlayerDeathReason.ByProjectile(playerIndex, Projectile.whoAmI), num5, num2, pvp: false, quiet: false, cooldownCounter: num, dodgeable: dodgeable, armorPenetration: Projectile.ArmorPenetration) > 0.0 && !Main.player[Main.myPlayer].dead)
+				{
+					IgnightPlayers(Main.myPlayer);
+				}
+				if (Projectile.trap)
+				{
+					Main.player[Main.myPlayer].trapDebuffSource = true;
+					if (Main.player[Main.myPlayer].dead)
+					{
+						AchievementsHelper.HandleSpecialEvent(Main.player[Main.myPlayer], 4);
+					}
+				}
+			}
+			return false;
+		}
+
+
+
+
+
+
+
 
 		internal static void IgnightNPCs(int i)
 		{
@@ -305,13 +400,7 @@ namespace TheConfectionRebirth.Projectiles
 
 		internal static void IgnightPlayers(int i)
 		{
-			Main.player[i].AddBuff(ModContent.BuffType<HumanCandle>(), 1200, quiet: false);
-		}
-
-		public override void ModifyDamageHitbox(ref Rectangle hitbox)
-		{
-			int newSize = (int)Utils.Remap(Projectile.localAI[0], 0f, 72f, 10f, 40f);
-			hitbox.Inflate(newSize, newSize);
+			Main.player[i].AddBuff(ModContent.BuffType<HumanCandle>(), 1200);
 		}
 
 		public override void AI() {
@@ -368,7 +457,8 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor) {
+		public override bool PreDraw(Player player, ref Color lightColor) 
+		{
 			bool flag = Projectile.ai[0] == 1f;
 			float num = 60f;
 			float num10 = 12f;

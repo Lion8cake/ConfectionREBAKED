@@ -10,7 +10,6 @@ using Terraria.DataStructures;
 using System.Linq;
 using System;
 using TheConfectionRebirth.Dusts;
-using log4net.Core;
 using System.IO;
 
 namespace TheConfectionRebirth.Projectiles
@@ -37,7 +36,7 @@ namespace TheConfectionRebirth.Projectiles
             Projectile.height = 30;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
-            Projectile.aiStyle = 3;
+            Projectile.aiStyle = ProjAIStyleID.Boomerang;
             Projectile.timeLeft = 1200;
             Projectile.DamageType = DamageClass.Melee;
         }
@@ -74,16 +73,17 @@ namespace TheConfectionRebirth.Projectiles
 				Projectile.tileCollide = false;
 				Projectile.usesIDStaticNPCImmunity = true;
 				Projectile.idStaticNPCHitCooldown = 5;
-				Entity target;
-				if (dozenTarget[1] != -1)
-					target = Main.npc[dozenTarget[1]];
-				else
-					target = Main.player[dozenTarget[2]];
-				if (!target.active)
+				if (dozenTarget[1] != -1 && !Main.npc[dozenTarget[1]].active)
 				{
 					dozenAttack = false;
 					return false;
 				}
+				if (dozenTarget[2] != -1 && !Main.player[dozenTarget[2]].active)
+				{
+					dozenAttack = false;
+					return false;
+				}
+				Entity target = (dozenTarget[1] != -1) ? Main.npc[dozenTarget[1]] : Main.player[dozenTarget[2]];
 				Vector2 point2 = Projectile.position + new Vector2(Projectile.width * 0.5f, Projectile.height * 0.5f);
 				Vector2 point = new Vector2(target.Center.X, target.Center.Y);
 				Vector2 finalVel = Vector2.Zero;
@@ -207,7 +207,7 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center - vector * 20f, vector, ModContent.ProjectileType<BakersDozenSlash>(), (int)((double)Projectile.damage * 0.75), 0f, Projectile.owner, 0f, target.Center.Y, Projectile.frame);
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			default(BakersDozenTrailEffect).Draw(Projectile);
 
