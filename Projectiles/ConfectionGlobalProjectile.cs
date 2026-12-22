@@ -1,25 +1,21 @@
-using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using TheConfectionRebirth.Tiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Tiles.Trees;
 using TheConfectionRebirth.Biomes;
-using TheConfectionRebirth.Buffs.NeapoliniteBuffs;
 using Terraria.Graphics.Shaders;
-using Terraria.ModLoader.IO;
 using TheConfectionRebirth.Items;
-using Terraria.DataStructures;
 
 namespace TheConfectionRebirth.Projectiles
 {
 	public class ConfectionGlobalProjectile : GlobalProjectile 
 	{
-		public override void AI(Projectile projectile) {
-			if (projectile.aiStyle == 6) {
-				bool flag23 = projectile.type == 1019;
+		public override void AI(Projectile projectile) 
+		{
+			if (projectile.aiStyle == ProjAIStyleID.Powder)
+			{
+				bool flag23 = projectile.type == ProjectileID.Fertilizer;
 				bool flag34 = Main.myPlayer == projectile.owner;
 				if (flag23) {
 					flag34 = Main.netMode != 1;
@@ -41,7 +37,7 @@ namespace TheConfectionRebirth.Projectiles
 					if (num1021 > Main.maxTilesY) {
 						num1021 = Main.maxTilesY;
 					}
-					Vector2 vector57 = default(Vector2);
+					Vector2 vector57 = default;
 					for (int num1032 = num988; num1032 < num999; num1032++) {
 						for (int num1043 = num1010; num1043 < num1021; num1043++) {
 							vector57.X = num1032 * 16;
@@ -78,7 +74,8 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override void OnKill(Projectile projectile, int timeLeft) {
+		public override void OnKill(Projectile projectile, int timeLeft)
+		{
 			if (projectile.type == ProjectileID.WorldGlobe) {
 				Player player = Main.LocalPlayer;
 				if (Main.netMode != NetmodeID.MultiplayerClient && player.InModBiome<ConfectionBiome>()) {
@@ -109,11 +106,10 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override bool PreDraw(Projectile projectile, ref Color lightColor)
+		public override bool PreDraw(Projectile projectile, Player player, ref Color lightColor)
 		{
 			if (projectile.active)
 			{
-				Player player = Main.player[projectile.owner];
 				if (ConfectionPlayer.hasSwirlBuff(player))
 				{
 					if (player.GetModPlayer<ConfectionPlayer>().coneSummonID == projectile.whoAmI)

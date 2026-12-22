@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.GameContent.Tile_Entities;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
@@ -14,7 +15,7 @@ namespace TheConfectionRebirth.Projectiles
 		public override void SetStaticDefaults()
 		{
 			ProjectileID.Sets.DismountsPlayersOnHit[Type] = true;
-
+			ProjectileID.Sets.AllowsContactDamageFromJellyfish[Type] = true;
 			ProjectileID.Sets.NoMeleeSpeedVelocityScaling[Type] = true;
 		}
 
@@ -139,9 +140,8 @@ namespace TheConfectionRebirth.Projectiles
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
-
 			SpriteEffects spriteEffects = SpriteEffects.None;
 
 			Texture2D texture = TextureAssets.Projectile[Type].Value;
@@ -159,13 +159,37 @@ namespace TheConfectionRebirth.Projectiles
 				spriteEffects = SpriteEffects.FlipHorizontally;
 			}
 
-			Vector2 position = new(Projectile.Center.X, Projectile.Center.Y - Main.player[Projectile.owner].gfxOffY);
+			Vector2 position = new(Projectile.Center.X, Projectile.Center.Y - player.gfxOffY);
 
 			Color drawColor = Projectile.GetAlpha(lightColor);
 
 			Main.EntitySpriteDraw(texture,
 				position - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY),
 				sourceRectangle, drawColor, rotation, origin, Projectile.scale, spriteEffects, 0);
+
+			return false;
+		}
+
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item item, ref int aiStyle, ref int aiType)
+		{
+			Projectile.direction = doll.direction;
+			Projectile.spriteDirection = -Projectile.direction;
+			Vector2 projectileDirection = Vector2.UnitX;
+			float armRotation = 0f;
+			if (pose.ItemAimRadians.HasValue)
+				armRotation = pose.ItemAimRadians.Value;
+
+			projectileDirection = projectileDirection.RotatedBy(armRotation);
+			if (Projectile.direction == -1)
+				projectileDirection.X *= -1f;
+
+			Projectile.velocity = projectileDirection;
+
+			Projectile.alpha = 0;
+
+			int forwardOffset = 122;
+			Projectile.position += Projectile.velocity * forwardOffset;
+			Projectile.rotation = (float)Math.Atan2(projectileDirection.Y, projectileDirection.X) + (3f * MathHelper.PiOver4);
 
 			return false;
 		}

@@ -33,13 +33,13 @@ namespace TheConfectionRebirth.Projectiles
 			int iD = DustID.Torch;
 			for (int i = 0; i < 15; i++)
 			{
-				Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default(Color), 1f);
+				Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1f);
 			}
 			for (int j = 0; j < 10; j++)
 			{
-				int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, iD, 0f, 0f, 100, default(Color), 2f);
+				int dust = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, iD, 0f, 0f, 100, default, 2f);
 				Main.dust[dust].noGravity = true;
-				Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, iD, 0f, 0f, 100, default(Color), 1.5f);
+				Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, iD, 0f, 0f, 100, default, 1.5f);
 			}
 		}
 

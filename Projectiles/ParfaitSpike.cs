@@ -26,7 +26,8 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.penetrate = -1;
 		}
 
-		public override bool? CanCutTiles() {
+		public override bool? CanCutTiles() 
+		{
 			return false;
 		}
 

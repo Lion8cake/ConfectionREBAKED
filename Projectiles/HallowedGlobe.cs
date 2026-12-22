@@ -2,9 +2,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using TheConfectionRebirth.ModSupport;
 
 namespace TheConfectionRebirth.Projectiles
@@ -15,7 +12,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 18;
 			Projectile.height = 18;
-			Projectile.aiStyle = 2;
+			Projectile.aiStyle = ProjAIStyleID.ThrownProjectile;
 			Projectile.friendly = true;
 			Projectile.penetrate = 1;
 		}
@@ -23,23 +20,23 @@ namespace TheConfectionRebirth.Projectiles
 		public override void OnKill(int timeLeft)
 		{
 			SoundEngine.PlaySound(SoundID.Item107, Projectile.position);
-			for (int num405 = 0; num405 < 15; num405++)
+			for (int i = 0; i < 15; i++)
 			{
-				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 13, 0f, -2f, 0, default(Color), 1.5f);
+				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Glass, 0f, -2f, 0, default, 1.5f);
 			}
 			if (Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				if (ConfectionWorldGeneration.confectionorHallow)
+				if (ConfectionWorldGeneration.confection)
 				{
 					if (ConfectionModCalling.AltLibrary != null)
 						ConfectionModCalling.ConfectionChangeCOHVariable(false);
-					ConfectionWorldGeneration.confectionorHallow = false;
+					ConfectionWorldGeneration.confection = false;
 				}
 				else
 				{
 					if (ConfectionModCalling.AltLibrary != null)
 						ConfectionModCalling.ConfectionChangeCOHVariable(true);
-					ConfectionWorldGeneration.confectionorHallow = true;
+					ConfectionWorldGeneration.confection = true;
 				}
 				NetMessage.SendData(MessageID.WorldData);
 			}

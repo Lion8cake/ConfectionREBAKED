@@ -1,5 +1,4 @@
-﻿using Microsoft.Build.Locator;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +9,8 @@ namespace TheConfectionRebirth.Projectiles
 {
 	public class RollerCookiePet : ModProjectile
 	{
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			Main.projPet[Projectile.type] = true;
 			ProjectileID.Sets.CharacterPreviewAnimations[Projectile.type] = ProjectileID.Sets.SimpleLoop(0, 0, 1)
 				.WithOffset(0, 2f)
@@ -21,7 +21,8 @@ namespace TheConfectionRebirth.Projectiles
 				});
 		}
 
-		public override void SetDefaults() {
+		public override void SetDefaults() 
+		{
 			Projectile.netImportant = true;
 			Projectile.width = 22;
 			Projectile.height = 22;
@@ -31,7 +32,8 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.timeLeft *= 5;
 		}
 
-		public override void AI() {
+		public override void AI() 
+		{
 			Player player = Main.player[Projectile.owner];
 
 			if (!player.active)

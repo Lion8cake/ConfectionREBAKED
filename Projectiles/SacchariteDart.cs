@@ -1,6 +1,5 @@
 using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -19,7 +18,7 @@ namespace TheConfectionRebirth.Projectiles
         {
 			Projectile.width = 14;
 			Projectile.height = 14;
-			Projectile.aiStyle = 1;
+			Projectile.aiStyle = ProjAIStyleID.Arrow;
 			Projectile.friendly = true;
 			Projectile.penetrate = 3;
 			Projectile.extraUpdates = 1;

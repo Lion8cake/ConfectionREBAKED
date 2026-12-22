@@ -4,8 +4,7 @@ using TheConfectionRebirth.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria.DataStructures;
 using TheConfectionRebirth.Buffs;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
-using System;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -16,7 +15,7 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.arrow = true;
 			Projectile.width = 10;
 			Projectile.height = 10;
-			Projectile.aiStyle = 1;
+			Projectile.aiStyle = ProjAIStyleID.Arrow;
 			Projectile.friendly = true;
 			Projectile.hostile = false;
 			Projectile.DamageType = DamageClass.Ranged;

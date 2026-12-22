@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria;
 using Terraria.DataStructures;
 using TheConfectionRebirth.Buffs;
 using TheConfectionRebirth.Dusts;
+using Terraria.ID;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -19,7 +19,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			Projectile.width = 4;
 			Projectile.height = 4;
-			Projectile.aiStyle = 1;
+			Projectile.aiStyle = ProjAIStyleID.Arrow;
 			Projectile.friendly = true;
 			Projectile.penetrate = -1;
 			Projectile.light = 0.5f;

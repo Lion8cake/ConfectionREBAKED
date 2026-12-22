@@ -4,10 +4,7 @@ using Microsoft.Xna.Framework;
 using TheConfectionRebirth.Dusts;
 using Terraria.Audio;
 using System;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Microsoft.Xna.Framework.Graphics;
-using Stubble.Core.Classes;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -24,7 +21,7 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.aiStyle = -1;
 		}
 
-		public override void PostDraw(Color lightColor)
+		public override void PostDraw(Player player, Color lightColor)
 		{
 			Texture2D texture = ModContent.Request<Texture2D>(Texture + "_Extra").Value;
 			int frame = 2;
@@ -42,7 +39,8 @@ namespace TheConfectionRebirth.Projectiles
 					MathHelper.Lerp(0, glowR / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowG / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowB / 1.25f, speedAmount - speed),
-					speedAmount - speed);
+					speedAmount - speed
+				);
 			}
 			Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frameRect, color, Projectile.rotation, new Vector2(frameRect.Width / 2, frameRect.Height / 2), Projectile.scale, SpriteEffects.None);
 			frame = 1;
@@ -55,7 +53,8 @@ namespace TheConfectionRebirth.Projectiles
 					MathHelper.Lerp(0, glowR / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowG / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowB / 1.25f, speedAmount - speed),
-					speedAmount - speed);
+					speedAmount - speed
+				);
 			}
 			Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frameRect, color, Projectile.rotation, new Vector2(frameRect.Width / 2, frameRect.Height / 2), Projectile.scale, SpriteEffects.None);
 			frame = 0;
@@ -68,7 +67,8 @@ namespace TheConfectionRebirth.Projectiles
 					MathHelper.Lerp(0, glowR / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowG / 1.25f, speedAmount - speed),
 					MathHelper.Lerp(0, glowB / 1.25f, speedAmount - speed),
-					speedAmount - speed);
+					speedAmount - speed
+				);
 			}
 			Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frameRect, color, Projectile.rotation, new Vector2(frameRect.Width / 2, frameRect.Height / 2), Projectile.scale, SpriteEffects.None);
 		}

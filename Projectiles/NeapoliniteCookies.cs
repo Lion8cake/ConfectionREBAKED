@@ -2,11 +2,9 @@
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
-using TheConfectionRebirth.Items;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -41,6 +39,14 @@ namespace TheConfectionRebirth.Projectiles
 				Projectile.frameCounter = 1;
 				Projectile.frame = (int)Projectile.ai[0];
 			}
+			if (Projectile.localAI[0] <= 0f)
+			{
+				Projectile.drawLayer = ProjectileDrawLayerID.BehindProjectiles;
+			}
+			else
+			{
+				Projectile.drawLayer = ProjectileDrawLayerID.OverPlayers;
+			}
 			AI_GetMyGroupIndexAndFillBlackList(null, out var index, out var totalIndexesInGroup);
 			float f = ((float)index / (float)totalIndexesInGroup + player.miscCounterNormalized * 6f) * ((float)Math.PI * 2f);
 			float num = 24f + (float)totalIndexesInGroup * 6f;
@@ -70,26 +76,14 @@ namespace TheConfectionRebirth.Projectiles
 			}
 		}
 
-		public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-		{
-			if (Projectile.localAI[0] <= 0f)
-			{
-				behindProjectiles.Add(index);
-			}
-			else
-			{
-				overPlayers.Add(index);
-			}
-		}
-
 		public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
 		{
 			return false;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
-			Main.instance.PrepareDrawnEntityDrawing(Projectile, Main.player[Projectile.owner].cBody, Projectile.isAPreviewDummy ? Main.UIScaleMatrix : Main.Transform);
+			Main.instance.PrepareDrawnEntityDrawing(Projectile, player.cBody, Projectile.isAPreviewDummy ? Main.UIScaleMatrix : Main.Transform);
 			return true;
 		}
 

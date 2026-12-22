@@ -1,10 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria;
@@ -33,7 +29,7 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.hostile = true;
 		}
 
-		public override bool PreDraw(ref Color lightColor)
+		public override bool PreDraw(Player player, ref Color lightColor)
 		{
 			Texture2D beam = ModContent.Request<Texture2D>("TheConfectionRebirth/Projectiles/MeowzerBeam").Value;
 			Texture2D tex = ModContent.Request<Texture2D>("TheConfectionRebirth/Projectiles/MeowzerBeam_Prime").Value;
