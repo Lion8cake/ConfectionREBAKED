@@ -1,17 +1,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Reflection;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 using TheConfectionRebirth.Dusts;
-using static Mono.CompilerServices.SymbolWriter.CodeBlockEntry;
 
 namespace TheConfectionRebirth.Tiles
 {
@@ -31,7 +26,7 @@ namespace TheConfectionRebirth.Tiles
 			HitSound = SoundID.Grass;
 		}
 
-		public override void RandomUpdate(int i, int j) {
+		public override void RandomUpdate(int i, int j, bool underground) {
 			ConfectionWorldGeneration.CheckCreamCatTail(i, j);
 			if (Main.tile[i, j].HasTile && WorldGen.genRand.NextBool(8)) {
 				WorldGen.GrowCatTail(i, j);
@@ -47,12 +42,11 @@ namespace TheConfectionRebirth.Tiles
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) {
 			spriteBatch.End();
 			spriteBatch.Begin(0, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.EffectMatrix);
-			bool intoRenderTargets = true;
-			bool flag = intoRenderTargets || Main.LightingEveryFrame;
 
-			if (Main.tile[i, j].TileFrameX / 18 <= 4 && flag) {
+			if (Main.tile[i, j].TileFrameX / 18 <= 4) {
 				DrawMultiTileGrass(i, j, spriteBatch);
 			}
+
 			spriteBatch.End();
 			spriteBatch.Begin(); //No params as PostDraw doesn't use spritebatch with params
 			return false;
@@ -72,9 +66,9 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		private void DrawMultiTileGrassInWind(Vector2 screenPosition, Vector2 offSet, int topLeftX, int topLeftY, int sizeX, int sizeY) {
-			double _sunflowerWindCounter = (double)typeof(TileDrawing).GetField("_sunflowerWindCounter", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
-			float windCycle = Main.instance.TilesRenderer.GetWindCycle(topLeftX, topLeftY, _sunflowerWindCounter);
+		private void DrawMultiTileGrassInWind(Vector2 screenPosition, Vector2 offSet, int topLeftX, int topLeftY, int sizeX, int sizeY) 
+		{
+			float windCycle = Main.instance.TilesRenderer.GetWindCycle(topLeftX, topLeftY, Main.instance.TilesRenderer._sunflowerWindCounter);
 			new Vector2((float)(sizeX * 16) * 0.5f, (float)(sizeY * 16));
 			int PositioningFix = CaptureManager.Instance.IsCapturing ? 0 : 192; //Fix to the positioning to the tiles being 192 pixels to the top and left
 			offSet = new(PositioningFix, PositioningFix);
@@ -87,7 +81,7 @@ namespace TheConfectionRebirth.Tiles
 			if (type == ModContent.TileType<CreamCattails>()) {
 				flag = WorldGen.InAPlaceWithWind(topLeftX, topLeftY, sizeX, 1);
 			}
-			Vector2 vector3 = default(Vector2);
+			Vector2 vector3 = default;
 			for (int i = topLeftX; i < topLeftX + sizeX; i++) {
 				for (int j = topLeftY; j < topLeftY + sizeY; j++) {
 					Tile tile = Main.tile[i, j];
@@ -128,11 +122,13 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) {
+		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) 
+		{
 			offsetY = 2;
 		}
 
-		public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects) {
+		public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects) 
+		{
 			if (i % 2 == 0) {
 				spriteEffects = (SpriteEffects)1;
 			}

@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,11 +24,13 @@ namespace TheConfectionRebirth.Tiles
 			DustType = ModContent.DustType<FairyFlossRainDust>();
 		}
 
-		public override bool HasWalkDust() {
+		public override bool HasWalkDust(int frameX, int frameY) 
+		{
 			return true;
 		}
 
-		public override void WalkDust(ref int dustType, ref bool makeDust, ref Color color) {
+		public override void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color) 
+		{
 			dustType = DustType;
 		}
 	}

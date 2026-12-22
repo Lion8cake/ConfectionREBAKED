@@ -4,6 +4,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.Drawing;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
@@ -24,8 +25,8 @@ namespace TheConfectionRebirth.Tiles
 			Main.tileWaterDeath[Type] = true;
 			Main.tileLavaDeath[Type] = true;
 			TileID.Sets.HasOutlines[Type] = true;
-			TileID.Sets.InteractibleByNPCs[Type] = true;
-			TileID.Sets.Campfire[Type] = true;
+			TileID.Sets.InteractableByNPCs[Type] = true;
+			TileID.Sets.Campfires[Type] = true;
 
 			DustType = -1; // No dust when mined.
 			AdjTiles = new int[] { TileID.Campfire };
@@ -123,26 +124,23 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData) {
-			if (Main.gamePaused || !Main.instance.IsActive) {
-				return;
-			}
-			if (!Lighting.UpdateEveryFrame || new FastRandom(Main.TileFrameSeed).WithModifier(i, j).Next(4) == 0) {
-				Tile tile = Main.tile[i, j];
-				// Only emit dust from the top tiles, and only if toggled on. This logic limits dust spawning under different conditions.
-				if (tile.TileFrameY == 0 && Main.rand.NextBool(3) && ((Main.drawToScreen && Main.rand.NextBool(4)) || !Main.drawToScreen)) {
-					Dust dust = Dust.NewDustDirect(new Vector2(i * 16 + 2, j * 16 - 4), 4, 8, DustID.Smoke, 0f, 0f, 100);
-					if (tile.TileFrameX == 0)
-						dust.position.X += Main.rand.Next(8);
+		public override void EmitParticles(int i, int j, Tile tileCache, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
+		{
+			Tile tile = Main.tile[i, j];
 
-					if (tile.TileFrameX == 36)
-						dust.position.X -= Main.rand.Next(8);
+			if (tile.TileFrameY == 0 && Main.rand.NextBool(3))
+			{
+				Dust dust = Dust.NewDustDirect(new Vector2(i * 16 + 2, j * 16 - 4), 4, 8, DustID.Smoke, 0f, 0f, 100);
+				if (tile.TileFrameX == 0)
+					dust.position.X += Main.rand.Next(8);
 
-					dust.alpha += Main.rand.Next(100);
-					dust.velocity *= 0.2f;
-					dust.velocity.Y -= 0.5f + Main.rand.Next(10) * 0.1f;
-					dust.fadeIn = 0.5f + Main.rand.Next(10) * 0.1f;
-				}
+				if (tile.TileFrameX == 36)
+					dust.position.X -= Main.rand.Next(8);
+
+				dust.alpha += Main.rand.Next(100);
+				dust.velocity *= 0.2f;
+				dust.velocity.Y -= 0.5f + Main.rand.Next(10) * 0.1f;
+				dust.fadeIn = 0.5f + Main.rand.Next(10) * 0.1f;
 			}
 		}
 
@@ -158,14 +156,18 @@ namespace TheConfectionRebirth.Tiles
 		}
 
 		public override void PostDraw(int i, int j, SpriteBatch spriteBatch) {
-			var tile = Main.tile[i, j];
-			if (tile.TileFrameY < 36) {
+			Tile tile = Main.tile[i, j];
+
+			if (!TileDrawing.IsVisible(tile))
+			{
+				return;
+			}
+
+			if (tile.TileFrameY < 36)
+			{
 				Color color = new Color(255, 255, 255, 0);
 
-				Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-				if (Main.drawToScreen) {
-					zero = Vector2.Zero;
-				}
+				Vector2 zero = new Vector2(Main.offScreenRange);
 
 				int width = 16;
 				int offsetY = 0;
@@ -175,13 +177,12 @@ namespace TheConfectionRebirth.Tiles
 				int addFrX = 0;
 				int addFrY = 0;
 
-				TileLoader.SetDrawPositions(i, j, ref width, ref offsetY, ref height, ref frameX, ref frameY); // calculates the draw offsets
-				TileLoader.SetAnimationFrame(Type, i, j, ref addFrX, ref addFrY); // calculates the animation offsets
+				TileLoader.SetDrawPositions(i, j, ref width, ref offsetY, ref height, ref frameX, ref frameY);
+				TileLoader.SetAnimationFrame(Type, i, j, ref addFrX, ref addFrY);
 
 				Rectangle drawRectangle = new Rectangle(tile.TileFrameX, tile.TileFrameY + addFrY, 16, 16);
 
-				// The flame is manually drawn separate from the tile texture so that it can be drawn at full brightness.
-				Main.spriteBatch.Draw(flameTexture.Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero, drawRectangle, color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+				spriteBatch.Draw(flameTexture.Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero, drawRectangle, color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 			}
 		}
 	}

@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
@@ -17,5 +16,10 @@ namespace TheConfectionRebirth.Tiles
             AddMapEntry(new Color(133, 87, 50));
             TileObjectData.addTile(Type);
         }
-    }
+
+		public override bool CreateDust(int i, int j, ref int type)
+		{
+			return false;
+		}
+	}
 }

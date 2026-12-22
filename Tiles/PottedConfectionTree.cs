@@ -25,5 +25,10 @@ namespace TheConfectionRebirth.Tiles
 
             AddMapEntry(new Color(106, 65, 51));
         }
-    }
+
+		public override bool CreateDust(int i, int j, ref int type)
+		{
+			return false;
+		}
+	}
 }

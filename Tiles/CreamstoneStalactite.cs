@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -24,7 +23,8 @@ namespace TheConfectionRebirth.Tiles
 			HitSound = SoundID.Dig;
 		}
 
-		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
+		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) 
+		{
 			ConfectionWorldGeneration.CheckTight(i, j);
 			return false;
 		}

@@ -96,9 +96,9 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override void RandomUpdate(int i, int j) 
+		public override void RandomUpdate(int i, int j, bool underground) 
 		{
-			if (i > Main.worldSurface) 
+			if (!underground) 
 			{
 				if (ConfectionWorldGeneration.GrowMoreVines(i, j)) 
 				{

@@ -1,10 +1,8 @@
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Tiles
@@ -35,12 +33,12 @@ namespace TheConfectionRebirth.Tiles
 			return false;
 		}
 
-		public override void RandomUpdate(int i, int j) {
-			if (i > Main.worldSurface) {
+		public override void RandomUpdate(int i, int j, bool underground) {
+			if (!underground) {
 				if (Main.tile[i, j].LiquidAmount == 0 || (Main.tile[i, j].LiquidAmount / 16 >= 9 && WorldGen.SolidTile(i, j - 1)) || (Main.tile[i, j - 1].LiquidAmount > 0 && Main.tile[i, j - 1].HasTile)) {
 					WorldGen.KillTile(i, j);
-					if (Main.netMode == 2) {
-						NetMessage.SendData(17, -1, -1, null, 0, i, j);
+					if (Main.netMode == NetmodeID.Server) {
+						NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j);
 					}
 				}
 				else {
@@ -49,12 +47,14 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
+		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) 
+		{
 			WorldGen.CheckLilyPad(i, j);
 			return false;
 		}
 
-		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) {
+		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) 
+		{
 			Tile tileCache = Main.tile[i, j];
 			int num19 = tileCache.LiquidAmount / 16;
 			num19 -= 3;

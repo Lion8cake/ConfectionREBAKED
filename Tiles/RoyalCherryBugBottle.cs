@@ -1,8 +1,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -19,20 +21,19 @@ namespace TheConfectionRebirth.Tiles
             Main.tileLavaDeath[Type] = true;
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2Top);
             TileObjectData.addTile(Type);
-            TileID.Sets.SwaysInWindBasic[Type] = true;
+			TileID.Sets.MultiTileSway[Type] = true;
 
-            LocalizedText name = CreateMapEntryName();
+			LocalizedText name = CreateMapEntryName();
             AddMapEntry(new Color(39, 21, 12), name);
         }
 
-		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) {
-			bool intoRenderTargets = true;
-			bool flag = intoRenderTargets || Main.LightingEveryFrame;
-
-			if (Main.tile[i, j].TileFrameX % 18 == 0 && Main.tile[i, j].TileFrameY % 36 == 0 && flag) {
-				Main.instance.TilesRenderer.AddSpecialPoint(i, j, 5);
+		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
+		{
+			Tile tile = Main.tile[i, j];
+			if (TileObjectData.IsTopLeft(tile))
+			{
+				Main.instance.TilesRenderer.AddSpecialPoint(i, j, TileDrawing.TileCounterType.MultiTileVine);
 			}
-
 			return false;
 		}
 
@@ -62,7 +63,17 @@ namespace TheConfectionRebirth.Tiles
             frameXOffset = uniqueAnimationFrame * 18;
         }
 
-        public override void AnimateTile(ref int frame, ref int frameCounter)
+		public override bool KillSound(int i, int j, bool fail)
+		{
+			if (!fail)
+			{
+				SoundEngine.PlaySound(SoundID.Shatter, new Vector2(i, j).ToWorldCoordinates());
+				return false;
+			}
+			return base.KillSound(i, j, fail);
+		}
+
+		public override void AnimateTile(ref int frame, ref int frameCounter)
         {
             frame = Main.tileFrame[TileID.FireflyinaBottle];
         }

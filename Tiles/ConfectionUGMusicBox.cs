@@ -2,6 +2,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.ObjectInteractions;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
@@ -14,13 +16,14 @@ namespace TheConfectionRebirth.Tiles
         {
             Main.tileFrameImportant[Type] = true;
             Main.tileObsidianKill[Type] = true;
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.DisableSmartCursor[Type] = true;
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
             TileObjectData.newTile.Origin = new Point16(0, 1);
             TileObjectData.newTile.DrawYOffset = 2;
             TileObjectData.addTile(Type);
 
-            LocalizedText name = CreateMapEntryName();
-            AddMapEntry(new Color(133, 87, 50), name);
+            AddMapEntry(new Color(133, 87, 50), Language.GetText("ItemName.MusicBox"));
         }
 
         public override void MouseOver(int i, int j)
@@ -31,29 +34,36 @@ namespace TheConfectionRebirth.Tiles
             player.cursorItemIconID = ModContent.ItemType<Items.Placeable.ConfectionUGMusicBox>();
         }
 
-		public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData) 
+		public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
 		{
-			if (Main.tile[i, j].TileFrameX == 36 && (int)Main.timeForVisualEffects % 7 == 0 && Main._rand.NextBool(3)) {
-				int MusicNote = Main._rand.Next(570, 573);
-				Vector2 SpawnPosition = new((float)(i * 16 + 8), (float)(j * 16 - 8));
-				Vector2 NoteMovement = new(Main.WindForVisuals * 2f, -0.5f);
-				NoteMovement.X *= 1f + (float)Main._rand.Next(-50, 51) * 0.01f;
-				NoteMovement.Y *= 1f + (float)Main._rand.Next(-50, 51) * 0.01f;
-				if (MusicNote == 572) {
-					SpawnPosition.X -= 8f;
-				}
-				if (MusicNote == 571) {
-					SpawnPosition.X -= 4f;
-				}
-				Gore.NewGore(new EntitySource_Misc(""), SpawnPosition, NoteMovement, MusicNote, 0.8f);
-			}
+			return true;
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY) 
+		public override void EmitParticles(int i, int j, Tile tileCache, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
 		{
-			if (frameX >= 36) {
-				Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 48, ModContent.ItemType<Items.Placeable.ConfectionUGMusicBox>());
+			Tile tile = Main.tile[i, j];
+
+			if (!visible || tile.TileFrameX != 36 || tile.TileFrameY % 36 != 0 || (int)Main.timeForVisualEffects % 7 != 0 || !Main.rand.NextBool(3))
+			{
+				return;
 			}
+
+			int MusicNote = Main.rand.Next(570, 573);
+			Vector2 SpawnPosition = new Vector2(i * 16 + 8, j * 16 - 8);
+			Vector2 NoteMovement = new Vector2(Main.WindForVisuals * 2f, -0.5f);
+			NoteMovement.X *= Main.rand.NextFloat(0.5f, 1.5f);
+			NoteMovement.Y *= Main.rand.NextFloat(0.5f, 1.5f);
+			switch (MusicNote)
+			{
+				case 572:
+					SpawnPosition.X -= 8f;
+					break;
+				case 571:
+					SpawnPosition.X -= 4f;
+					break;
+			}
+
+			Gore.NewGore(new EntitySource_TileUpdate(i, j), SpawnPosition, NoteMovement, MusicNote, 0.8f);
 		}
 	}
 }

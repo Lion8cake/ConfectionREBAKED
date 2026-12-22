@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,7 +6,8 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Tiles
 {
-	public class BlueIce : ModTile
+	[LegacyName("BlueIce")]
+	public class OrangeIce : ModTile
 	{
 		public override void SetStaticDefaults()
 		{
@@ -50,7 +50,7 @@ namespace TheConfectionRebirth.Tiles
 			HitSound = SoundID.Item50;
 		}
 
-		public override void RandomUpdate(int i, int j) { //Generates Salactites
+		public override void RandomUpdate(int i, int j, bool underground) { //Generates Salactites
 			if (Main.tile[i, j].HasUnactuatedTile) {
 				if (Main.rand.NextBool(10) && !Main.tile[i, j + 1].HasTile && !Main.tile[i, j + 2].HasTile) {
 					int num48 = i - 3;
@@ -73,7 +73,7 @@ namespace TheConfectionRebirth.Tiles
 					if (num6 < 2) {
 						ConfectionWorldGeneration.PlaceTight(i, j + 1);
 						WorldGen.SquareTileFrame(i, j + 1);
-						if (Main.netMode == 2 && Main.tile[i, j + 1].HasTile) {
+						if (Main.netMode == NetmodeID.Server && Main.tile[i, j + 1].HasTile) {
 							NetMessage.SendTileSquare(-1, i, j + 1, 1, 2);
 						}
 					}
@@ -81,6 +81,9 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		//Add special merging for snow/cream blocks
+		public override void ModifyFrameMerge(int i, int j, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)
+		{
+			WorldGen.TileMergeAttempt(-2, TileID.SnowBlock, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+		}
 	}
 }

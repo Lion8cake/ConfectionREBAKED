@@ -1,11 +1,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Tiles
@@ -30,12 +27,10 @@ namespace TheConfectionRebirth.Tiles
 			HitSound = SoundID.Grass;
 		}
 
-		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) {
-			bool intoRenderTargets = CaptureManager.Instance.IsCapturing ? false : true;
-			bool flag = intoRenderTargets || Main.LightingEveryFrame;
-
+		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) 
+		{
 			if (Main.tile[i, j].TileFrameX < 270) {
-				if (Main.tile[i, j].TileFrameX % 54 == 0 && Main.tile[i, j].TileFrameY == 0 && flag) {
+				if (Main.tile[i, j].TileFrameX % 54 == 0 && Main.tile[i, j].TileFrameY == 0) {
 					Main.instance.TilesRenderer.AddSpecialPoint(i, j, 4);
 				}
 				return false;
@@ -43,11 +38,11 @@ namespace TheConfectionRebirth.Tiles
 			return true;
 		}
 
-		public override void RandomUpdate(int i, int j) {
+		public override void RandomUpdate(int i, int j, bool underground) 
+		{
 			bool[] sand = TileID.Sets.Conversion.Sand;
 			Tile tile = Main.tile[i, j];
 			if (!sand[tile.TileType]) {
-				tile = Main.tile[i, j];
 				if (!ConfectionWorldGeneration.OasisPlantWaterCheck(i, j, boost: true)) {
 					WorldGen.KillTile(i, j);
 					if (Main.netMode == NetmodeID.Server) {
@@ -57,12 +52,14 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
+		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) 
+		{
 			WorldGen.CheckOasisPlant(i, j, Type);
 			return false;
 		}
 
-		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) {
+		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) 
+		{
 			offsetY = 2;
 		}
 	}

@@ -24,50 +24,62 @@ namespace TheConfectionRebirth.Tiles
 			AddMapEntry(new Color(32, 174, 221));
 		}
 
-		public override void RandomUpdate(int i, int j) {
+		public override void RandomUpdate(int i, int j, bool underground) 
+		{
 			Tile tileBelow = Framing.GetTileSafely(i, j + 1);
-			if (j > Main.rockLayer) {
-				if (WorldGen.genRand.NextBool(10) && !tileBelow.HasTile && tileBelow.LiquidType != LiquidID.Lava) {
+			if (!underground) 
+			{
+				if (WorldGen.genRand.NextBool(10) && !tileBelow.HasTile && tileBelow.LiquidType != LiquidID.Lava) 
+				{
 					bool placeSaccharite = false;
 					int yTest = j;
 					while (yTest > j - 10) {
 						Tile testTile = Framing.GetTileSafely(i, yTest);
-						if (testTile.BottomSlope) {
+						if (testTile.BottomSlope) 
+						{
 							break;
 						}
 						placeSaccharite = true;
 						break;
 					}
-					if (placeSaccharite) {
+					if (placeSaccharite) 
+					{
 						tileBelow.TileType = Type;
 						tileBelow.HasTile = true;
 						WorldGen.SquareTileFrame(i, j + 1, true);
-						if (Main.netMode == NetmodeID.Server) {
+						if (Main.netMode == NetmodeID.Server) 
+						{
 							NetMessage.SendTileSquare(-1, i, j + 1, 3, TileChangeType.None);
 						}
 					}
-					if (placeSaccharite) {
+					if (placeSaccharite) 
+					{
 						tileBelow.TileType = Type;
 						tileBelow.HasTile = true;
 						WorldGen.SquareTileFrame(i, j + 1, true);
-						if (Main.netMode == NetmodeID.Server) {
+						if (Main.netMode == NetmodeID.Server) 
+						{
 							NetMessage.SendTileSquare(1, i, j - 1, 3, TileChangeType.None);
 						}
 					}
-					if (WorldGen.genRand.NextBool(15)) {
+					if (WorldGen.genRand.NextBool(15)) 
+					{
 						if (placeSaccharite) {
 							tileBelow.TileType = (ushort)ModContent.TileType<EnchantedSacchariteBlock>();
 							tileBelow.HasTile = true;
 							WorldGen.SquareTileFrame(i, j + 1, true);
-							if (Main.netMode == NetmodeID.Server) {
+							if (Main.netMode == NetmodeID.Server) 
+							{
 								NetMessage.SendTileSquare(-1, i, j + 1, 3, TileChangeType.None);
 							}
 						}
-						if (placeSaccharite) {
+						if (placeSaccharite) 
+						{
 							tileBelow.TileType = (ushort)ModContent.TileType<EnchantedSacchariteBlock>();
 							tileBelow.HasTile = true;
 							WorldGen.SquareTileFrame(i, j + 1, true);
-							if (Main.netMode == NetmodeID.Server) {
+							if (Main.netMode == NetmodeID.Server) 
+							{
 								NetMessage.SendTileSquare(+1, i, j - 1, 3, TileChangeType.None);
 							}
 						}

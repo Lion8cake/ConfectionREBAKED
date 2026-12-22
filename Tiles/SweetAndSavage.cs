@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
@@ -11,20 +10,22 @@ namespace TheConfectionRebirth.Tiles
     {
         public override void SetStaticDefaults()
         {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileLavaDeath[Type] = false;
-            Main.tileNoAttach[Type] = true;
-            Main.tileTable[Type] = false;
-            TileObjectData.newTile.Width = 3;
-            TileObjectData.newTile.Height = 2;
-            TileObjectData.newTile.CoordinateHeights = new int[2] { 16, 16 };
-            TileObjectData.newTile.UsesCustomCanPlace = true;
-            TileObjectData.newTile.CoordinateWidth = 16;
-            TileObjectData.newTile.CoordinatePadding = 2;
-            TileObjectData.newTile.AnchorWall = true;
-            TileObjectData.addTile(Type);
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            AddMapEntry(new Color(133, 87, 50));
-        }
+			Main.tileFrameImportant[Type] = true;
+			Main.tileLavaDeath[Type] = false;
+			Main.tileNoAttach[Type] = true;
+			TileID.Sets.FramesOnKillWall[Type] = true;
+
+			TileObjectData.newTile.Width = 3;
+			TileObjectData.newTile.Height = 2;
+			TileObjectData.newTile.CoordinateHeights = new int[2] { 16, 16 };
+			TileObjectData.newTile.UsesCustomCanPlace = true;
+			TileObjectData.newTile.CoordinateWidth = 16;
+			TileObjectData.newTile.CoordinatePadding = 2;
+			TileObjectData.newTile.AnchorWall = true;
+			TileObjectData.addTile(Type);
+
+			AddMapEntry(new Color(133, 87, 50));
+			DustType = DustID.WoodFurniture;
+		}
     }
 }

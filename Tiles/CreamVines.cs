@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -31,23 +32,27 @@ namespace TheConfectionRebirth.Tiles
 			AddMapEntry(new Color(200, 170, 108));
 		}
 
-		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) {
+		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) 
+		{
 			Main.instance.TilesRenderer.CrawlToTopOfVineAndAddSpecialPoint(j, i);
 			return false;
 		}
 
-		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) {
+		public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY) 
+		{
 			offsetY = -2;
 		}
 
-		public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects) {
+		public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects) 
+		{
 			if (i % 2 == 0) {
 				spriteEffects = (SpriteEffects)1;
 			}
 		}
 
-		public override void RandomUpdate(int i, int j) {
-			if (i > Main.worldSurface) {
+		public override void RandomUpdate(int i, int j, bool underground) 
+		{
+			if (!underground) {
 				if (ConfectionWorldGeneration.GrowMoreVines(i, j)) {
 					int maxValue3 = 60;
 					if (Main.tile[i, j].TileType == ModContent.TileType<CreamVines>()) {

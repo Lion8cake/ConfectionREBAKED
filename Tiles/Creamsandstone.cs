@@ -19,6 +19,8 @@ namespace TheConfectionRebirth.Tiles
 			TileID.Sets.isDesertBiomeSand[Type] = true;
 			TileID.Sets.ChecksForMerge[Type] = true;
 			TileID.Sets.CanBeClearedDuringOreRunner[Type] = true;
+			TileID.Sets.GeneralPlacementTiles[Type] = false;
+			TileID.Sets.ChecksForMerge[Type] = true;
 			ConfectionIDs.Sets.CanGrowSaccharite[Type] = true;
 			ConfectionIDs.Sets.ConfectionBiomeSight[Type] = true;
 			ConfectionIDs.Sets.Confection[Type] = true;

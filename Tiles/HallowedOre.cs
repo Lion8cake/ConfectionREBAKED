@@ -11,7 +11,8 @@ namespace TheConfectionRebirth.Tiles
         public override void SetStaticDefaults()
         {
             TileID.Sets.Ore[Type] = true;
-            Main.tileSpelunker[Type] = true;
+			TileID.Sets.FriendlyFairyCanLureTo[Type] = true;
+			Main.tileSpelunker[Type] = true;
             Main.tileOreFinderPriority[Type] = 680;
             Main.tileShine2[Type] = true;
             Main.tileShine[Type] = 975;

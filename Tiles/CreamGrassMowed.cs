@@ -89,8 +89,8 @@ namespace TheConfectionRebirth.Tiles
 			}
 		}
 
-		public override void RandomUpdate(int i, int j) {
-			if (i > Main.worldSurface) {
+		public override void RandomUpdate(int i, int j, bool underground) {
+			if (!underground) {
 				if (Main.tile[i, j].HasUnactuatedTile) {
 					int num = i - 1;
 					int num11 = i + 2;

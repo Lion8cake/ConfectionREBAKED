@@ -126,7 +126,6 @@ namespace TheConfectionRebirth.Tiles.Furniture
                 if (left == player.chestX && top == player.chestY && player.chest >= 0)
                 {
                     player.chest = -1;
-                    Recipe.FindRecipes();
                     SoundEngine.PlaySound(SoundID.MenuClose);
                 }
                 else
@@ -155,8 +154,6 @@ namespace TheConfectionRebirth.Tiles.Furniture
                             player.chestY = top;
                             SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuTick);
                         }
-
-                        Recipe.FindRecipes();
                     }
                 }
             }
@@ -207,7 +204,7 @@ namespace TheConfectionRebirth.Tiles.Furniture
             if (player.cursorItemIconText == "")
             {
                 player.cursorItemIconEnabled = false;
-                player.cursorItemIconID = 0;
+                player.cursorItemIconID = ItemID.None;
             }
         }
     }

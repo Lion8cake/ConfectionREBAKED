@@ -1,5 +1,5 @@
 using Microsoft.Xna.Framework;
-using System.Reflection;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -101,10 +101,9 @@ namespace TheConfectionRebirth.Tiles
 			return true;
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY) {
-			if (frameX >= 36) {
-				Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 48, ModContent.ItemType<Items.Placeable.ConfectionWaterFountain>());
-			}
+		public override IEnumerable<Item> GetItemDrops(int i, int j)
+		{
+			yield return new Item(ModContent.ItemType<Items.Placeable.ConfectionWaterFountain>());
 		}
 
 		public override void MouseOver(int i, int j)

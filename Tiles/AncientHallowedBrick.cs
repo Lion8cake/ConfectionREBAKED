@@ -5,7 +5,8 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Tiles
 {
-    public class HallowedBrick : ModTile
+	[LegacyName("HallowedBrick")]
+	public class AncientHallowedBrick : ModTile
     {
         public override void SetStaticDefaults()
         {

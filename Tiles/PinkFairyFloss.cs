@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,8 +26,10 @@ namespace TheConfectionRebirth.Tiles
 			DustType = ModContent.DustType<FairyFlossDust>();
 		}
 
-		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
-			for (int type = 0; type < TileLoader.TileCount; type++) {
+		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) 
+		{
+			for (int type = 0; type < TileLoader.TileCount; type++) 
+			{
 				if (TileID.Sets.MergesWithClouds[type]) {
 					Main.tileMerge[Type][type] = true;
 					Main.tileMerge[type][Type] = true;
@@ -37,11 +38,13 @@ namespace TheConfectionRebirth.Tiles
 			return true;
 		}
 
-		public override bool HasWalkDust() {
+		public override bool HasWalkDust(int frameX, int frameY) 
+		{
 			return true;
 		}
 
-		public override void WalkDust(ref int dustType, ref bool makeDust, ref Color color) {
+		public override void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color) 
+		{
 			dustType = DustType;
 		}
 	}

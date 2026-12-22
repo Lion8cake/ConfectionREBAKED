@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Biomes;
@@ -54,7 +53,7 @@ namespace TheConfectionRebirth.Tiles
 			Color color = new Color(TheConfectionRebirth.SherbR, TheConfectionRebirth.SherbG, TheConfectionRebirth.SherbB, 255); //uses an IL edit due to poor programming on tmodloader's end. This is for when the DrawEffects issue is fixed
 			if (drawData.tileCache.IsActuated)
 			{
-				color = ConfectionWorldGeneration.ActColor(color, drawData.tileCache);
+				color = drawData.tileCache.actColor(color);
 			}
 			drawData.finalColor = color;
 		}

@@ -38,14 +38,14 @@ namespace TheConfectionRebirth.Tiles {
 			tileObjectData4.AnchorValidTiles = tileObjectData4.AnchorValidTiles.Except(new int[] { ModContent.TileType<Creamstone>() }).ToArray();
 		}
 
-		public override void RandomUpdate(int i, int j, int type) {
+		public override void RandomUpdate(int i, int j, int type, bool underground) {
 			int num = i - 1;
 			int num11 = i + 2;
 			int num22 = j - 1;
 			int num33 = j + 2;
 			if (ConfectionIDs.Sets.CanGrowSaccharite[type]) {
 				Tile Blockpos = Main.tile[i, j];
-				if (j > Main.rockLayer) {
+				if (underground) {
 					for (int NearSaccX = i + 4; NearSaccX > i - 4; --NearSaccX) {
 						for (int NearSaccY = j + 4; NearSaccY > j - 4; --NearSaccY) {
 							if (Main.tile[NearSaccX, NearSaccY].TileType == ModContent.TileType<SacchariteBlock>()) {
@@ -70,7 +70,7 @@ namespace TheConfectionRebirth.Tiles {
 				}
 			}
 
-			if (j >= Main.worldSurface) {
+			if (!underground) {
 				if (Main.tile[i, j].LiquidAmount > 32 && Main.tile[i, j].LiquidType == LiquidID.Water && !Main.tile[i, j].HasTile) {
 					if (WorldGen.genRand.NextBool(600)) {
 						WorldGen.PlaceTile(i, j, ModContent.TileType<CreamCattails>(), mute: true);
@@ -146,7 +146,6 @@ namespace TheConfectionRebirth.Tiles {
 			if (tile.TileType == ModContent.TileType<CreamSeaOats>() && tileBelow.TileType != ModContent.TileType<Creamsand>()) {
 				tile.TileType = (ushort)TileID.SeaOats;
 			}
-
 
 			if (!TileID.Sets.IsVine[type])
 			{
