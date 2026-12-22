@@ -1,4 +1,3 @@
-using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,13 +7,9 @@ using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
-using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.Testing;
-using Terraria.WorldBuilding;
 using TheConfectionRebirth.Buffs;
-using static System.Net.Mime.MediaTypeNames;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace TheConfectionRebirth.Projectiles
 {
@@ -151,7 +146,6 @@ namespace TheConfectionRebirth.Projectiles
 			{
 				dmg /= 2f;
 			}
-			Vector2 center;
 			if (ownedBySomeone)
 			{
 				Vector2 positionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox);
@@ -168,7 +162,7 @@ namespace TheConfectionRebirth.Projectiles
 					Main.player[Main.myPlayer].lastCreatureHit = num27;
 				}
 			}
-			if (Main.netMode != 2 && ownedBySomeone && Main.player[Projectile.owner].GetBannerBuffEffect(target, out var effect))
+			if (Main.netMode != NetmodeID.Server && ownedBySomeone && Main.player[Projectile.owner].GetBannerBuffEffect(target, out var effect))
 			{
 				Main.player[Projectile.owner].ApplyBannerOffenseBuff(effect, ref modifiers);
 			}
@@ -350,9 +344,13 @@ namespace TheConfectionRebirth.Projectiles
 
 		public override bool CanHitPlayer(Player target)
 		{
-			int num2 = Projectile.direction;
-			num2 = ((!(Main.player[Main.myPlayer].position.X + (float)(Main.player[Main.myPlayer].width / 2) < Projectile.position.X + (float)(Projectile.width / 2))) ? 1 : (-1));
-			bool flag2 = Main.player[Main.myPlayer].CanParryAgainst(Main.player[Main.myPlayer].Hitbox, Projectile.Hitbox, Projectile.velocity);
+			int num = ImmunityCooldownID.General;
+			if (Projectile.ModProjectile != null)
+			{
+				num = Projectile.ModProjectile.CooldownSlot;
+			}
+			int num2 = ((!(Main.LocalPlayer.position.X + (float)(Main.LocalPlayer.width / 2) < Projectile.position.X + (float)(Projectile.width / 2))) ? 1 : (-1));
+			bool flag2 = Main.LocalPlayer.CanParryAgainst(Main.LocalPlayer.Hitbox, Projectile.Hitbox, Projectile.velocity);
 			if (!flag2)
 			{
 				int num3 = Main.DamageVar(Projectile.damage, 0f - Main.player[Projectile.owner].luck);
@@ -362,7 +360,7 @@ namespace TheConfectionRebirth.Projectiles
 				}
 				int num4 = 2;
 				num3 *= num4;
-				if (Main.player[Main.myPlayer].deadMansSweater && Projectile.trap)
+				if (Main.LocalPlayer.deadMansSweater && Projectile.trap)
 				{
 					num3 = (int)((float)num3 * 0.5f);
 					num3 = Math.Min(num3, 300);
@@ -370,28 +368,21 @@ namespace TheConfectionRebirth.Projectiles
 				int num5 = num3;
 				bool dodgeable = Projectile.IsDamageDodgeable();
 				int playerIndex = -1;
-				if (Main.player[Main.myPlayer].Hurt(PlayerDeathReason.ByProjectile(playerIndex, Projectile.whoAmI), num5, num2, pvp: false, quiet: false, cooldownCounter: num, dodgeable: dodgeable, armorPenetration: Projectile.ArmorPenetration) > 0.0 && !Main.player[Main.myPlayer].dead)
+				if (Main.LocalPlayer.Hurt(PlayerDeathReason.ByProjectile(playerIndex, Projectile.whoAmI), num5, num2, pvp: false, quiet: false, cooldownCounter: num, dodgeable: dodgeable, armorPenetration: Projectile.ArmorPenetration) > 0.0 && !Main.LocalPlayer.dead)
 				{
 					IgnightPlayers(Main.myPlayer);
 				}
 				if (Projectile.trap)
 				{
-					Main.player[Main.myPlayer].trapDebuffSource = true;
-					if (Main.player[Main.myPlayer].dead)
+					Main.LocalPlayer.trapDebuffSource = true;
+					if (Main.LocalPlayer.dead)
 					{
-						AchievementsHelper.HandleSpecialEvent(Main.player[Main.myPlayer], 4);
+						AchievementsHelper.HandleSpecialEvent(Main.LocalPlayer, 4);
 					}
 				}
 			}
 			return false;
 		}
-
-
-
-
-
-
-
 
 		internal static void IgnightNPCs(int i)
 		{
