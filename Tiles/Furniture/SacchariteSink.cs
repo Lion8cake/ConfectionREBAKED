@@ -11,18 +11,23 @@ namespace TheConfectionRebirth.Tiles.Furniture
     {
         public override void SetStaticDefaults()
         {
-            Main.tileSolidTop[Type] = true;
-            Main.tileFrameImportant[Type] = true;
-            Main.tileNoAttach[Type] = true;
-            Main.tileTable[Type] = true;
-            Main.tileLavaDeath[Type] = false;
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
-            TileObjectData.newTile.CoordinateHeights = new int[] { 16, 18 };
+			Main.tileSolidTop[Type] = true;
+			Main.tileFrameImportant[Type] = true;
+			Main.tileNoAttach[Type] = true;
+			Main.tileTable[Type] = true;
+			Main.tileLavaDeath[Type] = false;
+			TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Water] = true;
+
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
+            TileObjectData.newTile.CoordinateHeights = [16, 18];
             TileObjectData.addTile(Type);
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
-            AdjTiles = new int[] { 172 };
-            AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
-            TileID.Sets.DisableSmartCursor[Type] = true;
+
+			AdjTiles = [TileID.Sinks];
+
+			AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
+
             DustType = ModContent.DustType<SacchariteDust>();
         }
     }

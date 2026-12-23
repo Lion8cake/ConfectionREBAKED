@@ -15,6 +15,12 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			Main.tileFrameImportant[Type] = true;
 			Main.tileLavaDeath[Type] = true;
 			Main.tileWaterDeath[Type] = true;
+			Main.tileLighted[Type] = true;
+			TileID.Sets.Wiring.IsAMechanism[Type] = true;
+			TileID.Sets.Wiring.IgnoreWhenValidatingTraps[Type] = true;
+
+			TileID.Sets.RoomNeeds.CountsAsTorch[Type] = true;
+
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
 			TileObjectData.newTile.Height = 3;
 			TileObjectData.newTile.CoordinateHeights = new[] { 16, 16, 16 };
@@ -23,8 +29,7 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			TileObjectData.newTile.LavaDeath = true;
 			TileObjectData.newTile.WaterDeath = true;
 			TileObjectData.addTile(Type);
-			Main.tileLighted[Type] = true;
-			AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+
 			DustType = ModContent.DustType<SacchariteDust>();
             AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
 			RegisterItemDrop(ModContent.ItemType<Items.Placeable.Furniture.SacchariteLamp>());

@@ -540,7 +540,7 @@ Mods: {
 
 			ConfectionBiomeChestItem: {
 				DisplayName: Confection Chest
-				Tooltip: ""
+				Tooltip: "{$CommonItemTooltip.Container}"
 			}
 
 			PopRocket: {
@@ -973,7 +973,7 @@ Mods: {
 
 			CreamwoodChest: {
 				DisplayName: Creamwood Chest
-				Tooltip: ""
+				Tooltip: "{$CommonItemTooltip.Container}"
 			}
 
 			CreamwoodClock: {
@@ -1033,7 +1033,7 @@ Mods: {
 
 			CreamwoodTrappedChest: {
 				DisplayName: Creamwood Trapped Chest
-				Tooltip: ""
+				Tooltip: "{$CommonItemTooltip.Container}"
 			}
 
 			CreamwoodWorkbench: {

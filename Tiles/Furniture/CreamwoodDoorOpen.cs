@@ -21,12 +21,13 @@ namespace TheConfectionRebirth.Tiles.Furniture
             TileID.Sets.HousingWalls[Type] = true;
             TileID.Sets.HasOutlines[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.CloseDoorID[Type] = ModContent.TileType<CreamwoodDoorClosed>();
+			TileID.Sets.DrawTileInSolidLayer[Type] = true;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+			TileID.Sets.RoomNeeds.CountsAsDoor[Type] = true;
 
-            DustType = ModContent.DustType<CreamwoodDust>();
+			DustType = ModContent.DustType<CreamwoodDust>();
             AdjTiles = new int[] { TileID.OpenDoor };
-            TileID.Sets.CloseDoorID[Type] = ModContent.TileType<CreamwoodDoorClosed>();
 
             AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
             RegisterItemDrop(ModContent.ItemType<Items.Placeable.Furniture.CreamwoodDoor>(), 0);

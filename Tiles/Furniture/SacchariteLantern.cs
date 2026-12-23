@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
@@ -15,6 +16,13 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			Main.tileFrameImportant[Type] = true;
 			Main.tileNoAttach[Type] = true;
 			Main.tileLavaDeath[Type] = true;
+			Main.tileLighted[Type] = true;
+			TileID.Sets.MultiTileSway[Type] = true;
+			TileID.Sets.Wiring.IsAMechanism[Type] = true;
+			TileID.Sets.Wiring.IgnoreWhenValidatingTraps[Type] = true;
+
+			TileID.Sets.RoomNeeds.CountsAsTorch[Type] = true;
+
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2Top);
 			TileObjectData.newTile.Height = 2;
 			TileObjectData.newTile.CoordinateHeights = new[] { 16, 16 };
@@ -22,8 +30,7 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			TileObjectData.newTile.StyleWrapLimit = 111;
 			TileObjectData.newTile.LavaDeath = true;
 			TileObjectData.addTile(Type);
-			Main.tileLighted[Type] = true;
-			AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+
 			AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
             DustType = ModContent.DustType<SacchariteDust>();
 			RegisterItemDrop(ModContent.ItemType<Items.Placeable.Furniture.SacchariteLantern>());
@@ -43,14 +50,11 @@ namespace TheConfectionRebirth.Tiles.Furniture
 
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 		{
-			bool intoRenderTargets = true;
-			bool flag = intoRenderTargets || Main.LightingEveryFrame;
-
-			if (Main.tile[i, j].TileFrameX % 18 == 0 && Main.tile[i, j].TileFrameY % 36 == 0 && flag)
+			Tile tile = Main.tile[i, j];
+			if (TileObjectData.IsTopLeft(tile))
 			{
-				Main.instance.TilesRenderer.AddSpecialPoint(i, j, 5);
+				Main.instance.TilesRenderer.AddSpecialPoint(i, j, TileDrawing.TileCounterType.MultiTileVine);
 			}
-
 			return false;
 		}
 

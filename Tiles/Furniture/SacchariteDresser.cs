@@ -13,7 +13,8 @@ namespace TheConfectionRebirth.Tiles.Furniture
 {
 	public class SacchariteDresser : ModTile
 	{
-		public override void SetStaticDefaults() {
+		public override void SetStaticDefaults() 
+		{
 			Main.tileSolidTop[Type] = true;
 			Main.tileFrameImportant[Type] = true;
 			Main.tileNoAttach[Type] = true;
@@ -24,12 +25,15 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			TileID.Sets.DisableSmartCursor[Type] = true;
 			TileID.Sets.BasicDresser[Type] = true;
 			TileID.Sets.AvoidedByNPCs[Type] = true;
-			TileID.Sets.InteractibleByNPCs[Type] = true;
+			TileID.Sets.InteractableByNPCs[Type] = true;
 			TileID.Sets.IsAContainer[Type] = true;
-			AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+			TileID.Sets.RoomNeeds.CountsAsTable[Type] = true;
+
 			AdjTiles = new int[] { TileID.Dressers };
 			DustType = ModContent.DustType<SacchariteDust>();
+
 			AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
+
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
 			TileObjectData.newTile.HookCheckIfCanPlace = new PlacementHook(Chest.FindEmptyChest, -1, 0, true);
 			TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(Chest.AfterPlacement_Hook, -1, 0, false);
@@ -44,80 +48,92 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			TileObjectData.addTile(Type);
 		}
 
-		public override LocalizedText DefaultContainerName(int frameX, int frameY) {
+		public override LocalizedText DefaultContainerName(int frameX, int frameY) 
+		{
 			return CreateMapEntryName();
 		}
 
-		public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings) {
+		public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings) 
+		{
 			return true;
 		}
 
-		public override void ModifySmartInteractCoords(ref int width, ref int height, ref int frameWidth, ref int frameHeight, ref int extraY) {
+		public override void ModifySmartInteractCoords(ref int width, ref int height, ref int frameWidth, ref int frameHeight, ref int extraY) 
+		{
 			width = 3;
 			height = 1;
 			extraY = 0;
 		}
 
-		public override bool RightClick(int i, int j) {
+		public override bool RightClick(int i, int j) 
+		{
 			Player player = Main.LocalPlayer;
 			int left = Main.tile[i, j].TileFrameX / 18;
 			left %= 3;
 			left = i - left;
 			int top = j - Main.tile[i, j].TileFrameY / 18;
-			if (Main.tile[i, j].TileFrameY == 0) {
+			if (Main.tile[i, j].TileFrameY == 0)
+			{
 				Main.CancelClothesWindow(true);
 				Main.mouseRightRelease = false;
 				player.CloseSign();
 				player.SetTalkNPC(-1);
 				Main.npcChatCornerItem = 0;
 				Main.npcChatText = "";
-				if (Main.editChest) {
+				if (Main.editChest)
+				{
 					SoundEngine.PlaySound(SoundID.MenuTick);
 					Main.editChest = false;
 					Main.npcChatText = string.Empty;
 				}
-				if (player.editedChestName) {
-					NetMessage.SendData(MessageID.SyncPlayerChest, -1, -1, NetworkText.FromLiteral(Main.chest[player.chest].name), player.chest, 1f);
+				if (player.editedChestName)
+				{
+					NetMessage.SendData(MessageID.SyncPlayerChest, text: NetworkText.FromLiteral(Main.chest[player.chest].name), number: player.chest, number2: 1f);
 					player.editedChestName = false;
 				}
-				if (Main.netMode == NetmodeID.MultiplayerClient) {
-					if (left == player.chestX && top == player.chestY && player.chest != -1) {
+				if (Main.netMode == NetmodeID.MultiplayerClient)
+				{
+					if (left == player.chestX && top == player.chestY && player.chest != -1)
+					{
 						player.chest = -1;
-						Recipe.FindRecipes();
 						SoundEngine.PlaySound(SoundID.MenuClose);
 					}
-					else {
-						NetMessage.SendData(MessageID.RequestChestOpen, -1, -1, null, left, top);
+					else
+					{
+						NetMessage.SendData(MessageID.RequestChestOpen, number: left, number2: top);
 						Main.stackSplit = 600;
 					}
 				}
-				else {
+				else
+				{
 					player.piggyBankProjTracker.Clear();
 					player.voidLensChest.Clear();
 					int chestIndex = Chest.FindChest(left, top);
-					if (chestIndex != -1) {
+					if (chestIndex != -1)
+					{
 						Main.stackSplit = 600;
-						if (chestIndex == player.chest) {
+						if (chestIndex == player.chest)
+						{
 							player.chest = -1;
-							Recipe.FindRecipes();
 							SoundEngine.PlaySound(SoundID.MenuClose);
 						}
-						else if (chestIndex != player.chest && player.chest == -1) {
+						else if (chestIndex != player.chest && player.chest == -1)
+						{
 							player.OpenChest(left, top, chestIndex);
 							SoundEngine.PlaySound(SoundID.MenuOpen);
 						}
-						else {
+						else
+						{
 							player.OpenChest(left, top, chestIndex);
 							SoundEngine.PlaySound(SoundID.MenuTick);
 						}
-						Recipe.FindRecipes();
 					}
 				}
 			}
-			else {
+			else
+			{
 				Main.playerInventory = false;
 				player.chest = -1;
-				Recipe.FindRecipes();
 				player.SetTalkNPC(-1);
 				Main.npcChatCornerItem = 0;
 				Main.npcChatText = "";
@@ -128,29 +144,36 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			return true;
 		}
 
-		public void MouseOverNearAndFarSharedLogic(Player player, int i, int j) {
+		public void MouseOverNearAndFarSharedLogic(Player player, int i, int j) 
+		{
 			Tile tile = Main.tile[i, j];
 			int left = i;
 			int top = j;
 			left -= tile.TileFrameX % 54 / 18;
-			if (tile.TileFrameY % 36 != 0) {
+			if (tile.TileFrameY % 36 != 0) 
+			{
 				top--;
 			}
 			int chestIndex = Chest.FindChest(left, top);
 			player.cursorItemIconID = -1;
-			if (chestIndex < 0) {
+			if (chestIndex < 0) 
+			{
 				player.cursorItemIconText = Language.GetTextValue("LegacyDresserType.0");
 			}
-			else {
+			else 
+			{
 				string defaultName = TileLoader.DefaultContainerName(tile.TileType, tile.TileFrameX, tile.TileFrameY);
 
-				if (Main.chest[chestIndex].name != "") {
+				if (Main.chest[chestIndex].name != "") 
+				{
 					player.cursorItemIconText = Main.chest[chestIndex].name;
 				}
-				else {
+				else 
+				{
 					player.cursorItemIconText = defaultName;
 				}
-				if (player.cursorItemIconText == defaultName) {
+				if (player.cursorItemIconText == defaultName) 
+				{
 					player.cursorItemIconID = ModContent.ItemType<Items.Placeable.Furniture.SacchariteDresser>();
 					player.cursorItemIconText = "";
 				}
@@ -159,7 +182,8 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			player.cursorItemIconEnabled = true;
 		}
 
-		public override void MouseOverFar(int i, int j) {
+		public override void MouseOverFar(int i, int j) 
+		{
 			Player player = Main.LocalPlayer;
 			MouseOverNearAndFarSharedLogic(player, i, j);
 			if (player.cursorItemIconText == "") {
@@ -168,7 +192,8 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			}
 		}
 
-		public override void MouseOver(int i, int j) {
+		public override void MouseOver(int i, int j) 
+		{
 			Player player = Main.LocalPlayer;
 			MouseOverNearAndFarSharedLogic(player, i, j);
 			if (Main.tile[i, j].TileFrameY > 0) {
@@ -177,15 +202,18 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			}
 		}
 
-		public override void NumDust(int i, int j, bool fail, ref int num) {
+		public override void NumDust(int i, int j, bool fail, ref int num) 
+		{
 			num = fail ? 1 : 3;
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY) {
+		public override void KillMultiTile(int i, int j, int frameX, int frameY) 
+		{
 			Chest.DestroyChest(i, j);
 		}
 
-		public static string MapChestName(string name, int i, int j) {
+		public static string MapChestName(string name, int i, int j) 
+		{
 			int left = i;
 			int top = j;
 			Tile tile = Main.tile[i, j];

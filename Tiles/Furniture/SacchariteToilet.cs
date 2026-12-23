@@ -22,11 +22,12 @@ namespace TheConfectionRebirth.Tiles.Furniture
             TileID.Sets.CanBeSatOnForNPCs[Type] = true;
             TileID.Sets.CanBeSatOnForPlayers[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.Wiring.IsAMechanism[Type] = true;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+			TileID.Sets.RoomNeeds.CountsAsChair[Type] = true;
 
-            DustType = ModContent.DustType<SacchariteDust>();
-            AdjTiles = new int[] { TileID.Toilets };
+			DustType = ModContent.DustType<SacchariteDust>();
+            AdjTiles = [TileID.Toilets];
 
             AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
 

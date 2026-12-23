@@ -25,18 +25,20 @@ namespace TheConfectionRebirth.Tiles.Furniture
             TileID.Sets.BasicChestFake[Type] = true;
             TileID.Sets.AvoidedByNPCs[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.InteractibleByNPCs[Type] = true;
-            TileID.Sets.IsATrigger[Type] = true;
+            TileID.Sets.InteractableByNPCs[Type] = true;
+			TileID.Sets.PreventsActuationUnder[Type] = true;
+			TileID.Sets.PreventsTileHammeringIfOnTopOfIt[Type] = true;
+            TileID.Sets.Wiring.IsATrigger[Type] = true;
 
             DustType = ModContent.DustType<SacchariteDust>();
-            AdjTiles = new int[] { 441 };
+            AdjTiles = [TileID.FakeContainers];
 
             AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
 
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
 			TileObjectData.newTile.Origin = new Point16(0, 1);
-			TileObjectData.newTile.CoordinateHeights = new int[2] { 16, 18 };
-			TileObjectData.newTile.AnchorInvalidTiles = new int[5] { 127, 138, 664, 665, 484 };
+			TileObjectData.newTile.CoordinateHeights = [16, 18];
+			TileObjectData.newTile.AnchorInvalidTiles = [127, 138, 664, 665, 484];
 			TileObjectData.newTile.LavaDeath = false;
 			TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 			TileObjectData.addTile(Type);
@@ -65,20 +67,7 @@ namespace TheConfectionRebirth.Tiles.Furniture
 
 		public override bool RightClick(int i, int j)
         {
-            Player player = Main.LocalPlayer;
             Tile tile4 = Main.tile[i, j];
-            int left = i;
-            int top = j;
-            if (tile4.TileFrameX % 36 != 0)
-            {
-                left--;
-            }
-
-            if (tile4.TileFrameY != 0)
-            {
-                top--;
-            }
-
 			int num3;
 			for (num3 = tile4.TileFrameX / 18; num3 > 1; num3 -= 2)
 			{

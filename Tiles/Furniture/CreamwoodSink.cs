@@ -16,13 +16,18 @@ namespace TheConfectionRebirth.Tiles.Furniture
             Main.tileNoAttach[Type] = true;
             Main.tileTable[Type] = true;
             Main.tileLavaDeath[Type] = false;
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
-            TileObjectData.newTile.CoordinateHeights = new int[] { 16, 18 };
+			TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Water] = true;
+
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
+            TileObjectData.newTile.CoordinateHeights = [16, 18];
             TileObjectData.addTile(Type);
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
-            AdjTiles = new int[] { 172 };
+
+            AdjTiles = [TileID.Sinks];
+
             AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
-            TileID.Sets.DisableSmartCursor[Type] = true;
+            
             DustType = ModContent.DustType<CreamwoodDust>();
         }
     }

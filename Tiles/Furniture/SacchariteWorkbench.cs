@@ -17,18 +17,19 @@ namespace TheConfectionRebirth.Tiles.Furniture
             Main.tileLavaDeath[Type] = false;
             Main.tileFrameImportant[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.IgnoredByNpcStepUp[Type] = true;
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.IgnoredByNpcStepUp[Type] = true;
 
             DustType = ModContent.DustType<SacchariteDust>();
-            AdjTiles = new int[] { TileID.WorkBenches };
+            AdjTiles = [TileID.WorkBenches];
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style2x1);
-            TileObjectData.newTile.CoordinateHeights = new[] { 18 };
+            TileObjectData.newTile.CoordinateHeights = [18];
             TileObjectData.addTile(Type);
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+			TileID.Sets.RoomNeeds.CountsAsTable[Type] = true;
 
-            AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
+			AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
         }
 
         public override void NumDust(int x, int y, bool fail, ref int num)

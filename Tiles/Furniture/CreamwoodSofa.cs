@@ -16,16 +16,20 @@ namespace TheConfectionRebirth.Tiles.Furniture
         {
             Main.tileFrameImportant[Type] = true;
             Main.tileLavaDeath[Type] = false;
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
+			TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.CanBeSatOnForPlayers[Type] = true;
+
+			TileID.Sets.RoomNeeds.CountsAsChair[Type] = true;
+
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.Height = 2;
             TileObjectData.newTile.Origin = new Point16(0, 1);
-            TileObjectData.newTile.CoordinateHeights = new int[] { 16, 18 };
+            TileObjectData.newTile.CoordinateHeights = [16, 18];
             TileObjectData.addTile(Type);
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
-            TileID.Sets.CanBeSatOnForPlayers[Type] = true;
+
             AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.HasOutlines[Type] = true;
+            
             DustType = ModContent.DustType<CreamwoodDust>();
         }
 

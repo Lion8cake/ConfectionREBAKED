@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 using TheConfectionRebirth.Dusts;
@@ -41,8 +42,8 @@ namespace TheConfectionRebirth.Tiles.Furniture
 
 		public override bool RightClick(int x, int y)
         {
-            string text = "AM";
-            double time = Main.time;
+			string morningOrEvening = Language.GetTextValue("GameUI.TimeAtMorning");
+			double time = Main.time;
             if (!Main.dayTime)
             {
                 time += 54000.0;
@@ -57,29 +58,29 @@ namespace TheConfectionRebirth.Tiles.Furniture
 
             if (time >= 12.0)
             {
-                text = "PM";
-            }
+				morningOrEvening = Language.GetTextValue("GameUI.TimePastMorning");
+			}
 
-            int intTime = (int)time;
-            double deltaTime = time - intTime;
+            int hours = (int)time;
+            double deltaTime = time - hours;
             deltaTime = (int)(deltaTime * 60.0);
-            string text2 = string.Concat(deltaTime);
-            if (deltaTime < 10.0)
+			string minutes = string.Concat(deltaTime);
+			if (deltaTime < 10.0)
             {
-                text2 = "0" + text2;
+				minutes = "0" + minutes;
             }
 
-            if (intTime > 12)
+            if (hours > 12)
             {
-                intTime -= 12;
+				hours -= 12;
             }
 
-            if (intTime == 0)
+            if (hours == 0)
             {
-                intTime = 12;
+				hours = 12;
             }
 
-            Main.NewText($"Time: {intTime}:{text2} {text}", 255, 240, 20);
+            Main.NewText($"Time: {hours}:{minutes} {morningOrEvening}", 255, 240, 20);
             return true;
         }
 

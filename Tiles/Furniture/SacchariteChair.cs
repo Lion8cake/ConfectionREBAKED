@@ -23,15 +23,15 @@ namespace TheConfectionRebirth.Tiles.Furniture
             TileID.Sets.CanBeSatOnForPlayers[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+            TileID.Sets.RoomNeeds.CountsAsChair[Type] = true;
 
             DustType = ModContent.DustType<SacchariteDust>();
-            AdjTiles = new int[] { TileID.Chairs };
+            AdjTiles = [TileID.Chairs];
 
             AddMapEntry(new Color(32, 174, 221), CreateMapEntryName());
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
-            TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 };
+            TileObjectData.newTile.CoordinateHeights = [16, 18];
             TileObjectData.newTile.CoordinatePaddingFix = new Point16(0, 2);
             TileObjectData.newTile.Direction = TileObjectDirection.PlaceLeft;
             TileObjectData.newTile.StyleWrapLimit = 2;

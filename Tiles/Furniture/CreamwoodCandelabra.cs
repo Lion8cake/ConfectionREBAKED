@@ -14,16 +14,18 @@ namespace TheConfectionRebirth.Tiles.Furniture
 			Main.tileLighted[Type] = true;
 			Main.tileFrameImportant[Type] = true;
 			Main.tileNoAttach[Type] = true;
+			TileID.Sets.Wiring.IsAMechanism[Type] = true;
+			TileID.Sets.Wiring.IgnoreWhenValidatingTraps[Type] = true;
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
 			TileObjectData.newTile.StyleHorizontal = true;
 			TileObjectData.newTile.StyleWrapLimit = 36;
-			TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 };
+			TileObjectData.newTile.CoordinateHeights = [16, 18];
 			TileObjectData.newTile.LavaDeath = true;
 			TileObjectData.addTile(Type);
-			AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+			TileID.Sets.RoomNeeds.CountsAsTorch[Type] = true;
 			TileID.Sets.DisableSmartCursor[Type] = true;
 			DustType = ModContent.DustType<CreamwoodDust>();
-            AdjTiles = new int[] { TileID.Torches };
+            AdjTiles = [TileID.Candelabras];
             AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
 			RegisterItemDrop(ModContent.ItemType<Items.Placeable.Furniture.CreamwoodCandelabra>());
 		}

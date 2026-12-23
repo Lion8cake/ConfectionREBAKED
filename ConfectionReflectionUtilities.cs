@@ -60,6 +60,7 @@ namespace TheConfectionRebirth
 			_refectedIsActiveAndNotPaused = typeof(TileDrawing).GetField("_isActiveAndNotPaused", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedLeafFrequency = typeof(TileDrawing).GetField("_leafFrequency", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedRand = typeof(TileDrawing).GetField("_rand", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedHooper = typeof(Wiring).GetMethod("Hopper", BindingFlags.NonPublic | BindingFlags.Static);
 		}
 
 		public static void Unload()
@@ -104,6 +105,7 @@ namespace TheConfectionRebirth
 			_refectedIsActiveAndNotPaused = null;
 			_reflectedLeafFrequency = null;
 			_reflectedRand = null;
+			_reflectedHooper = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -170,6 +172,10 @@ namespace TheConfectionRebirth
 		public static FieldInfo _reflectedMaxTreeShakes;
 		public static FieldInfo _reflectedTreeShakeX;
 		public static FieldInfo _reflectedTreeShakeY;
+
+		// Reflection for Wiring.cs 
+		// NOTE: will become public eventually considering its vital for chests now
+		public static MethodInfo _reflectedHooper;
 
 		public static void reflectedSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
 			if (_reflectedSpecialPointSpecialPositions != null && _reflectedSpecialPointSpecialsCount != null)
@@ -615,6 +621,14 @@ namespace TheConfectionRebirth
 				return (UnifiedRandom)_reflectedRand.GetValue(self);
 			}
 			return null;
+		}
+
+		public static void Hopper(int sourceX, int sourceY)
+		{
+			if (_reflectedHooper != null)
+			{
+				_reflectedHooper.Invoke(null, [sourceX, sourceY]);
+			}
 		}
 	}
 }

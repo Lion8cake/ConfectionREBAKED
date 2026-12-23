@@ -16,20 +16,21 @@ namespace TheConfectionRebirth.Tiles.Furniture
             Main.tileNoAttach[Type] = true;
             Main.tileLavaDeath[Type] = false;
             Main.tileFrameImportant[Type] = true;
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.IgnoredByNpcStepUp[Type] = true;
+			TileID.Sets.DisableSmartCursor[Type] = true;
+			TileID.Sets.HasOutlines[Type] = true;
+			TileID.Sets.IgnoredByNpcStepUp[Type] = true;
 
             DustType = ModContent.DustType<CreamwoodDust>();
-            AdjTiles = new int[] { TileID.Tables };
+            AdjTiles = [TileID.Tables];
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 };
             TileObjectData.addTile(Type);
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+			TileID.Sets.RoomNeeds.CountsAsTable[Type] = true;
 
-            AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
+			AddMapEntry(new Color(106, 65, 51), CreateMapEntryName());
         }
 
         public override void NumDust(int x, int y, bool fail, ref int num)

@@ -21,19 +21,20 @@ namespace TheConfectionRebirth.Tiles.Furniture
             TileID.Sets.Platforms[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
-            AddMapEntry(new Color(106, 65, 51));
+			TileID.Sets.RoomNeeds.CountsAsDoor[Type] = true;
+			AddMapEntry(new Color(106, 65, 51));
 
             DustType = ModContent.DustType<CreamwoodDust>();
-            AdjTiles = new int[] { TileID.Platforms };
+            AdjTiles = [TileID.Platforms];
 
-            TileObjectData.newTile.CoordinateHeights = new[] { 16 };
+            TileObjectData.newTile.CoordinateHeights = [16];
             TileObjectData.newTile.CoordinateWidth = 16;
             TileObjectData.newTile.CoordinatePadding = 2;
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.StyleMultiplier = 27;
             TileObjectData.newTile.StyleWrapLimit = 27;
-            TileObjectData.newTile.LavaDeath = false;
+			TileObjectData.newTile.UsesCustomCanPlace = false;
+			TileObjectData.newTile.LavaDeath = false;
             TileObjectData.addTile(Type);
         }
 
