@@ -1,7 +1,5 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
@@ -42,11 +40,8 @@ namespace TheConfectionRebirth.Tiles.Trees
             return ModContent.TileType<Trees.CreamSapling>();
         }
 
-        public override void SetTreeFoliageSettings(Tile tile, ref int xoffset, ref int treeFrame, ref int floorY, ref int topTextureFrameWidth, ref int topTextureFrameHeight)
+		public override int TreeLeaf() 
         {
-        }
-
-		public override int TreeLeaf() {
 			return ModContent.GoreType<CreamTreeLeaf>();
 		}
 

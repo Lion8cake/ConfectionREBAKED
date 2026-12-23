@@ -56,7 +56,7 @@ namespace TheConfectionRebirth.Tiles.Trees
             AdjTiles = new int[] { TileID.Saplings };
         }
 
-        public override void RandomUpdate(int i, int j)
+        public override void RandomUpdate(int i, int j, bool underground)
         {
             if (!WorldGen.genRand.NextBool(20))
             {
@@ -69,16 +69,15 @@ namespace TheConfectionRebirth.Tiles.Trees
             if (tile.TileFrameX < 54)
             {
 				tile = Main.tile[i, j];
-				if (tile.HasUnactuatedTile) {
-					if (j > Main.rockLayer) {
-						if (WorldGen.genRand.NextBool(5)) {
-							AttemptToGrowCreamTreeFromSapling(i, j);
-						}
+				if (tile.HasUnactuatedTile) 
+				{
+					if (underground) 
+					{
+						AttemptToGrowCreamTreeFromSapling(i, j);
 					}
-					else {
-						if (WorldGen.genRand.NextBool(20)) {
-							AttemptToGrowCreamTreeFromSapling(i, j);
-						}
+					else 
+					{
+						AttemptToGrowCreamTreeFromSapling(i, j);
 					}
 				}
 				growSucess = false;
@@ -122,7 +121,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 			Tile tile = Main.tile[i, num];
 			Tile tile2 = Main.tile[i, num - 1];
 			byte color = 0;
-			if (Main.tenthAnniversaryWorld && !WorldGen.gen)
+			if (Main.tenthAnniversaryWorld && !WorldGen.generatingWorld)
 			{
 				color = (byte)WorldGen.genRand.Next(1, 13);
 			}
@@ -135,7 +134,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 				return false;
 			}
 			bool vanillaCanGrow = true;
-			if (tile.TileType != 53 && tile.TileType != 234 && tile.TileType != 116 && tile.TileType != 112)
+			if (tile.TileType != TileID.Sand && tile.TileType != TileID.Crimsand && tile.TileType != TileID.Pearlsand && tile.TileType != TileID.Ebonsand)
 			{
 				vanillaCanGrow = false;
 			}
@@ -202,7 +201,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		public static bool AttemptToGrowCreamTreeFromSapling(int x, int y)
 		{
-			if (Main.netMode == 1)
+			if (Main.netMode == NetmodeID.MultiplayerClient)
 			{
 				return false;
 			}
@@ -211,7 +210,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 				return false;
 			}
 			Tile tile = Main.tile[x, y];
-			if (tile == null || !tile.HasTile)
+			if (!tile.HasTile)
 			{
 				return false;
 			}
@@ -247,11 +246,11 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 			if (treeHeight > 0)
 			{
-				if (Main.netMode == 2)
+				if (Main.netMode == NetmodeID.Server)
 				{
 					NetMessage.SendData(MessageID.SpecialFX, -1, -1, null, 1, x, y, treeHeight, ModContent.GoreType<CreamTreeLeaf>());
 				}
-				if (Main.netMode == 0)
+				if (Main.netMode == NetmodeID.SinglePlayer)
 				{
 					WorldGen.TreeGrowFX(x, y, treeHeight, ModContent.GoreType<CreamTreeLeaf>());
 				}

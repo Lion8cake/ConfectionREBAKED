@@ -4,10 +4,8 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework.Graphics;
-using Terraria.GameContent.Drawing;
 using System;
 using Terraria.GameContent;
-using System.Reflection;
 using System.Collections.Generic;
 using static Terraria.WorldGen;
 using static Terraria.GameContent.TilePaintSystemV2;
@@ -57,51 +55,62 @@ namespace TheConfectionRebirth.Tiles.Trees
 			DustType = ModContent.DustType<CreamwoodDust>();
 		}
 
-		public Texture2D GetTreeTopTexture(int tileType, int treeTextureStyle, byte tileColor) {
+		public Texture2D GetTreeTopTexture(int tileType, int treeTextureStyle, byte tileColor) 
+		{
 			Texture2D texture2D = TryGetTreeTopAndRequestIfNotReady(ConfectionWorldGeneration.confectionTree, treeTextureStyle, tileColor);
-			if (texture2D == null) {
+			if (texture2D == null) 
+			{
 				texture2D = (Texture2D)ModContent.Request<Texture2D>(Texture + "_Tops"); //unsure if we need to add the variant code here or not
 			}
 			return texture2D;
 		}
 
-		public Texture2D GetTreeBranchTexture(int tileType, int treeTextureStyle, byte tileColor) {
+		public Texture2D GetTreeBranchTexture(int tileType, int treeTextureStyle, byte tileColor) 
+		{
 			Texture2D texture2D = TryGetTreeBranchAndRequestIfNotReady(ConfectionWorldGeneration.confectionTree, treeTextureStyle, tileColor);
-			if (texture2D == null) {
+			if (texture2D == null) 
+			{
 				texture2D = (Texture2D)ModContent.Request<Texture2D>(Texture + "_Branches");
 			}
 			return texture2D;
 		}
 
-		public class TreeTopRenderTargetHolder : ARenderTargetHolder {
+		public class TreeTopRenderTargetHolder : ARenderTargetHolder 
+		{
 			public TreeFoliageVariantKey Key;
 
-			public override void Prepare() {
+			public override void Prepare() 
+			{
 				Asset<Texture2D> asset = null;
 				asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamSnowTree_Tops");
 				asset.Wait?.Invoke();
 				PrepareTextureIfNecessary(asset.Value);
 			}
 
-			public override void PrepareShader() {
+			public override void PrepareShader() 
+			{
 				PrepareShader(Key.PaintColor, TreeCreamSnow);
 			}
 		}
 
-		public class TreeBranchTargetHolder : ARenderTargetHolder {
+		public class TreeBranchTargetHolder : ARenderTargetHolder 
+		{
 			public TreeFoliageVariantKey Key;
 
-			public override void Prepare() {
+			public override void Prepare() 
+			{
 				Asset<Texture2D> asset = null;
 				asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamSnowTree_Branches");
-				if (asset == null) {
+				if (asset == null) 
+				{
 					asset = TextureAssets.TreeBranch[0];
 				}
 				asset.Wait?.Invoke();
 				PrepareTextureIfNecessary(asset.Value);
 			}
 
-			public override void PrepareShader() {
+			public override void PrepareShader() 
+			{
 				PrepareShader(Key.PaintColor, TreeCreamSnow);
 			}
 		}
@@ -110,10 +119,13 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		private Dictionary<TreeFoliageVariantKey, TreeTopRenderTargetHolder> _treeTopRenders = new Dictionary<TreeFoliageVariantKey, TreeTopRenderTargetHolder>();
 
-		public void RequestTreeTop(ref TreeFoliageVariantKey lookupKey) {
-			List<ARenderTargetHolder> _requests = (List<ARenderTargetHolder>)typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilePaintSystem);
-			if (!_treeTopRenders.TryGetValue(lookupKey, out var value)) {
-				value = new TreeTopRenderTargetHolder {
+		public void RequestTreeTop(ref TreeFoliageVariantKey lookupKey) 
+		{
+			List<ARenderTargetHolder> _requests = Main.instance.TilePaintSystem.GetRequests();
+			if (!_treeTopRenders.TryGetValue(lookupKey, out var value)) 
+			{
+				value = new TreeTopRenderTargetHolder 
+				{
 					Key = lookupKey
 				};
 				_treeTopRenders.Add(lookupKey, value);
@@ -123,10 +135,13 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 		}
 
-		public void RequestTreeBranch(ref TreeFoliageVariantKey lookupKey) {
-			List<ARenderTargetHolder> _requests = (List<ARenderTargetHolder>)typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilePaintSystem);
-			if (!_treeBranchRenders.TryGetValue(lookupKey, out var value)) {
-				value = new TreeBranchTargetHolder {
+		public void RequestTreeBranch(ref TreeFoliageVariantKey lookupKey) 
+		{
+			List<ARenderTargetHolder> _requests = Main.instance.TilePaintSystem.GetRequests();
+			if (!_treeBranchRenders.TryGetValue(lookupKey, out var value)) 
+			{
+				value = new TreeBranchTargetHolder 
+				{
 					Key = lookupKey
 				};
 				_treeBranchRenders.Add(lookupKey, value);
@@ -136,26 +151,30 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 		}
 
-		public Texture2D TryGetTreeTopAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) {
-			TreeFoliageVariantKey treeFoliageVariantKey = default(TreeFoliageVariantKey);
+		public Texture2D TryGetTreeTopAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) 
+		{
+			TreeFoliageVariantKey treeFoliageVariantKey = default;
 			treeFoliageVariantKey.TextureStyle = treeTopStyle;
 			treeFoliageVariantKey.PaintColor = paintColor;
 			treeFoliageVariantKey.TextureIndex = confectionTreeVariation;
 			TreeFoliageVariantKey lookupKey = treeFoliageVariantKey;
-			if (_treeTopRenders.TryGetValue(lookupKey, out var value) && value.IsReady) {
+			if (_treeTopRenders.TryGetValue(lookupKey, out var value) && value.IsReady) 
+			{
 				return (Texture2D)(object)value.Target;
 			}
 			RequestTreeTop(ref lookupKey);
 			return null;
 		}
 
-		public Texture2D TryGetTreeBranchAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) {
-			TreeFoliageVariantKey treeFoliageVariantKey = default(TreeFoliageVariantKey);
+		public Texture2D TryGetTreeBranchAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor)
+		{
+			TreeFoliageVariantKey treeFoliageVariantKey = default;
 			treeFoliageVariantKey.TextureStyle = treeTopStyle;
 			treeFoliageVariantKey.PaintColor = paintColor;
 			treeFoliageVariantKey.TextureIndex = confectionTreeVariation;
 			TreeFoliageVariantKey lookupKey = treeFoliageVariantKey;
-			if (_treeBranchRenders.TryGetValue(lookupKey, out var value) && value.IsReady) {
+			if (_treeBranchRenders.TryGetValue(lookupKey, out var value) && value.IsReady) 
+			{
 				return (Texture2D)(object)value.Target;
 			}
 			RequestTreeBranch(ref lookupKey);
@@ -171,7 +190,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
 		{
 			Tile tile = Main.tile[i, j];
-			if (i > 5 && j > 5 && i < Main.maxTilesX - 5 && j < Main.maxTilesY - 5 && Main.tile[i, j] != null)
+			if (i > 5 && j > 5 && i < Main.maxTilesX - 5 && j < Main.maxTilesY - 5)
 			{
 				if (tile.HasTile)
 				{
@@ -216,11 +235,13 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 		}
 
-		public override void NearbyEffects(int i, int j, bool closer) {
+		public override void NearbyEffects(int i, int j, bool closer) 
+		{
 			GetTreeBottom(i, j, out var x, out var y);
 			Tile tilebelow = Main.tile[x, y + 1];
 			Tile tilecurrent = Main.tile[x, y];
-			if (tilebelow.TileType != ModContent.TileType<CreamBlock>() && tilecurrent.TileType != ModContent.TileType<CreamBlock>()) {
+			if (tilebelow.TileType != ModContent.TileType<CreamBlock>() && tilecurrent.TileType != ModContent.TileType<CreamBlock>()) 
+			{
 				Main.tile[i, j].TileType = TileID.Trees;
 			}
 		}
@@ -264,19 +285,17 @@ namespace TheConfectionRebirth.Tiles.Trees
 			return true;
 		}
 
-		private static void CreamSnowTreeTextureFrame(int i, ref int treeFrame, out int topTextureFrameWidth, out int topTextureFrameHeight) {
+		private static void CreamSnowTreeTextureFrame(int i, ref int treeFrame, out int topTextureFrameWidth, out int topTextureFrameHeight) 
+		{
 			topTextureFrameWidth = 80;
 			topTextureFrameHeight = 80;
 		}
 
 		private void DrawTrees(int k, int l, SpriteBatch spriteBatch)
 		{
-			double _treeWindCounter = (double)typeof(TileDrawing).GetField("_treeWindCounter", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
+			double _treeWindCounter = Main.instance.TilesRenderer._treeWindCounter;
 			Vector2 unscaledPosition = Main.Camera.UnscaledPosition;
 			Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-			if (Main.drawToScreen) {
-				zero = Vector2.Zero;
-			}
 			float num15 = 0.08f;
 			float num16 = 0.06f;
 			int x = k;

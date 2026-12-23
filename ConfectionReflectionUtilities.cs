@@ -1,135 +1,182 @@
 ﻿using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Threading;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Terraria.Utilities;
+using static Terraria.GameContent.TilePaintSystemV2;
 using static Terraria.WaterfallManager;
 
 namespace TheConfectionRebirth 
 {
-	public static class ConfectionReflectionUtilities {
-		public static void Load() {
-			_addSpecialPointSpecialPositions = typeof(TileDrawing).GetField("_specialPositions", BindingFlags.NonPublic | BindingFlags.Instance);
-			_addSpecialPointSpecialsCount = typeof(TileDrawing).GetField("_specialsCount", BindingFlags.NonPublic | BindingFlags.Instance);
-			_addVineRootPositions = typeof(TileDrawing).GetField("_vineRootsPositions", BindingFlags.NonPublic | BindingFlags.Instance);
-
-			_addCards = typeof(AchievementAdvisor).GetField("_cards", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-
-			_addIsLoading = typeof(ModLoader).GetField("isLoading", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-
-			_addBGScale = typeof(Main).GetField("bgScale", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addScreenOff = typeof(Main).GetField("screenOff", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addBGParallax = typeof(Main).GetField("bgParallax", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addBGTopY = typeof(Main).GetField("bgTopY", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addSCAdj = typeof(Main).GetField("scAdj", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addBGWidthScaled = typeof(Main).GetField("bgWidthScaled", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addBGStartX = typeof(Main).GetField("bgStartX", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addBGLoops = typeof(Main).GetField("bgLoops", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-			_addColorOfSurfaceBackgroundsModified = typeof(Main).GetField("ColorOfSurfaceBackgroundsModified", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-
-			_addGetShimmerEquivalentType = typeof(Item).GetMethod("GetShimmerEquivalentType", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
-			_addFindDecraftAmount = typeof(Item).GetMethod("FindDecraftAmount", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
-
-			_addDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
-
-			_addActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic);
-
-			_addWaterfallDist = typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			_addRainFrameBackground = typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			_addRainFrameForeground = typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			_addWaterfalls = typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			_addSnowFrameForeground = typeof(WaterfallManager).GetField("snowFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-
-			_addCheckToSpawnSpider = typeof(NPC.Spawner).GetMethod("CheckToSpiderSpawn", BindingFlags.NonPublic | BindingFlags.Static);
-			_addCheckToSpawnUndergroundGnomes = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundGnomes", BindingFlags.NonPublic | BindingFlags.Instance);
-			_addCheckToSpawnUndergroundFairy = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundFairy", BindingFlags.NonPublic | BindingFlags.Instance);
-			_addCheckToSpawnRockGolem = typeof(NPC.Spawner).GetMethod("CheckToSpawnRockGolem", BindingFlags.NonPublic | BindingFlags.Instance);
-
-			_addDamage_StartIteratingNPC = typeof(Projectile).GetMethod("Damage_StartIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
-			_addDamage_StopIteratingNPC = typeof(Projectile).GetMethod("Damage_StopIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
-			_addTryDoingOnHitEffects = typeof(Projectile).GetMethod("TryDoingOnHitEffects", BindingFlags.Instance | BindingFlags.NonPublic);
+	public static class ConfectionReflectionUtilities
+	{
+		public static void Load()
+		{
+			_reflectedSpecialPointSpecialPositions = typeof(TileDrawing).GetField("_specialPositions", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedSpecialPointSpecialsCount = typeof(TileDrawing).GetField("_specialsCount", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedVineRootPositions = typeof(TileDrawing).GetField("_vineRootsPositions", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedCards = typeof(AchievementAdvisor).GetField("_cards", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedIsLoading = typeof(ModLoader).GetField("isLoading", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGScale = typeof(Main).GetField("bgScale", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedScreenOff = typeof(Main).GetField("screenOff", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGParallax = typeof(Main).GetField("bgParallax", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGTopY = typeof(Main).GetField("bgTopY", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedSCAdj = typeof(Main).GetField("scAdj", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGWidthScaled = typeof(Main).GetField("bgWidthScaled", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGStartX = typeof(Main).GetField("bgStartX", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedBGLoops = typeof(Main).GetField("bgLoops", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedColorOfSurfaceBackgroundsModified = typeof(Main).GetField("ColorOfSurfaceBackgroundsModified", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			_reflectedGetShimmerEquivalentType = typeof(Item).GetMethod("GetShimmerEquivalentType", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
+			_reflectedFindDecraftAmount = typeof(Item).GetMethod("FindDecraftAmount", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
+			_reflectedDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedWaterfallDist = typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedRainFrameBackground = typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedRainFrameForeground = typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedWaterfalls = typeof(WaterfallManager).GetField("waterfalls", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedSnowFrameForeground = typeof(WaterfallManager).GetField("snowFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedCheckToSpawnSpider = typeof(NPC.Spawner).GetMethod("CheckToSpiderSpawn", BindingFlags.NonPublic | BindingFlags.Static);
+			_reflectedCheckToSpawnUndergroundGnomes = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundGnomes", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedCheckToSpawnUndergroundFairy = typeof(NPC.Spawner).GetMethod("CheckToSpawnUndergroundFairy", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedCheckToSpawnRockGolem = typeof(NPC.Spawner).GetMethod("CheckToSpawnRockGolem", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedDamage_StartIteratingNPC = typeof(Projectile).GetMethod("Damage_StartIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedDamage_StopIteratingNPC = typeof(Projectile).GetMethod("Damage_StopIteratingNPC", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedTryDoingOnHitEffects = typeof(Projectile).GetMethod("TryDoingOnHitEffects", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedShouldTileShine = typeof(TileDrawing).GetMethod("ShouldTileShine", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedRequests = typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedCurrentTileDrawInfo = typeof(TileDrawing).GetField("_currentTileDrawInfo", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedDrawBasicTile = typeof(TileDrawing).GetMethod("DrawBasicTile", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedNumTreeShakes = typeof(WorldGen).GetField("numTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedMaxTreeShakes = typeof(WorldGen).GetField("maxTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedTreeShakeX = typeof(WorldGen).GetField("treeShakeX", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedTreeShakeY = typeof(WorldGen).GetField("treeShakeY", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_refectedIsActiveAndNotPaused = typeof(TileDrawing).GetField("_isActiveAndNotPaused", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedLeafFrequency = typeof(TileDrawing).GetField("_leafFrequency", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedRand = typeof(TileDrawing).GetField("_rand", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 		}
 
-		public static void Unload() {
-			_addSpecialPointSpecialPositions = null;
-			_addSpecialPointSpecialsCount = null;
-			_addVineRootPositions = null;
-			_addCards = null;
-			_addIsLoading = null;
-			_addBGScale = null;
-			_addScreenOff = null;
-			_addBGParallax = null;
-			_addBGTopY = null;
-			_addSCAdj = null;
-			_addBGWidthScaled = null;
-			_addBGStartX = null;
-			_addBGLoops = null;
-			_addColorOfSurfaceBackgroundsModified = null;
-			_addGetShimmerEquivalentType = null;
-			_addFindDecraftAmount = null;
-			_addActColor = null;
-			_addWaterfallDist = null;
-			_addRainFrameBackground = null;
-			_addRainFrameForeground = null;
-			_addWaterfalls = null;
-			_addSnowFrameForeground = null;
-			_addCheckToSpawnSpider = null;
-			_addCheckToSpawnUndergroundGnomes = null;
-			_addCheckToSpawnUndergroundFairy = null;
-			_addCheckToSpawnRockGolem = null;
-			_addDamage_StartIteratingNPC = null;
-			_addDamage_StopIteratingNPC = null;
-			_addTryDoingOnHitEffects = null;
+		public static void Unload()
+		{
+			_reflectedSpecialPointSpecialPositions = null;
+			_reflectedSpecialPointSpecialsCount = null;
+			_reflectedVineRootPositions = null;
+			_reflectedCards = null;
+			_reflectedIsLoading = null;
+			_reflectedBGScale = null;
+			_reflectedScreenOff = null;
+			_reflectedBGParallax = null;
+			_reflectedBGTopY = null;
+			_reflectedSCAdj = null;
+			_reflectedBGWidthScaled = null;
+			_reflectedBGStartX = null;
+			_reflectedBGLoops = null;
+			_reflectedColorOfSurfaceBackgroundsModified = null;
+			_reflectedGetShimmerEquivalentType = null;
+			_reflectedFindDecraftAmount = null;
+			_reflectedActColor = null;
+			_reflectedWaterfallDist = null;
+			_reflectedRainFrameBackground = null;
+			_reflectedRainFrameForeground = null;
+			_reflectedWaterfalls = null;
+			_reflectedSnowFrameForeground = null;
+			_reflectedCheckToSpawnSpider = null;
+			_reflectedCheckToSpawnUndergroundGnomes = null;
+			_reflectedCheckToSpawnUndergroundFairy = null;
+			_reflectedCheckToSpawnRockGolem = null;
+			_reflectedDamage_StartIteratingNPC = null;
+			_reflectedDamage_StopIteratingNPC = null;
+			_reflectedTryDoingOnHitEffects = null;
+			_reflectedShouldTileShine = null;
+			_reflectedRequests = null;
+			_reflectedCurrentTileDrawInfo = null;
+			_reflectedDrawBasicTile = null;
+			_reflectedNumTreeShakes = null;
+			_reflectedMaxTreeShakes = null;
+			_reflectedTreeShakeX = null;
+			_reflectedTreeShakeY = null;
+			_refectedIsActiveAndNotPaused = null;
+			_reflectedLeafFrequency = null;
+			_reflectedRand = null;
 		}
 
-		public static FieldInfo _addSpecialPointSpecialPositions;
-		public static FieldInfo _addSpecialPointSpecialsCount;
-		public static FieldInfo _addVineRootPositions;
+		// Reflection for TileDrawing.cs
+		public static FieldInfo _reflectedSpecialPointSpecialPositions;
+		public static FieldInfo _reflectedSpecialPointSpecialsCount;
+		public static FieldInfo _reflectedVineRootPositions;
+		public static MethodInfo _reflectedShouldTileShine;
+		public static FieldInfo _reflectedCurrentTileDrawInfo;
+		public static MethodInfo _reflectedDrawBasicTile;
+		public static FieldInfo _refectedIsActiveAndNotPaused;
+		public static FieldInfo _reflectedLeafFrequency;
+		public static FieldInfo _reflectedRand;
 
-		public static FieldInfo _addCards;
+		// Reflection for AchievementAdvisor.cs
+		public static FieldInfo _reflectedCards;
 
-		public static FieldInfo _addIsLoading;
+		// Reflection for ModLoader.cs
+		public static FieldInfo _reflectedIsLoading;
 
-		public static FieldInfo _addBGScale;
-		public static FieldInfo _addScreenOff;
-		public static FieldInfo _addBGParallax;
-		public static FieldInfo _addBGTopY;
-		public static FieldInfo _addSCAdj;
-		public static FieldInfo _addBGWidthScaled;
-		public static FieldInfo _addBGStartX;
-		public static FieldInfo _addBGLoops;
-		public static FieldInfo _addColorOfSurfaceBackgroundsModified;
+		// Reflection for Main.cs
+		public static FieldInfo _reflectedBGScale;
+		public static FieldInfo _reflectedScreenOff;
+		public static FieldInfo _reflectedBGParallax;
+		public static FieldInfo _reflectedBGTopY;
+		public static FieldInfo _reflectedSCAdj;
+		public static FieldInfo _reflectedBGWidthScaled;
+		public static FieldInfo _reflectedBGStartX;
+		public static FieldInfo _reflectedBGLoops;
+		public static FieldInfo _reflectedColorOfSurfaceBackgroundsModified;
 
-		public static MethodInfo _addGetShimmerEquivalentType;
-		public static MethodInfo _addFindDecraftAmount;
+		// Reflection for Item.cs
+		public static MethodInfo _reflectedGetShimmerEquivalentType;
+		public static MethodInfo _reflectedFindDecraftAmount;
 
-		public static MethodInfo _addDamage_GetHitbox;
+		// Reflection for Projectile.cs
+		public static MethodInfo _reflectedDamage_GetHitbox;
 
-		public static MethodInfo _addActColor;
+		//Reflection for Tile.cs
+		public static MethodInfo _reflectedActColor;
 
-		public static FieldInfo _addWaterfallDist;
-		public static FieldInfo _addRainFrameForeground;
-		public static FieldInfo _addRainFrameBackground;
-		public static FieldInfo _addWaterfalls;
-		public static FieldInfo _addSnowFrameForeground;
+		// Reflection for WaterfallManager.cs
+		public static FieldInfo _reflectedWaterfallDist;
+		public static FieldInfo _reflectedRainFrameForeground;
+		public static FieldInfo _reflectedRainFrameBackground;
+		public static FieldInfo _reflectedWaterfalls;
+		public static FieldInfo _reflectedSnowFrameForeground;
 
-		public static MethodInfo _addCheckToSpawnSpider;
-		public static MethodInfo _addCheckToSpawnUndergroundGnomes;
-		public static MethodInfo _addCheckToSpawnUndergroundFairy;
-		public static MethodInfo _addCheckToSpawnRockGolem;
+		// Reflection for NPC.Spawner.cs
+		public static MethodInfo _reflectedCheckToSpawnSpider;
+		public static MethodInfo _reflectedCheckToSpawnUndergroundGnomes;
+		public static MethodInfo _reflectedCheckToSpawnUndergroundFairy;
+		public static MethodInfo _reflectedCheckToSpawnRockGolem;
 
-		public static MethodInfo _addDamage_StartIteratingNPC;
-		public static MethodInfo _addDamage_StopIteratingNPC;
-		public static MethodInfo _addTryDoingOnHitEffects;
+		// Reflection for NPC.cs
+		public static MethodInfo _reflectedDamage_StartIteratingNPC;
+		public static MethodInfo _reflectedDamage_StopIteratingNPC;
+		public static MethodInfo _reflectedTryDoingOnHitEffects;
 
-		public static void AddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
-			if (_addSpecialPointSpecialPositions != null && _addSpecialPointSpecialsCount != null)
+		// Reflection for TilePaintSystemV2.cs
+		public static FieldInfo _reflectedRequests;
+
+		// Reflection for WorldGen.cs
+		public static FieldInfo _reflectedNumTreeShakes;
+		public static FieldInfo _reflectedMaxTreeShakes;
+		public static FieldInfo _reflectedTreeShakeX;
+		public static FieldInfo _reflectedTreeShakeY;
+
+		public static void reflectedSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
+			if (_reflectedSpecialPointSpecialPositions != null && _reflectedSpecialPointSpecialsCount != null)
 			{
-				if (_addSpecialPointSpecialPositions.GetValue(tileDrawing) is Point[][] _specialPositions)
+				if (_reflectedSpecialPointSpecialPositions.GetValue(tileDrawing) is Point[][] _specialPositions)
 				{
-					if (_addSpecialPointSpecialsCount.GetValue(tileDrawing) is int[] _specialsCount)
+					if (_reflectedSpecialPointSpecialsCount.GetValue(tileDrawing) is int[] _specialsCount)
 					{
 						_specialPositions[type][_specialsCount[type]++] = new Point(x, y);
 					}
@@ -137,10 +184,10 @@ namespace TheConfectionRebirth
 			}
 		}
 
-		public static void CrawlToTopOfVineAndAddSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int j, int i) {
-			if (_addVineRootPositions != null)
+		public static void CrawlToTopOfVineAndreflectedSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int j, int i) {
+			if (_reflectedVineRootPositions != null)
 			{
-				if (_addVineRootPositions.GetValue(tileDrawing) is List<Point> _vineRootsPositions)
+				if (_reflectedVineRootPositions.GetValue(tileDrawing) is List<Point> _vineRootsPositions)
 				{
 					int y = j;
 					for (int num = j - 1; num > 0; num--)
@@ -156,7 +203,7 @@ namespace TheConfectionRebirth
 					if (!_vineRootsPositions.Contains(item))
 					{
 						_vineRootsPositions.Add(item);
-						Main.instance.TilesRenderer.AddSpecialPoint(i, y, 6);
+						Main.instance.TilesRenderer.reflectedSpecialPoint(i, y, 6);
 					}
 				}
 			}
@@ -164,9 +211,9 @@ namespace TheConfectionRebirth
 
 		public static bool GetIsLoading()
 		{
-			if (_addIsLoading != null)
+			if (_reflectedIsLoading != null)
 			{
-				if (_addIsLoading != null && _addIsLoading.GetValue(null) is bool isLoading)
+				if (_reflectedIsLoading != null && _reflectedIsLoading.GetValue(null) is bool isLoading)
 				{
 					return isLoading;
 				}
@@ -176,9 +223,9 @@ namespace TheConfectionRebirth
 
 		public static List<AchievementAdvisorCard> GetCards(this AchievementAdvisor self)
 		{
-			if (_addCards != null)
+			if (_reflectedCards != null)
 			{
-				if (_addCards.GetValue(self) is List<AchievementAdvisorCard> _cards)
+				if (_reflectedCards.GetValue(self) is List<AchievementAdvisorCard> _cards)
 				{
 					return _cards;
 				}
@@ -188,17 +235,17 @@ namespace TheConfectionRebirth
 
 		public static void SetCards(this AchievementAdvisor self, List<AchievementAdvisorCard> _cards)
 		{
-			if (_addCards.GetValue(self) is List<AchievementAdvisorCard> _)
+			if (_reflectedCards.GetValue(self) is List<AchievementAdvisorCard> _)
 			{
-				_addCards.SetValue(self, _cards);
+				_reflectedCards.SetValue(self, _cards);
 			}
 		}
 
 		public static float GetBGScale(this Main self)
 		{
-			if (_addBGScale != null)
+			if (_reflectedBGScale != null)
 			{
-				if (_addBGScale.GetValue(null) is float bgScale)
+				if (_reflectedBGScale.GetValue(null) is float bgScale)
 				{
 					return bgScale;
 				}
@@ -208,9 +255,9 @@ namespace TheConfectionRebirth
 
 		public static float GetScreenOff(this Main self)
 		{
-			if (_addScreenOff != null)
+			if (_reflectedScreenOff != null)
 			{
-				if (_addScreenOff.GetValue(self) is float screenOff)
+				if (_reflectedScreenOff.GetValue(self) is float screenOff)
 				{
 					return screenOff;
 				}
@@ -220,9 +267,9 @@ namespace TheConfectionRebirth
 
 		public static double GetBGParallax(this Main self)
 		{
-			if (_addBGParallax != null)
+			if (_reflectedBGParallax != null)
 			{
-				if (_addBGParallax.GetValue(self) is double bgParallax)
+				if (_reflectedBGParallax.GetValue(self) is double bgParallax)
 				{
 					return bgParallax;
 				}
@@ -232,9 +279,9 @@ namespace TheConfectionRebirth
 
 		public static int GetBGTopY(this Main self)
 		{
-			if (_addBGTopY != null)
+			if (_reflectedBGTopY != null)
 			{
-				if (_addBGTopY.GetValue(self) is int bgTopY)
+				if (_reflectedBGTopY.GetValue(self) is int bgTopY)
 				{
 					return bgTopY;
 				}
@@ -244,9 +291,9 @@ namespace TheConfectionRebirth
 
 		public static float GetSCAdj(this Main self)
 		{
-			if (_addSCAdj != null)
+			if (_reflectedSCAdj != null)
 			{
-				if (_addSCAdj.GetValue(self) is float scAdj)
+				if (_reflectedSCAdj.GetValue(self) is float scAdj)
 				{
 					return scAdj;
 				}
@@ -256,9 +303,9 @@ namespace TheConfectionRebirth
 
 		public static int GetBGWidthScaled(this Main self)
 		{
-			if (_addBGWidthScaled != null)
+			if (_reflectedBGWidthScaled != null)
 			{
-				if (_addBGWidthScaled.GetValue(null) is int bgWidthScaled)
+				if (_reflectedBGWidthScaled.GetValue(null) is int bgWidthScaled)
 				{
 					return bgWidthScaled;
 				}
@@ -268,9 +315,9 @@ namespace TheConfectionRebirth
 
 		public static int GetBGStartX(this Main self)
 		{
-			if (_addBGStartX != null)
+			if (_reflectedBGStartX != null)
 			{
-				if (_addBGStartX.GetValue(self) is int bgStartX)
+				if (_reflectedBGStartX.GetValue(self) is int bgStartX)
 				{
 					return bgStartX;
 				}
@@ -280,9 +327,9 @@ namespace TheConfectionRebirth
 
 		public static int GetBGLoops(this Main self)
 		{
-			if (_addBGLoops != null)
+			if (_reflectedBGLoops != null)
 			{
-				if (_addBGLoops.GetValue(self) is int bgLoops)
+				if (_reflectedBGLoops.GetValue(self) is int bgLoops)
 				{
 					return bgLoops;
 				}
@@ -292,9 +339,9 @@ namespace TheConfectionRebirth
 
 		public static Color GetColorOFSurfaceBackgroundsModified(this Main self)
 		{
-			if (_addColorOfSurfaceBackgroundsModified != null)
+			if (_reflectedColorOfSurfaceBackgroundsModified != null)
 			{
-				if (_addColorOfSurfaceBackgroundsModified.GetValue(null) is Color ColorOfSurfaceBackgroundsModified)
+				if (_reflectedColorOfSurfaceBackgroundsModified.GetValue(null) is Color ColorOfSurfaceBackgroundsModified)
 				{
 					return ColorOfSurfaceBackgroundsModified;
 				}
@@ -304,45 +351,45 @@ namespace TheConfectionRebirth
 
 		public static int GetShimmerEquivalentType(this Item self)
 		{
-			if (_addGetShimmerEquivalentType != null)
+			if (_reflectedGetShimmerEquivalentType != null)
 			{
-				return (int)_addGetShimmerEquivalentType.Invoke(self, []);
+				return (int)_reflectedGetShimmerEquivalentType.Invoke(self, []);
 			}
 			return -1;
 		}
 
 		public static int FindDecraftAmount(this Item self)
 		{
-			if (_addFindDecraftAmount != null)
+			if (_reflectedFindDecraftAmount != null)
 			{
-				return (int)_addFindDecraftAmount.Invoke(self, []);
+				return (int)_reflectedFindDecraftAmount.Invoke(self, []);
 			}
 			return -1;
 		}
 
 		public static Rectangle Damage_GetHitbox(this Projectile self)
 		{
-			if (_addFindDecraftAmount != null)
+			if (_reflectedFindDecraftAmount != null)
 			{
-				return (Rectangle)_addDamage_GetHitbox.Invoke(self, []);
+				return (Rectangle)_reflectedDamage_GetHitbox.Invoke(self, []);
 			}
 			return Rectangle.Empty;
 		}
 
 		public static Color actColor(this Tile tile, Color oldColor)
 		{
-			if (_addActColor != null)
+			if (_reflectedActColor != null)
 			{
-				return (Color)_addActColor.Invoke(tile, [oldColor]);
+				return (Color)_reflectedActColor.Invoke(tile, [oldColor]);
 			}
 			return Color.White;
 		}
 
 		public static int GetWaterfallDist(this WaterfallManager self)
 		{
-			if (_addWaterfallDist != null)
+			if (_reflectedWaterfallDist != null)
 			{
-				if (_addWaterfallDist.GetValue(self) is int waterfallDist)
+				if (_reflectedWaterfallDist.GetValue(self) is int waterfallDist)
 				{
 					return waterfallDist;
 				}
@@ -352,9 +399,9 @@ namespace TheConfectionRebirth
 
 		public static int GetRainFrameForeground(this WaterfallManager self)
 		{
-			if (_addRainFrameForeground != null)
+			if (_reflectedRainFrameForeground != null)
 			{
-				if (_addRainFrameForeground.GetValue(self) is int rainFrameForeground)
+				if (_reflectedRainFrameForeground.GetValue(self) is int rainFrameForeground)
 				{
 					return rainFrameForeground;
 				}
@@ -364,9 +411,9 @@ namespace TheConfectionRebirth
 
 		public static int GetRainFrameBackground(this WaterfallManager self)
 		{
-			if (_addRainFrameBackground != null)
+			if (_reflectedRainFrameBackground != null)
 			{
-				if (_addRainFrameBackground.GetValue(self) is int rainFrameBackground)
+				if (_reflectedRainFrameBackground.GetValue(self) is int rainFrameBackground)
 				{
 					return rainFrameBackground;
 				}
@@ -376,9 +423,9 @@ namespace TheConfectionRebirth
 
 		public static WaterfallData[] GetWaterfalls(this WaterfallManager self)
 		{
-			if (_addWaterfalls != null)
+			if (_reflectedWaterfalls != null)
 			{
-				if (_addWaterfalls.GetValue(self) is WaterfallData[] waterfalls)
+				if (_reflectedWaterfalls.GetValue(self) is WaterfallData[] waterfalls)
 				{
 					return waterfalls;
 				}
@@ -388,9 +435,9 @@ namespace TheConfectionRebirth
 
 		public static int GetSnowFrameForeground(this WaterfallManager self)
 		{
-			if (_addSnowFrameForeground != null)
+			if (_reflectedSnowFrameForeground != null)
 			{
-				if (_addSnowFrameForeground.GetValue(self) is int snowFrameForeground)
+				if (_reflectedSnowFrameForeground.GetValue(self) is int snowFrameForeground)
 				{
 					return snowFrameForeground;
 				}
@@ -406,62 +453,168 @@ namespace TheConfectionRebirth
 
 		public static bool CheckToSpawnSpider(this NPC.Spawner self, int spawnTileX, int spawnTileY)
 		{
-			if (_addCheckToSpawnSpider != null)
+			if (_reflectedCheckToSpawnSpider != null)
 			{
-				return (bool)_addCheckToSpawnSpider.Invoke(null, [spawnTileX, spawnTileY]);
+				return (bool)_reflectedCheckToSpawnSpider.Invoke(null, [spawnTileX, spawnTileY]);
 			}
 			return false;
 		}
 
 		public static bool CheckToSpawnUndergroundGnomes(this NPC.Spawner self, int spawnTileX, int spawnTileY, bool isAValidZoneAndTile, int gnomeChance)
 		{
-			if (_addCheckToSpawnUndergroundGnomes != null)
+			if (_reflectedCheckToSpawnUndergroundGnomes != null)
 			{
-				return (bool)_addCheckToSpawnUndergroundGnomes.Invoke(self, [spawnTileX, spawnTileY, isAValidZoneAndTile, gnomeChance]);
+				return (bool)_reflectedCheckToSpawnUndergroundGnomes.Invoke(self, [spawnTileX, spawnTileY, isAValidZoneAndTile, gnomeChance]);
 			}
 			return false;
 		}
 
 		public static bool CheckToSpawnUndergroundFairy(this NPC.Spawner self, int spawnTileX, int spawnTileY)
 		{
-			if (_addCheckToSpawnUndergroundFairy != null)
+			if (_reflectedCheckToSpawnUndergroundFairy != null)
 			{
-				return (bool)_addCheckToSpawnUndergroundFairy.Invoke(self, [spawnTileX, spawnTileY]);
+				return (bool)_reflectedCheckToSpawnUndergroundFairy.Invoke(self, [spawnTileX, spawnTileY]);
 			}
 			return false;
 		}
 
 		public static bool CheckToSpawnRockGolem(this NPC.Spawner self, int spawnTileX, int spawnTileY, int spawnTileType)
 		{
-			if (_addCheckToSpawnRockGolem != null)
+			if (_reflectedCheckToSpawnRockGolem != null)
 			{
-				return (bool)_addCheckToSpawnRockGolem.Invoke(self, [spawnTileX, spawnTileY, spawnTileType]);
+				return (bool)_reflectedCheckToSpawnRockGolem.Invoke(self, [spawnTileX, spawnTileY, spawnTileType]);
 			}
 			return false;
 		}
 
 		public static void Damage_StartIteratingNPC(this Projectile projectile, NPC targetNPC)
 		{
-			if (_addDamage_StartIteratingNPC != null)
+			if (_reflectedDamage_StartIteratingNPC != null)
 			{
-				_addDamage_StartIteratingNPC.Invoke(projectile, [targetNPC]);
+				_reflectedDamage_StartIteratingNPC.Invoke(projectile, [targetNPC]);
 			}
 		}
 
 		public static void Damage_StopIteratingNPC(this Projectile projectile, NPC targetNPC)
 		{
-			if (_addDamage_StopIteratingNPC != null)
+			if (_reflectedDamage_StopIteratingNPC != null)
 			{
-				_addDamage_StopIteratingNPC.Invoke(projectile, [targetNPC]);
+				_reflectedDamage_StopIteratingNPC.Invoke(projectile, [targetNPC]);
 			}
 		}
 
 		public static void TryDoingOnHitEffects(this Projectile projectile, Entity target)
 		{
-			if (_addTryDoingOnHitEffects != null)
+			if (_reflectedTryDoingOnHitEffects != null)
 			{
-				_addTryDoingOnHitEffects.Invoke(projectile, [target]);
+				_reflectedTryDoingOnHitEffects.Invoke(projectile, [target]);
 			}
-		} 
+		}
+
+		public static bool ShouldTileShine(this TileDrawing self, ushort type, short frameX)
+		{
+			if (_reflectedShouldTileShine != null)
+			{
+				return (bool)_reflectedShouldTileShine.Invoke(self, [type, frameX]);
+			}
+			return false;
+		}
+
+		public static List<ARenderTargetHolder> GetRequests(this TilePaintSystemV2 self)
+		{
+			if (_reflectedRequests != null)
+			{
+				return (List<ARenderTargetHolder>)_reflectedRequests.GetValue(self);
+			}
+			return null;
+		}
+
+		public static ThreadLocal<TileDrawInfo> GetCurrentTileDrawInfo(this TileDrawing self)
+		{
+			if (_reflectedCurrentTileDrawInfo != null)
+			{
+				return (ThreadLocal<TileDrawInfo>)_reflectedCurrentTileDrawInfo.GetValue(self);
+			}
+			return null;
+		}
+
+		public static void DrawBasicTile(this TileDrawing self, Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY, TileDrawInfo drawData, Rectangle normalTileRect, Vector2 normalTilePosition)
+		{
+			if (_reflectedDrawBasicTile != null)
+			{
+				_reflectedDrawBasicTile.Invoke(self, [screenPosition, screenOffset, tileX, tileY, drawData, normalTileRect, normalTilePosition]);
+			}
+		}
+
+		public static int GetNumTreeShakes()
+		{
+			if (_reflectedNumTreeShakes != null)
+			{
+				return (int)_reflectedNumTreeShakes.GetValue(null);
+			}
+			return 0;
+		}
+
+		public static void SetNumTreeShakes(int value)
+		{
+			if (_reflectedNumTreeShakes != null)
+			{
+				_reflectedNumTreeShakes.SetValue(null, value);
+			}
+		}
+
+		public static int GetMaxTreeShakes()
+		{
+			if (_reflectedMaxTreeShakes != null)
+			{
+				return (int)_reflectedMaxTreeShakes.GetValue(null);
+			}
+			return 0;
+		}
+
+		public static int[] GetTreeShakeX()
+		{
+			if (_reflectedTreeShakeX != null)
+			{
+				return (int[])_reflectedTreeShakeX.GetValue(null);
+			}
+			return Array.Empty<int>();
+		}
+
+		public static int[] GetTreeShakeY()
+		{
+			if (_reflectedTreeShakeY != null)
+			{
+				return (int[])_reflectedTreeShakeY.GetValue(null);
+			}
+			return Array.Empty<int>();
+		}
+
+		public static bool GetIsActiveAndNotPaused(this TileDrawing self)
+		{
+			if (_refectedIsActiveAndNotPaused != null)
+			{
+				return (bool)_refectedIsActiveAndNotPaused.GetValue(self);
+			}
+			return false;
+		}
+
+		public static int GetLeafFrequency(this TileDrawing self)
+		{
+			if (_reflectedLeafFrequency != null)
+			{
+				return (int)_reflectedLeafFrequency.GetValue(self);
+			}
+			return 0;
+		}
+
+		public static UnifiedRandom GetRand(this TileDrawing self)
+		{
+			if (_reflectedRand != null)
+			{
+				return (UnifiedRandom)_reflectedRand.GetValue(self);
+			}
+			return null;
+		}
 	}
 }

@@ -4,30 +4,16 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework.Graphics;
-using Terraria.GameContent.Drawing;
 using System;
 using Terraria.GameContent;
 using Terraria.Utilities;
 using Terraria.DataStructures;
-using System.Reflection;
-using Terraria.GameContent.Skies.CreditsRoll;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using Terraria.GameContent.Tile_Entities;
 using static Terraria.WorldGen;
-using Terraria.Enums;
-using System.Threading;
 using static Terraria.GameContent.TilePaintSystemV2;
 using ReLogic.Content;
-using Terraria.GameContent.Liquid;
-using static Terraria.GameContent.Drawing.TileDrawing;
-using Terraria.Graphics.Capture;
-using TheConfectionRebirth.Tiles.Trees;
 using TheConfectionRebirth.Dusts;
-using TheConfectionRebirth;
 using TheConfectionRebirth.Items;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.CodeAnalysis.FlowAnalysis.DataFlow.PointsToAnalysis;
 
 namespace TheConfectionRebirth.Tiles.Trees
 {
@@ -72,72 +58,88 @@ namespace TheConfectionRebirth.Tiles.Trees
 			DustType = ModContent.DustType<CreamwoodDust>();
 		}
 
-		public static void KillTile_GetTreeDrops(int i, int j, Tile tileCache, ref bool bonusWood, ref int dropItem, ref int secondaryItem) {
-			if (tileCache.TileFrameX >= 22 && tileCache.TileFrameY >= 198) {
-				if (Main.netMode != 1) {
-					if (genRand.NextBool(2)) {
+		public static void KillTile_GetTreeDrops(int i, int j, Tile tileCache, ref bool bonusWood, ref int dropItem, ref int secondaryItem) 
+		{
+			if (tileCache.TileFrameX >= 22 && tileCache.TileFrameY >= 198) 
+			{
+				if (Main.netMode != NetmodeID.MultiplayerClient) 
+				{
+					if (genRand.NextBool(2)) 
+					{
 						int k;
-						for (k = j; Main.tile[i, k] != null && (!Main.tile[i, k].HasTile || !Main.tileSolid[Main.tile[i, k].TileType] || Main.tileSolidTop[Main.tile[i, k].TileType]); k++) {
+						for (k = j; Main.tile[i, k] != null && (!Main.tile[i, k].HasTile || !Main.tileSolid[Main.tile[i, k].TileType] || Main.tileSolidTop[Main.tile[i, k].TileType]); k++) 
+						{
 						}
-						if (Main.tile[i, k] != null) {
+						if (Main.tile[i, k] != null) 
+						{
 							dropItem = 9;
 							secondaryItem = 27;
 						}
 					}
-					else {
+					else 
+					{
 						dropItem = 9;
 					}
 				}
 			}
-			else {
+			else 
+			{
 				dropItem = 9;
 			}
-			if (dropItem != 9) {
+			if (dropItem != 9) 
+			{
 				return;
 			}
 			GetTreeBottom(i, j, out var x, out var y);
-			if (Main.tile[x, y].HasTile) {
+			if (Main.tile[x, y].HasTile) 
+			{
 				dropItem = ModContent.ItemType<Items.Placeable.CreamWood>();
 			}
 			int num = Player.FindClosest(new Vector2((float)(x * 16), (float)(y * 16)), 16, 16);
 			int axe = Main.player[num].inventory[Main.player[num].selectedItem].axe;
-			if (genRand.Next(100) < axe || Main.rand.NextBool(3)) {
+			if (genRand.Next(100) < axe || Main.rand.NextBool(3)) 
+			{
 				bonusWood = true;
 			}
 		}
 
-		public static bool GrowModdedTreeWithSettings(int checkedX, int checkedY, GrowTreeSettings settings) {
+		public static bool GrowModdedTreeWithSettings(int checkedX, int checkedY, GrowTreeSettings settings) 
+		{
 			int i;
-			for (i = checkedY; Main.tile[checkedX, i].TileType == settings.SaplingTileType; i++) {
+			for (i = checkedY; Main.tile[checkedX, i].TileType == settings.SaplingTileType; i++) 
+			{
 			}
-			if (Main.tile[checkedX - 1, i - 1].LiquidAmount != 0 || Main.tile[checkedX, i - 1].LiquidAmount != 0 || Main.tile[checkedX + 1, i - 1].LiquidAmount != 0) {
+			if (Main.tile[checkedX - 1, i - 1].LiquidAmount != 0 || Main.tile[checkedX, i - 1].LiquidAmount != 0 || Main.tile[checkedX + 1, i - 1].LiquidAmount != 0) 
+			{
 				return false;
 			}
 			Tile tile = Main.tile[checkedX, i];
-			if (!tile.HasUnactuatedTile || tile.IsHalfBlock || tile.Slope != 0) {
+			if (!tile.HasUnactuatedTile || tile.IsHalfBlock || tile.Slope != 0) 
+			{
 				return false;
 			}
 			bool flag = settings.WallTest(Main.tile[checkedX, i - 1].WallType);
-			if (!settings.GroundTest(tile.TileType) || !flag) {
+			if (!settings.GroundTest(tile.TileType) || !flag) 
+			{
 				return false;
 			}
-			if ((!Main.tile[checkedX - 1, i].HasTile || !settings.GroundTest(Main.tile[checkedX - 1, i].TileType)) && (!Main.tile[checkedX + 1, i].HasTile || !settings.GroundTest(Main.tile[checkedX + 1, i].TileType))) {
+			if ((!Main.tile[checkedX - 1, i].HasTile || !settings.GroundTest(Main.tile[checkedX - 1, i].TileType)) && (!Main.tile[checkedX + 1, i].HasTile || !settings.GroundTest(Main.tile[checkedX + 1, i].TileType))) 
+			{
 				return false;
 			}
 			TileColorCache cache = Main.tile[checkedX, i].BlockColorAndCoating();
-			if (Main.tenthAnniversaryWorld && !gen && (settings.TreeTileType == 596 || settings.TreeTileType == 616)) {
-				cache.Color = (byte)genRand.Next(1, 13);
-			}
 			int num = 2;
 			int num2 = genRand.Next(settings.TreeHeightMin, settings.TreeHeightMax + 1);
 			int num3 = num2 + settings.TreeTopPaddingNeeded;
-			if (!EmptyTileCheck(checkedX - num, checkedX + num, i - num3, i - 1, 20)) {
+			if (!EmptyTileCheck(checkedX - num, checkedX + num, i - num3, i - 1, 20)) 
+			{
 				return false;
 			}
 			bool flag2 = false;
 			bool flag3 = false;
 			int num4;
-			for (int j = i - num2; j < i; j++) {
+			for (int j = i - num2; j < i; j++) 
+			{
 				Tile tile2 = Main.tile[checkedX, j];
 				tile2.TileFrameNumber = (byte)genRand.Next(3);
 				tile2.HasTile = true;
@@ -145,170 +147,209 @@ namespace TheConfectionRebirth.Tiles.Trees
 				tile2.UseBlockColors(cache);
 				num4 = genRand.Next(3);
 				int num5 = genRand.Next(10);
-				if (j == i - 1 || j == i - num2) {
+				if (j == i - 1 || j == i - num2) 
+				{
 					num5 = 0;
 				}
-				while (((num5 == 5 || num5 == 7) && flag2) || ((num5 == 6 || num5 == 7) && flag3)) {
+				while (((num5 == 5 || num5 == 7) && flag2) || ((num5 == 6 || num5 == 7) && flag3)) 
+				{
 					num5 = genRand.Next(10);
 				}
 				flag2 = false;
 				flag3 = false;
-				if (num5 == 5 || num5 == 7) {
+				if (num5 == 5 || num5 == 7) 
+				{
 					flag2 = true;
 				}
-				if (num5 == 6 || num5 == 7) {
+				if (num5 == 6 || num5 == 7) 
+				{
 					flag3 = true;
 				}
-				switch (num5) {
+				switch (num5) 
+				{
 					case 1:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 66;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 88;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 110;
 						}
 						break;
 					case 2:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 0;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 22;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 44;
 						}
 						break;
 					case 3:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 44;
 							tile2.TileFrameY = 66;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 44;
 							tile2.TileFrameY = 88;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 44;
 							tile2.TileFrameY = 110;
 						}
 						break;
 					case 4:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 66;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 88;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 22;
 							tile2.TileFrameY = 110;
 						}
 						break;
 					case 5:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 88;
 							tile2.TileFrameY = 0;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 88;
 							tile2.TileFrameY = 22;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 88;
 							tile2.TileFrameY = 44;
 						}
 						break;
 					case 6:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 66;
 							tile2.TileFrameY = 66;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 66;
 							tile2.TileFrameY = 88;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 66;
 							tile2.TileFrameY = 110;
 						}
 						break;
 					case 7:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 110;
 							tile2.TileFrameY = 66;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 110;
 							tile2.TileFrameY = 88;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 110;
 							tile2.TileFrameY = 110;
 						}
 						break;
 					default:
-						if (num4 == 0) {
+						if (num4 == 0) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 0;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 22;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile2.TileFrameX = 0;
 							tile2.TileFrameY = 44;
 						}
 						break;
 				}
-				if (num5 == 5 || num5 == 7) {
+				if (num5 == 5 || num5 == 7) 
+				{
 					Tile tile3 = Main.tile[checkedX - 1, j];
 					tile3.HasTile = true;
 					tile3.TileType = settings.TreeTileType;
 					tile3.UseBlockColors(cache);
 					num4 = genRand.Next(3);
-					if (genRand.Next(3) < 2) {
-						if (num4 == 0) {
+					if (genRand.Next(3) < 2) 
+					{
+						if (num4 == 0) 
+						{
 							tile3.TileFrameX = 44;
 							tile3.TileFrameY = 198;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile3.TileFrameX = 44;
 							tile3.TileFrameY = 220;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile3.TileFrameX = 44;
 							tile3.TileFrameY = 242;
 						}
 					}
-					else {
-						if (num4 == 0) {
+					else 
+					{
+						if (num4 == 0) 
+						{
 							tile3.TileFrameX = 66;
 							tile3.TileFrameY = 0;
 						}
-						if (num4 == 1) {
+						if (num4 == 1) 
+						{
 							tile3.TileFrameX = 66;
 							tile3.TileFrameY = 22;
 						}
-						if (num4 == 2) {
+						if (num4 == 2) 
+						{
 							tile3.TileFrameX = 66;
 							tile3.TileFrameY = 44;
 						}
 					}
 				}
-				if (num5 != 6 && num5 != 7) {
+				if (num5 != 6 && num5 != 7) 
+				{
 					continue;
 				}
 				Tile tile4 = Main.tile[checkedX + 1, j];
@@ -316,30 +357,38 @@ namespace TheConfectionRebirth.Tiles.Trees
 				tile4.TileType = settings.TreeTileType;
 				tile4.UseBlockColors(cache);
 				num4 = genRand.Next(3);
-				if (genRand.Next(3) < 2) {
-					if (num4 == 0) {
+				if (genRand.Next(3) < 2) 
+				{
+					if (num4 == 0) 
+					{
 						tile4.TileFrameX = 66;
 						tile4.TileFrameY = 198;
 					}
-					if (num4 == 1) {
+					if (num4 == 1) 
+					{
 						tile4.TileFrameX = 66;
 						tile4.TileFrameY = 220;
 					}
-					if (num4 == 2) {
+					if (num4 == 2) 
+					{
 						tile4.TileFrameX = 66;
 						tile4.TileFrameY = 242;
 					}
 				}
-				else {
-					if (num4 == 0) {
+				else 
+				{
+					if (num4 == 0) 
+					{
 						tile4.TileFrameX = 88;
 						tile4.TileFrameY = 66;
 					}
-					if (num4 == 1) {
+					if (num4 == 1) 
+					{
 						tile4.TileFrameX = 88;
 						tile4.TileFrameY = 88;
 					}
-					if (num4 == 2) {
+					if (num4 == 2) 
+					{
 						tile4.TileFrameX = 88;
 						tile4.TileFrameY = 110;
 					}
@@ -347,204 +396,256 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 			bool flag4 = false;
 			bool flag5 = false;
-			if (Main.tile[checkedX - 1, i].HasUnactuatedTile && !Main.tile[checkedX - 1, i].IsHalfBlock && Main.tile[checkedX - 1, i].Slope == 0 && IsTileTypeFitForTree(Main.tile[checkedX - 1, i].TileType)) {
+			if (Main.tile[checkedX - 1, i].HasUnactuatedTile && !Main.tile[checkedX - 1, i].IsHalfBlock && Main.tile[checkedX - 1, i].Slope == 0 && IsTileTypeFitForTree(Main.tile[checkedX - 1, i].TileType)) 
+			{
 				flag4 = true;
 			}
-			if (Main.tile[checkedX + 1, i].HasUnactuatedTile && !Main.tile[checkedX + 1, i].IsHalfBlock && Main.tile[checkedX + 1, i].Slope == 0 && IsTileTypeFitForTree(Main.tile[checkedX + 1, i].TileType)) {
+			if (Main.tile[checkedX + 1, i].HasUnactuatedTile && !Main.tile[checkedX + 1, i].IsHalfBlock && Main.tile[checkedX + 1, i].Slope == 0 && IsTileTypeFitForTree(Main.tile[checkedX + 1, i].TileType)) 
+			{
 				flag5 = true;
 			}
-			if (genRand.Next(3) == 0) {
+			if (genRand.Next(3) == 0) 
+			{
 				flag4 = false;
 			}
-			if (genRand.Next(3) == 0) {
+			if (genRand.Next(3) == 0) 
+			{
 				flag5 = false;
 			}
-			if (flag5) {
+			if (flag5) 
+			{
 				Tile HasTile1 = Main.tile[checkedX + 1, i - 1];
 				HasTile1.HasTile = true;
 				Main.tile[checkedX + 1, i - 1].TileType = settings.TreeTileType;
 				Main.tile[checkedX + 1, i - 1].UseBlockColors(cache);
 				num4 = genRand.Next(3);
-				if (num4 == 0) {
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX + 1, i - 1].TileFrameX = 22;
 					Main.tile[checkedX + 1, i - 1].TileFrameY = 132;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX + 1, i - 1].TileFrameX = 22;
 					Main.tile[checkedX + 1, i - 1].TileFrameY = 154;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX + 1, i - 1].TileFrameX = 22;
 					Main.tile[checkedX + 1, i - 1].TileFrameY = 176;
 				}
 			}
-			if (flag4) {
+			if (flag4) 
+			{
 				Tile HasTile2 = Main.tile[checkedX - 1, i - 1];
 				HasTile2.HasTile = true;
 				Main.tile[checkedX - 1, i - 1].TileType = settings.TreeTileType;
 				Main.tile[checkedX - 1, i - 1].UseBlockColors(cache);
 				num4 = genRand.Next(3);
-				if (num4 == 0) {
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX - 1, i - 1].TileFrameX = 44;
 					Main.tile[checkedX - 1, i - 1].TileFrameY = 132;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX - 1, i - 1].TileFrameX = 44;
 					Main.tile[checkedX - 1, i - 1].TileFrameY = 154;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX - 1, i - 1].TileFrameX = 44;
 					Main.tile[checkedX - 1, i - 1].TileFrameY = 176;
 				}
 			}
 			num4 = genRand.Next(3);
-			if (flag4 && flag5) {
-				if (num4 == 0) {
+			if (flag4 && flag5) 
+			{
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 88;
 					Main.tile[checkedX, i - 1].TileFrameY = 132;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 88;
 					Main.tile[checkedX, i - 1].TileFrameY = 154;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 88;
 					Main.tile[checkedX, i - 1].TileFrameY = 176;
 				}
 			}
-			else if (flag4) {
-				if (num4 == 0) {
+			else if (flag4)
+			{
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 0;
 					Main.tile[checkedX, i - 1].TileFrameY = 132;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 0;
 					Main.tile[checkedX, i - 1].TileFrameY = 154;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 0;
 					Main.tile[checkedX, i - 1].TileFrameY = 176;
 				}
 			}
-			else if (flag5) {
-				if (num4 == 0) {
+			else if (flag5) 
+			{
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 66;
 					Main.tile[checkedX, i - 1].TileFrameY = 132;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 66;
 					Main.tile[checkedX, i - 1].TileFrameY = 154;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX, i - 1].TileFrameX = 66;
 					Main.tile[checkedX, i - 1].TileFrameY = 176;
 				}
 			}
-			if (genRand.Next(13) != 0) {
+			if (genRand.Next(13) != 0) 
+			{
 				num4 = genRand.Next(3);
-				if (num4 == 0) {
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 22;
 					Main.tile[checkedX, i - num2].TileFrameY = 198;
 				}
-				if (num4 == 1) {
+				if (num4 == 1)
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 22;
 					Main.tile[checkedX, i - num2].TileFrameY = 220;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 22;
 					Main.tile[checkedX, i - num2].TileFrameY = 242;
 				}
 			}
-			else {
+			else 
+			{
 				num4 = genRand.Next(3);
-				if (num4 == 0) {
+				if (num4 == 0) 
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 0;
 					Main.tile[checkedX, i - num2].TileFrameY = 198;
 				}
-				if (num4 == 1) {
+				if (num4 == 1) 
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 0;
 					Main.tile[checkedX, i - num2].TileFrameY = 220;
 				}
-				if (num4 == 2) {
+				if (num4 == 2) 
+				{
 					Main.tile[checkedX, i - num2].TileFrameX = 0;
 					Main.tile[checkedX, i - num2].TileFrameY = 242;
 				}
 			}
 			RangeFrame(checkedX - 2, i - num2 - 1, checkedX + 2, i + 1);
-			if (Main.netMode == 2) {
+			if (Main.netMode == NetmodeID.Server) 
+			{
 				NetMessage.SendTileSquare(-1, checkedX - 1, i - num2, 3, num2);
 			}
 			return true;
 		}
 
-		/*public static bool IsTileTypeFitForTree(ushort type) {
+		/*public static bool IsTileTypeFitForTree(ushort type)
+		{
 			return type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<CreamGrassMowed>();
 		}*/
 
-		public Texture2D GetTreeTopTexture(int tileType, int treeTextureStyle, byte tileColor) {
+		public Texture2D GetTreeTopTexture(int tileType, int treeTextureStyle, byte tileColor) 
+		{
 			Texture2D texture2D = TryGetTreeTopAndRequestIfNotReady(ConfectionWorldGeneration.confectionTree, treeTextureStyle, tileColor);
-			if (texture2D == null) {
+			if (texture2D == null) 
+			{
 				texture2D = (Texture2D)ModContent.Request<Texture2D>(Texture + "_Tops"); //unsure if we need to add the variant code here or not
 			}
 			return texture2D;
 		}
 
-		public Texture2D GetTreeBranchTexture(int tileType, int treeTextureStyle, byte tileColor) {
+		public Texture2D GetTreeBranchTexture(int tileType, int treeTextureStyle, byte tileColor) 
+		{
 			Texture2D texture2D = TryGetTreeBranchAndRequestIfNotReady(ConfectionWorldGeneration.confectionTree, treeTextureStyle, tileColor);
-			if (texture2D == null) {
+			if (texture2D == null) 
+			{
 				texture2D = (Texture2D)ModContent.Request<Texture2D>(Texture + "_Branches");
 			}
 			return texture2D;
 		}
 
-		public class TreeTopRenderTargetHolder : ARenderTargetHolder {
+		public class TreeTopRenderTargetHolder : ARenderTargetHolder 
+		{
 			public TreeFoliageVariantKey Key;
 
-			public override void Prepare() {
+			public override void Prepare() 
+			{
 				Asset<Texture2D> asset = null;
-				if (Key.TextureIndex == 0) {
+				if (Key.TextureIndex == 0) 
+				{
 						asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_Tops");
 				}
-				else if (Key.TextureIndex == 1) {
+				else if (Key.TextureIndex == 1) 
+				{
 					asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_2_Tops");
 				}
-				else if (Key.TextureIndex == 2) {
+				else if (Key.TextureIndex == 2) 
+				{
 					asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_3_Tops");
 				}
-				if (asset == null) {
+				if (asset == null) 
+				{
 					asset = TextureAssets.TreeTop[0];
 				}
 				asset.Wait?.Invoke();
 				PrepareTextureIfNecessary(asset.Value);
 			}
 
-			public override void PrepareShader() {
+			public override void PrepareShader() 
+			{
 				PrepareShader(Key.PaintColor, TreeCream);
 			}
 		}
 
-		public class TreeBranchTargetHolder : ARenderTargetHolder {
+		public class TreeBranchTargetHolder : ARenderTargetHolder 
+		{
 			public TreeFoliageVariantKey Key;
 
-			public override void Prepare() {
+			public override void Prepare() 
+			{
 				Asset<Texture2D> asset = null;
-				if (Key.TextureIndex == 0) {
+				if (Key.TextureIndex == 0) 
+				{
 					asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_Branches");
 				}
-				else if (Key.TextureIndex == 1) {
+				else if (Key.TextureIndex == 1) 
+				{
 					asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_2_Branches");
 				}
-				else if (Key.TextureIndex == 2) {
+				else if (Key.TextureIndex == 2) 
+				{
 					asset = ModContent.Request<Texture2D>("TheConfectionRebirth/Tiles/Trees/CreamTree_3_Branches");
 				}
-				if (asset == null) {
+				if (asset == null) 
+				{
 					asset = TextureAssets.TreeBranch[0];
 				}
 				asset.Wait?.Invoke();
 				PrepareTextureIfNecessary(asset.Value);
 			}
 
-			public override void PrepareShader() {
+			public override void PrepareShader() 
+			{
 				PrepareShader(Key.PaintColor, TreeCream);
 			}
 		}
@@ -553,52 +654,63 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		private Dictionary<TreeFoliageVariantKey, TreeTopRenderTargetHolder> _treeTopRenders = new Dictionary<TreeFoliageVariantKey, TreeTopRenderTargetHolder>();
 
-		public void RequestTreeTop(ref TreeFoliageVariantKey lookupKey) {
-			List<ARenderTargetHolder> _requests = (List<ARenderTargetHolder>)typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilePaintSystem);
-			if (!_treeTopRenders.TryGetValue(lookupKey, out var value)) {
-				value = new TreeTopRenderTargetHolder {
+		public void RequestTreeTop(ref TreeFoliageVariantKey lookupKey) 
+		{
+			List<ARenderTargetHolder> _requests = Main.instance.TilePaintSystem.GetRequests();
+			if (!_treeTopRenders.TryGetValue(lookupKey, out var value)) 
+			{
+				value = new TreeTopRenderTargetHolder 
+				{
 					Key = lookupKey
 				};
 				_treeTopRenders.Add(lookupKey, value);
 			}
-			if (!value.IsReady) {
+			if (!value.IsReady) 
+			{
 				_requests.Add(value);
 			}
 		}
 
 		public void RequestTreeBranch(ref TreeFoliageVariantKey lookupKey) {
-			List<ARenderTargetHolder> _requests = (List<ARenderTargetHolder>)typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilePaintSystem);
-			if (!_treeBranchRenders.TryGetValue(lookupKey, out var value)) {
-				value = new TreeBranchTargetHolder {
+			List<ARenderTargetHolder> _requests = Main.instance.TilePaintSystem.GetRequests();
+			if (!_treeBranchRenders.TryGetValue(lookupKey, out var value)) 
+			{
+				value = new TreeBranchTargetHolder 
+				{
 					Key = lookupKey
 				};
 				_treeBranchRenders.Add(lookupKey, value);
 			}
-			if (!value.IsReady) {
+			if (!value.IsReady) 
+			{
 				_requests.Add(value);
 			}
 		}
 
-		public Texture2D TryGetTreeTopAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) {
-			TreeFoliageVariantKey treeFoliageVariantKey = default(TreeFoliageVariantKey);
+		public Texture2D TryGetTreeTopAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) 
+		{
+			TreeFoliageVariantKey treeFoliageVariantKey = default;
 			treeFoliageVariantKey.TextureStyle = treeTopStyle;
 			treeFoliageVariantKey.PaintColor = paintColor;
 			treeFoliageVariantKey.TextureIndex = confectionTreeVariation;
 			TreeFoliageVariantKey lookupKey = treeFoliageVariantKey;
-			if (_treeTopRenders.TryGetValue(lookupKey, out var value) && value.IsReady) {
+			if (_treeTopRenders.TryGetValue(lookupKey, out var value) && value.IsReady) 
+			{
 				return (Texture2D)(object)value.Target;
 			}
 			RequestTreeTop(ref lookupKey);
 			return null;
 		}
 
-		public Texture2D TryGetTreeBranchAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) {
-			TreeFoliageVariantKey treeFoliageVariantKey = default(TreeFoliageVariantKey);
+		public Texture2D TryGetTreeBranchAndRequestIfNotReady(int confectionTreeVariation, int treeTopStyle, int paintColor) 
+		{
+			TreeFoliageVariantKey treeFoliageVariantKey = default;
 			treeFoliageVariantKey.TextureStyle = treeTopStyle;
 			treeFoliageVariantKey.PaintColor = paintColor;
 			treeFoliageVariantKey.TextureIndex = confectionTreeVariation; //We use the tiletype as the index instead of the actual tree index since we can't insert our own index
 			TreeFoliageVariantKey lookupKey = treeFoliageVariantKey;
-			if (_treeBranchRenders.TryGetValue(lookupKey, out var value) && value.IsReady) {
+			if (_treeBranchRenders.TryGetValue(lookupKey, out var value) && value.IsReady) 
+			{
 				return (Texture2D)(object)value.Target;
 			}
 			RequestTreeBranch(ref lookupKey);
@@ -609,13 +721,17 @@ namespace TheConfectionRebirth.Tiles.Trees
 		{
 			width = 20;
 			height = 20;
-			if (ConfectionWorldGeneration.confectionTree > 0) {
-				if (tileFrameX < 176) {
+			if (ConfectionWorldGeneration.confectionTree > 0) 
+			{
+				if (tileFrameX < 176) 
+				{
 					tileFrameX = (short)(tileFrameX + 176);
 				}
 			}
-			else {
-				if (tileFrameX >= 176) {
+			else 
+			{
+				if (tileFrameX >= 176) 
+				{
 					tileFrameX = (short)(tileFrameX - 176);
 				}
 			}
@@ -669,11 +785,13 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 		}
 
-		public override void NearbyEffects(int i, int j, bool closer) {
+		public override void NearbyEffects(int i, int j, bool closer) 
+		{
 			GetTreeBottom(i, j, out var x, out var y);
 			Tile tilebelow = Main.tile[x, y + 1];
 			Tile tilecurrent = Main.tile[x, y];
-			if (tilebelow.TileType != ModContent.TileType<CreamGrass>() && tilecurrent.TileType != ModContent.TileType<CreamGrass>() && tilebelow.TileType != ModContent.TileType<CreamGrassMowed>() && tilecurrent.TileType != ModContent.TileType<CreamGrassMowed>()) {
+			if (tilebelow.TileType != ModContent.TileType<CreamGrass>() && tilecurrent.TileType != ModContent.TileType<CreamGrass>() && tilebelow.TileType != ModContent.TileType<CreamGrassMowed>() && tilecurrent.TileType != ModContent.TileType<CreamGrassMowed>()) 
+			{
 				Main.tile[i, j].TileType = TileID.Trees;
 			}
 		}
@@ -689,11 +807,10 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		public static void ShakeTree(int i, int j)
 		{
-			FieldInfo numTreeShakesReflect = typeof(WorldGen).GetField("numTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			int numTreeShakes = (int)numTreeShakesReflect.GetValue(null);
-			int maxTreeShakes = (int)typeof(WorldGen).GetField("maxTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
-			int[] treeShakeX = (int[])typeof(WorldGen).GetField("treeShakeX", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
-			int[] treeShakeY = (int[])typeof(WorldGen).GetField("treeShakeY", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
+			int numTreeShakes = ConfectionReflectionUtilities.GetNumTreeShakes();
+			int maxTreeShakes = ConfectionReflectionUtilities.GetMaxTreeShakes();
+			int[] treeShakeX = ConfectionReflectionUtilities.GetTreeShakeX();
+			int[] treeShakeY = ConfectionReflectionUtilities.GetTreeShakeY();
 			if (numTreeShakes == maxTreeShakes)
 			{
 				return;
@@ -708,7 +825,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 			treeShakeX[numTreeShakes] = x;
 			treeShakeY[numTreeShakes] = y;
-			numTreeShakesReflect.SetValue(null, ++numTreeShakes);
+			ConfectionReflectionUtilities.SetNumTreeShakes(++numTreeShakes);
 			y--;
 			while (y > 10 && Main.tile[x, y].HasTile && TileID.Sets.IsShakeable[Main.tile[x, y].TileType])
 			{
@@ -719,60 +836,77 @@ namespace TheConfectionRebirth.Tiles.Trees
 			{
 				return;
 			}
-			if (Main.getGoodWorld && genRand.NextBool(17)) {
+			if (Main.getGoodWorld && genRand.NextBool(17)) 
+			{
 				Projectile.NewProjectile(new EntitySource_ShakeTree(x, y), x * 16, y * 16, (float)Main.rand.Next(-100, 101) * 0.002f, 0f, ProjectileID.Bomb, 0, 0f, Main.myPlayer, 16f, 16f);
 			}
-			else if (genRand.NextBool(7)) {
-				Item.NewItem(new EntitySource_ShakeTree(x, y), x * 16, y * 16, 16, 16, ItemID.Acorn, genRand.Next(1, 3));
+			else if (genRand.NextBool(7)) 
+			{
+				Item.NewItem(new EntitySource_ShakeTree(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ItemID.Acorn, genRand.Next(1, 3));
 			}
-			else if (genRand.NextBool(35) && Main.halloween) {
-				Item.NewItem(new EntitySource_ShakeTree(x, y), x * 16, y * 16, 16, 16, ItemID.RottenEgg, genRand.Next(1, 3));
+			else if (genRand.NextBool(35) && Main.halloween) 
+			{
+				Item.NewItem(new EntitySource_ShakeTree(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ItemID.RottenEgg, genRand.Next(1, 3));
 			}
-			else if (genRand.NextBool(12)) {
-				Item.NewItem(GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, ModContent.ItemType<Items.Placeable.CreamWood>(), genRand.Next(1, 4));
+			else if (genRand.NextBool(12)) 
+			{
+				Item.NewItem(GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ModContent.ItemType<Items.Placeable.CreamWood>(), genRand.Next(1, 4));
 			}
-			else if (genRand.NextBool(20)) {
+			else if (genRand.NextBool(20)) 
+			{
 				int type = ItemID.CopperCoin;
 				int num2 = genRand.Next(50, 100);
-				if (genRand.NextBool(30)) {
+				if (genRand.NextBool(30)) 
+				{
 					type = ItemID.GoldCoin;
 					num2 = 1;
-					if (genRand.NextBool(5)) {
+					if (genRand.NextBool(5)) 
+					{
 						num2++;
 					}
-					if (genRand.NextBool(10)) {
+					if (genRand.NextBool(10)) 
+					{
 						num2++;
 					}
 				}
-				else if (genRand.NextBool(10)) {
+				else if (genRand.NextBool(10)) 
+				{
 					type = ItemID.SilverCoin;
 					num2 = genRand.Next(1, 21);
-					if (genRand.NextBool(3)) {
+					if (genRand.NextBool(3)) 
+					{
 						num2 += genRand.Next(1, 21);
 					}
-					if (genRand.NextBool(4)) {
+					if (genRand.NextBool(4)) 
+					{
 						num2 += genRand.Next(1, 21);
 					}
 				}
-				Item.NewItem(GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, type, num2);
+				Item.NewItem(GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), type, num2);
 			}
-			else if (genRand.NextBool(15)) {
+			else if (genRand.NextBool(15))
+			{
 				int type2 = Main.rand.NextFromList(new short[4] { (short)ModContent.NPCType<NPCs.Pip>(), (short)ModContent.NPCType<NPCs.Birdnana>(), NPCID.Squirrel, NPCID.SquirrelRed });
-				if (Player.GetClosestRollLuck(x, y, NPC.goldCritterChance) == 0f) {
+				if (Player.GetClosestRollLuck(x, y, NPC.goldCritterChance) == 0f) 
+				{
 					type2 = ((!genRand.NextBool(2)) ? NPCID.SquirrelGold : NPCID.GoldBird);
 				}
 				NPC.NewNPC(new EntitySource_ShakeTree(x, y), x * 16, y * 16, type2);
 			}
-			else if (genRand.NextBool(50)&& !Main.dayTime) {
+			else if (genRand.NextBool(50)&& !Main.dayTime) 
+			{
 				int type3 = Main.rand.NextFromList(new short[3] { NPCID.FairyCritterPink, NPCID.FairyCritterGreen, NPCID.FairyCritterBlue });
-				if (Main.tenthAnniversaryWorld && !Main.rand.NextBool(4)) {
+				if (Main.tenthAnniversaryWorld && !Main.rand.NextBool(4)) 
+				{
 					type3 = NPCID.FairyCritterPink;
 				}
 				NPC.NewNPC(new EntitySource_ShakeTree(x, y), x * 16, y * 16, type3);
 			}
-			else if (genRand.NextBool(50)) {
+			else if (genRand.NextBool(50)) 
+			{
 				Point point;
-				for (int l = 0; l < 5; l++) {
+				for (int l = 0; l < 5; l++) 
+				{
 					point = new(x + Main.rand.Next(-2, 2), y - 1 + Main.rand.Next(-2, 2));
 					int type4 = ((Player.GetClosestRollLuck(x, y, NPC.goldCritterChance) != 0f) ? Main.rand.NextFromList(new short[2] { (short)ModContent.NPCType<NPCs.Pip>(), (short)ModContent.NPCType<NPCs.Birdnana>() }) : NPCID.GoldBird);
 					NPC obj3 = Main.npc[NPC.NewNPC(new EntitySource_ShakeTree(x, y), point.X * 16, point.Y * 16, type4)];
@@ -783,7 +917,8 @@ namespace TheConfectionRebirth.Tiles.Trees
 			/*else if (genRand.NextBool(20)&& !IsPalmOasisTree(x)) { //Type == CreamPalmTree
 				NPC.NewNPC(new EntitySource_ShakeTree(x, y), x * 16, y * 16, NPCID.Seagull2);
 			}*/
-			else if (genRand.NextBool(20) && !Main.raining && !NPC.TooWindyForButterflies && Main.dayTime) {
+			else if (genRand.NextBool(20) && !Main.raining && !NPC.TooWindyForButterflies && Main.dayTime) 
+			{
 				int type5 = ModContent.NPCType<NPCs.GrumbleBee>();
 				if (Player.GetClosestRollLuck(x, y, NPC.goldCritterChance) == 0f) {
 					type5 = NPCID.GoldButterfly ;
@@ -794,9 +929,10 @@ namespace TheConfectionRebirth.Tiles.Trees
 				int secondaryItemStack = ((!genRand.NextBool(2)) ? 4287 : 4283);
 				Item.NewItem(GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, secondaryItemStack);
 			}*/
-			else if (genRand.NextBool(12)) {
+			else if (genRand.NextBool(12)) 
+			{
 				int secondaryItemStack = ((!genRand.NextBool(2)) ? ModContent.ItemType<Cherimoya>() : ModContent.ItemType<CocoaBeans>());
-				Item.NewItem(GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, secondaryItemStack);
+				Item.NewItem(GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), secondaryItemStack);
 			}
 			if (Main.netMode == NetmodeID.Server)
 			{
@@ -810,9 +946,9 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		public static void EmitCreamLeaves(int tilePosX, int tilePosY, int grassPosX, int grassPosY)
 		{
-			bool _isActiveAndNotPaused = (bool)typeof(TileDrawing).GetField("_isActiveAndNotPaused", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
-			int _leafFrequency = (int)typeof(TileDrawing).GetField("_leafFrequency", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
-			UnifiedRandom _rand = (UnifiedRandom)typeof(TileDrawing).GetField("_rand", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
+			bool _isActiveAndNotPaused = Main.instance.TilesRenderer.GetIsActiveAndNotPaused();
+			int _leafFrequency = Main.instance.TilesRenderer.GetLeafFrequency();
+			UnifiedRandom _rand = Main.instance.TilesRenderer.GetRand();
 			if (!_isActiveAndNotPaused)
 			{
 				return;
@@ -932,7 +1068,8 @@ namespace TheConfectionRebirth.Tiles.Trees
 			return true;
 		}
 
-		private static void CreamTreeTextureFrame(int i, ref int treeFrame, out int topTextureFrameWidth, out int topTextureFrameHeight) {
+		private static void CreamTreeTextureFrame(int i, ref int treeFrame, out int topTextureFrameWidth, out int topTextureFrameHeight) 
+		{
 			int variant = ConfectionWorldGeneration.confectionTree;
 			if (variant == 0) {
 				topTextureFrameWidth = 80;
@@ -956,18 +1093,15 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		private void DrawTrees(int k, int l, SpriteBatch spriteBatch)
 		{
-			double _treeWindCounter = (double)typeof(TileDrawing).GetField("_treeWindCounter", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
+			double _treeWindCounter = Main.instance.TilesRenderer._treeWindCounter;
 			Vector2 unscaledPosition = Main.Camera.UnscaledPosition;
 			Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-			if (Main.drawToScreen) {
-				zero = Vector2.Zero;
-			}
 			float num15 = 0.08f;
 			float num16 = 0.06f;
 			int x = k;
 			int y = l;
 			Tile tile = Main.tile[x, y];
-			if (tile == null || !tile.HasTile)
+			if (!tile.HasTile)
 			{
 				return;
 			}

@@ -29,9 +29,11 @@ namespace TheConfectionRebirth.Tiles
 
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) 
 		{
-			if (Main.tile[i, j].TileFrameX < 270) {
-				if (Main.tile[i, j].TileFrameX % 54 == 0 && Main.tile[i, j].TileFrameY == 0) {
-					Main.instance.TilesRenderer.AddSpecialPoint(i, j, 4);
+			if (Main.tile[i, j].TileFrameX < 270) 
+			{
+				if (Main.tile[i, j].TileFrameX % 54 == 0 && Main.tile[i, j].TileFrameY == 0) 
+				{
+					Main.instance.TilesRenderer.AddSpecialPoint(i, j, Terraria.GameContent.Drawing.TileDrawing.TileCounterType.Vine);
 				}
 				return false;
 			}

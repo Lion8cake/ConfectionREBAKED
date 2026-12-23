@@ -1,26 +1,22 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using System.Threading;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
-using Terraria.GameContent.Liquid;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Items;
 using static Terraria.GameContent.TilePaintSystemV2;
 
-namespace TheConfectionRebirth.Tiles.Trees {
-	public class CreamPalmTree : ModTile {
+namespace TheConfectionRebirth.Tiles.Trees
+{
+	public class CreamPalmTree : ModTile 
+	{
 		private static TreePaintingSettings PalmTreeCream = new TreePaintingSettings
 		{
 			UseSpecialGroups = true,
@@ -125,7 +121,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 
 		public void RequestTreeTop(ref TreeFoliageVariantKey lookupKey)
 		{
-			List<ARenderTargetHolder> _requests = (List<ARenderTargetHolder>)typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilePaintSystem);
+			List<ARenderTargetHolder> _requests = Main.instance.TilePaintSystem.GetRequests();
 			if (!_treeTopRenders.TryGetValue(lookupKey, out var value))
 			{
 				value = new TreeTopRenderTargetHolder
@@ -223,8 +219,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 		{
-			ThreadLocal<TileDrawInfo> _currentTileDrawInfo = (ThreadLocal<TileDrawInfo>)typeof(TileDrawing).GetField("_currentTileDrawInfo", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
-			DrawSingleTile(_currentTileDrawInfo.Value, Main.Camera.UnscaledPosition, new Vector2(Main.offScreenRange, Main.offScreenRange), i, j);
+			DrawSingleTile(Main.instance.TilesRenderer.GetCurrentTileDrawInfo().Value, Main.Camera.UnscaledPosition, new Vector2(Main.offScreenRange, Main.offScreenRange), i, j);
 			return false;
 		}
 
@@ -265,12 +260,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			}
 			vector.X += drawData.tileCache.TileFrameY;
 
-			DrawBasicTile(screenPosition, screenOffset, tileX, tileY, drawData, rectangle, vector);
-		}
-
-		private void DrawBasicTile(Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY, TileDrawInfo drawData, Rectangle normalTileRect, Vector2 normalTilePosition)
-		{
-			typeof(TileDrawing).GetMethod("DrawBasicTile", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(Main.instance.TilesRenderer, new object[] { screenPosition, screenOffset, tileX, tileY, drawData, normalTileRect, normalTilePosition });
+			Main.instance.TilesRenderer.DrawBasicTile(screenPosition, screenOffset, tileX, tileY, drawData, rectangle, vector);
 		}
 
 		private static Color GetFinalLight(Tile tileCache, ushort typeCache, Color tileLight, Color tint)
@@ -299,18 +289,13 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			}
 			if (tileCache.IsActuated)
 			{
-				tileLight = ConfectionWorldGeneration.ActColor(tileLight, tileCache);
+				tileLight = tileCache.actColor(tileLight);
 			}
-			else if (ShouldTileShine(typeCache, tileCache.TileFrameX))
+			else if (Main.instance.TilesRenderer.ShouldTileShine(typeCache, tileCache.TileFrameX))
 			{
 				tileLight = Main.shine(tileLight, typeCache);
 			}
 			return tileLight;
-		}
-
-		private static bool ShouldTileShine(ushort type, short frameX)
-		{
-			return (bool)typeof(TileDrawing).GetMethod("ShouldTileShine", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(Main.instance.TilesRenderer, new object[] { type, frameX });
 		}
 		#endregion
 
@@ -364,11 +349,10 @@ namespace TheConfectionRebirth.Tiles.Trees {
 
 		private void ShakeTree(int i, int j)
 		{
-			FieldInfo numTreeShakesReflect = typeof(WorldGen).GetField("numTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			int numTreeShakes = (int)numTreeShakesReflect.GetValue(null);
-			int maxTreeShakes = (int)typeof(WorldGen).GetField("maxTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
-			int[] treeShakeX = (int[])typeof(WorldGen).GetField("treeShakeX", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
-			int[] treeShakeY = (int[])typeof(WorldGen).GetField("treeShakeY", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(null);
+			int numTreeShakes = ConfectionReflectionUtilities.GetNumTreeShakes();
+			int maxTreeShakes = ConfectionReflectionUtilities.GetMaxTreeShakes();
+			int[] treeShakeX = ConfectionReflectionUtilities.GetTreeShakeX();
+			int[] treeShakeY = ConfectionReflectionUtilities.GetTreeShakeY();
 			if (numTreeShakes == maxTreeShakes)
 			{
 				return;
@@ -383,7 +367,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			}
 			treeShakeX[numTreeShakes] = x;
 			treeShakeY[numTreeShakes] = y;
-			numTreeShakesReflect.SetValue(null, ++numTreeShakes);
+			ConfectionReflectionUtilities.SetNumTreeShakes(++numTreeShakes);
 			y--;
 			while (y > 10 && Main.tile[x, y].HasTile && TileID.Sets.IsShakeable[Main.tile[x, y].TileType])
 			{
@@ -400,15 +384,15 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			}
 			else if (WorldGen.genRand.NextBool(7))
 			{
-				Item.NewItem(new EntitySource_ShakeTree(x, y), x * 16, y * 16, 16, 16, ItemID.Acorn, WorldGen.genRand.Next(1, 3));
+				Item.NewItem(new EntitySource_ShakeTree(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ItemID.Acorn, WorldGen.genRand.Next(1, 3));
 			}
 			else if (WorldGen.genRand.NextBool(35) && Main.halloween)
 			{
-				Item.NewItem(new EntitySource_ShakeTree(x, y), x * 16, y * 16, 16, 16, ItemID.RottenEgg, WorldGen.genRand.Next(1, 3));
+				Item.NewItem(new EntitySource_ShakeTree(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ItemID.RottenEgg, WorldGen.genRand.Next(1, 3));
 			}
 			else if (WorldGen.genRand.NextBool(12))
 			{
-				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, ModContent.ItemType<Items.Placeable.CreamWood>(), WorldGen.genRand.Next(1, 4));
+				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), ModContent.ItemType<Items.Placeable.CreamWood>(), WorldGen.genRand.Next(1, 4));
 			}
 			else if (WorldGen.genRand.NextBool(20))
 			{
@@ -440,7 +424,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 						num2 += WorldGen.genRand.Next(1, 21);
 					}
 				}
-				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, type, num2);
+				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), type, num2);
 			}
 			else if (WorldGen.genRand.NextBool(15))
 			{
@@ -488,12 +472,12 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			else if (WorldGen.genRand.NextBool(12) && !WorldGen.IsPalmOasisTree(x))
 			{
 				int secondaryItemStack = ((!WorldGen.genRand.NextBool(2)) ? ItemID.Coconut : ItemID.Banana);
-				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, secondaryItemStack);
+				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), secondaryItemStack);
 			}
 			else if (WorldGen.genRand.NextBool(12))
 			{
 				int secondaryItemStack = ((!WorldGen.genRand.NextBool(2)) ? ModContent.ItemType<Cherimoya>() : ModContent.ItemType<CocoaBeans>());
-				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), x * 16, y * 16, 16, 16, secondaryItemStack);
+				Item.NewItem(WorldGen.GetItemSource_FromTreeShake(x, y), new Vector2((x * 16) + 16 / 2, (y * 16) + 16 / 2), secondaryItemStack);
 			}
 			if (Main.netMode == NetmodeID.Server)
 			{
@@ -520,15 +504,9 @@ namespace TheConfectionRebirth.Tiles.Trees {
 
 		private void DrawPalmTrees(int k, int l, SpriteBatch spriteBatch)
 		{
-			double _treeWindCounter = (double)typeof(TileDrawing).GetField("_treeWindCounter", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(Main.instance.TilesRenderer);
 			Vector2 unscaledPosition = Main.Camera.UnscaledPosition;
 			Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-			if (Main.drawToScreen)
-			{
-				zero = Vector2.Zero;
-			}
 			float num15 = 0.08f;
-			float num16 = 0.06f;
 			int x = k;
 			int y = l;
 			Tile tile = Main.tile[x, y];
@@ -575,7 +553,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 			float num14 = 0f;
 			if (!flag)
 			{
-				num14 = Main.instance.TilesRenderer.GetWindCycle(x, y, _treeWindCounter);
+				num14 = Main.instance.TilesRenderer.GetWindCycle(x, y, Main.instance.TilesRenderer._treeWindCounter);
 			}
 			position3.X += num14 * 2f;
 			position3.Y += Math.Abs(num14) * 2f;
@@ -621,7 +599,7 @@ namespace TheConfectionRebirth.Tiles.Trees {
 				return null;
 			}
             Tile tile = Main.tile[x, y];
-			if (tile == null || !tile.HasUnactuatedTile)
+			if (!tile.HasUnactuatedTile)
 			{
 				return null;
 			}

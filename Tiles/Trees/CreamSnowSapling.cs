@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -52,7 +51,7 @@ namespace TheConfectionRebirth.Tiles.Trees
             AdjTiles = new int[] { TileID.Saplings };
         }
 
-		public override void RandomUpdate(int i, int j)
+		public override void RandomUpdate(int i, int j, bool underground)
 		{
 			if (!WorldGen.genRand.NextBool(20))
 			{
@@ -65,19 +64,13 @@ namespace TheConfectionRebirth.Tiles.Trees
 			tile = Main.tile[i, j];
 			if (tile.HasUnactuatedTile)
 			{
-				if (j > Main.rockLayer)
+				if (underground)
 				{
-					if (WorldGen.genRand.NextBool(5))
-					{
-						AttemptToGrowCreamSnowTreeFromSapling(i, j);
-					}
+					AttemptToGrowCreamSnowTreeFromSapling(i, j);
 				}
 				else
 				{
-					if (WorldGen.genRand.NextBool(20))
-					{
-						AttemptToGrowCreamSnowTreeFromSapling(i, j);
-					}
+					AttemptToGrowCreamSnowTreeFromSapling(i, j);
 				}
 			}
 			growSucess = false;
@@ -145,11 +138,11 @@ namespace TheConfectionRebirth.Tiles.Trees
 			}
 			if (treeHeight > 0)
 			{
-				if (Main.netMode == 2)
+				if (Main.netMode == NetmodeID.Server)
 				{
 					NetMessage.SendData(MessageID.SpecialFX, -1, -1, null, 1, x, y, treeHeight, ModContent.GoreType<CreamTreeLeaf>());
 				}
-				if (Main.netMode == 0)
+				if (Main.netMode == NetmodeID.SinglePlayer)
 				{
 					WorldGen.TreeGrowFX(x, y, treeHeight, ModContent.GoreType<CreamTreeLeaf>());
 				}
