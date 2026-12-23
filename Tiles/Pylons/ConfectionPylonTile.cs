@@ -23,7 +23,8 @@ namespace TheConfectionRebirth.Tiles.Pylons
 		public Asset<Texture2D> crystalHighlightTexture;
 		public Asset<Texture2D> mapIcon;
 
-		public override void Load() {
+		public override void Load() 
+		{
 			crystalTexture = ModContent.Request<Texture2D>(Texture + "_Crystal");
 			crystalHighlightTexture = ModContent.Request<Texture2D>(Texture + "_CrystalHighlight");
 			mapIcon = ModContent.Request<Texture2D>(Texture + "_MapIcon");
@@ -43,8 +44,9 @@ namespace TheConfectionRebirth.Tiles.Pylons
 
 			TileObjectData.addTile(Type);
 
-			TileID.Sets.InteractibleByNPCs[Type] = true;
+			TileID.Sets.InteractableByNPCs[Type] = true;
 			TileID.Sets.PreventsSandfall[Type] = true;
+			TileID.Sets.AvoidedByMeteorLanding[Type] = true;
 
 			AddToArray(ref TileID.Sets.CountsAsPylon);
 
@@ -52,26 +54,38 @@ namespace TheConfectionRebirth.Tiles.Pylons
 			AddMapEntry(new Color(217, 53, 122), name);
 		}
 
-		public override NPCShop.Entry GetNPCShopEntry() {
-			return new NPCShop.Entry(ModContent.ItemType<ConfectionPylon>(), new Condition("Mods.TheConfectionRebirth.Conditions.InConfection", () => Main.LocalPlayer.InModBiome<ConfectionBiome>()), Condition.HappyEnoughToSellPylons, Condition.AnotherTownNPCNearby);
+		public override NPCShop.Entry GetNPCShopEntry() 
+		{
+			NPCShop.Entry shopEntry = base.GetNPCShopEntry();
+
+			shopEntry.AddCondition(new Condition("Mods.TheConfectionRebirth.Conditions.InConfection", () => Main.LocalPlayer.InModBiome<ConfectionBiome>()));
+
+			return shopEntry;
+			//	return new NPCShop.Entry(ModContent.ItemType<ConfectionPylon>(), new Condition("Mods.TheConfectionRebirth.Conditions.InConfection", () => Main.LocalPlayer.InModBiome<ConfectionBiome>()), Condition.HappyEnoughToSellPylons, Condition.AnotherTownNPCNearby);
 		}
 
 
-		public override void MouseOver(int i, int j) {
+		public override void MouseOver(int i, int j) 
+		{
 			Main.LocalPlayer.cursorItemIconEnabled = true;
 			Main.LocalPlayer.cursorItemIconID = ModContent.ItemType<ConfectionPylon>();
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY) {
+		public override void KillMultiTile(int i, int j, int frameX, int frameY) 
+		{
 			ModContent.GetInstance<SimplePylonTileEntity>().Kill(i, j);
 		}
 
-		public override bool ValidTeleportCheck_NPCCount(TeleportPylonInfo pylonInfo, int defaultNecessaryNPCCount) {
-			return TeleportPylonsSystem.DoesPositionHaveEnoughNPCs(defaultNecessaryNPCCount, pylonInfo.PositionInTiles);
+		public override bool ValidTeleportCheck_BiomeRequirements(TeleportPylonInfo pylonInfo, SceneMetrics sceneData) 
+		{
+			return ModContent.GetInstance<ConfectionBiomeTileCount>().confectionBlockCount >= 125;
 		}
 
-		public override bool ValidTeleportCheck_BiomeRequirements(TeleportPylonInfo pylonInfo, SceneMetrics sceneData) {
-			return ModContent.GetInstance<ConfectionBiomeTileCount>().confectionBlockCount >= 125;
+		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
+		{
+			r = 0f;
+			g = 0f;
+			b = 0f;
 		}
 
 		public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
@@ -79,9 +93,10 @@ namespace TheConfectionRebirth.Tiles.Pylons
 			DefaultDrawPylonCrystal(spriteBatch, i, j, crystalTexture, crystalHighlightTexture, new Vector2(0f, -12f), Color.White * 0.1f, Color.White, 1, CrystalVerticalFrameCount);
 		}
 
-		public override void DrawMapIcon(ref MapOverlayDrawContext context, ref string mouseOverText, TeleportPylonInfo pylonInfo, bool isNearPylon, Color drawColor, float deselectedScale, float selectedScale) {
-			bool mouseOver = DefaultDrawMapIcon(ref context, mapIcon, pylonInfo.PositionInTiles.ToVector2() + new Vector2(1.5f, 2f), drawColor, deselectedScale, selectedScale);
-			DefaultMapClickHandle(mouseOver, pylonInfo, "Confection Pylon", ref mouseOverText);
+		public override void DrawMapIcon(ref MapOverlayDrawContext context, ref string mouseOverText, TeleportPylonInfo pylonInfo, bool isNearPylon, Color drawColor, float deselectedScale, float selectedScale) 
+		{
+			bool mouseOver = DefaultDrawMapIcon(ref context, mapIcon, pylonInfo.PositionInTiles.ToVector2() + new Vector2(1.5f, 2f), drawColor, deselectedScale, selectedScale, out bool onScreen);
+			DefaultMapClickHandle(mouseOver, onScreen, pylonInfo, ModContent.GetInstance<ConfectionPylon>().DisplayName.Key, ref mouseOverText);
 		}
 	}
 }
