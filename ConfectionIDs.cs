@@ -10,9 +10,9 @@ namespace TheConfectionRebirth {
 			public static List<int> ConfectCountCollection = new List<int> {
 				ModContent.TileType<Creamstone>(),
 				ModContent.TileType<CreamGrass>(),
-				ModContent.TileType<CreamGrassMowed>(),
+				ModContent.TileType<GolfGrassConfected>(),
 				ModContent.TileType<Creamsand>(),
-				ModContent.TileType<BlueIce>(),
+				ModContent.TileType<OrangeIce>(),
 				ModContent.TileType<Creamsandstone>(),
 				ModContent.TileType<HardenedCreamsand>(),
 				ModContent.TileType<CookieBlock>(),

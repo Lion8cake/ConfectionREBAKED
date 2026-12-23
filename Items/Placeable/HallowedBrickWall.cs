@@ -4,7 +4,8 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
-    public class HallowedBrickWall : ModItem
+	[LegacyName("HallowedBrickWall")]
+	public class AncientHallowedBrickWall : ModItem
     {
         public override void SetStaticDefaults()
         {
@@ -13,7 +14,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.HallowedBrickWall>());
+			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.AncientHallowedBrickWall>());
 		}
     }
 }

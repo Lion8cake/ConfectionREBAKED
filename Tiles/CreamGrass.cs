@@ -171,7 +171,7 @@ namespace TheConfectionRebirth.Tiles
 					}
 				}
 				bool flag7 = false;
-				if (num2 == ModContent.TileType<CreamGrassMowed>()) 
+				if (num2 == ModContent.TileType<GolfGrassConfected>()) 
 				{
 					num2 = ModContent.TileType<CreamGrass>();
 				}
@@ -187,7 +187,7 @@ namespace TheConfectionRebirth.Tiles
 						}
 						int type2 = Main.tile[num11, num13].TileType;
 						TileColorCache color3 = Main.tile[i, j].BlockColorAndCoating();
-						if (type2 == 0 || ((num2 == ModContent.TileType<CreamGrass>() || num2 == ModContent.TileType<CreamGrassMowed>()) && (type2 == 2 || type2 == 477 || type2 == 23 || type2 == 199))) 
+						if (type2 == 0 || ((num2 == ModContent.TileType<CreamGrass>() || num2 == ModContent.TileType<GolfGrassConfected>()) && (type2 == 2 || type2 == 477 || type2 == 23 || type2 == 199))) 
 						{
 							WorldGen.SpreadGrass(num11, num13, 0, grass, repeat: false, color3);
 							if (Main.tile[num11, num13 - 1].TileType == 27) 
@@ -196,19 +196,19 @@ namespace TheConfectionRebirth.Tiles
 								{
 									WorldGen.SpreadGrass(num11, num13, 2, grass, repeat: false, color3);
 								}
-								if (num2 == ModContent.TileType<CreamGrassMowed>()) 
+								if (num2 == ModContent.TileType<GolfGrassConfected>()) 
 								{
 									WorldGen.SpreadGrass(num11, num13, 477, grass, repeat: false, color3);
 								}
 								if (num2 == ModContent.TileType<CreamGrass>()) 
 								{
-									WorldGen.SpreadGrass(num11, num13, 477, ModContent.TileType<CreamGrassMowed>(), repeat: false, color3);
+									WorldGen.SpreadGrass(num11, num13, 477, ModContent.TileType<GolfGrassConfected>(), repeat: false, color3);
 								}
-								if ((num2 == ModContent.TileType<CreamGrassMowed>() || num2 == ModContent.TileType<CreamGrass>()) && WorldGen.AllowedToSpreadInfections) 
+								if ((num2 == ModContent.TileType<GolfGrassConfected>() || num2 == ModContent.TileType<CreamGrass>()) && WorldGen.AllowedToSpreadInfections) 
 								{
 									WorldGen.SpreadGrass(num11, num13, 23, ModContent.TileType<CreamGrass>(), repeat: false, color3);
 								}
-								if ((num2 == ModContent.TileType<CreamGrassMowed>() || num2 == ModContent.TileType<CreamGrass>()) && WorldGen.AllowedToSpreadInfections) 
+								if ((num2 == ModContent.TileType<GolfGrassConfected>() || num2 == ModContent.TileType<CreamGrass>()) && WorldGen.AllowedToSpreadInfections) 
 								{
 									WorldGen.SpreadGrass(num11, num13, 199, ModContent.TileType<CreamGrass>(), repeat: false, color3);
 								}

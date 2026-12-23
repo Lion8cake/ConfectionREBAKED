@@ -6,7 +6,8 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class BlueIceWallArtificial : ModWall
+	[LegacyName("BlueIceWallArtificial")]
+	public class OrangeIceWallSafe : ModWall
     {
         public override void SetStaticDefaults()
         {

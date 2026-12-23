@@ -32,7 +32,7 @@ namespace TheConfectionRebirth.ModSupport.Altlib
 			AddTileConversion(ModContent.TileType<Creamsand>(), TileID.Sand);
 			AddTileConversion(ModContent.TileType<HardenedCreamsand>(), TileID.Sandstone);
 			AddTileConversion(ModContent.TileType<Creamsandstone>(), TileID.HardenedSand);
-			AddTileConversion(ModContent.TileType<BlueIce>(), TileID.IceBlock);
+			AddTileConversion(ModContent.TileType<OrangeIce>(), TileID.IceBlock);
 			
 			if (ModContent.GetInstance<ConfectionServerConfig>().CookieSpread != "No Spread")
 			{
@@ -128,7 +128,7 @@ namespace TheConfectionRebirth.ModSupport.Altlib
 				AddWallConversions<PinkFairyFlossWall>(
 					WallID.Cloud
 				);
-				AddWallConversions<BlueIceWall>(
+				AddWallConversions<OrangeIceWall>(
 					WallID.IceUnsafe
 				);
 				AddWallConversions<CreamWall>(

@@ -1,6 +1,4 @@
 using Terraria;
-using Terraria.GameContent.Creative;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Items.Placeable
@@ -14,7 +12,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.CreamsandstoneWallArtificial>());
+			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.CreamsandstoneWallSafe>());
 		}
     }
 }

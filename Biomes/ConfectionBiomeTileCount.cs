@@ -17,7 +17,7 @@ namespace TheConfectionRebirth.Biomes
 		public override void TileCountsAvailable(ReadOnlySpan<int> tileCounts)
         {
 			snowpylonConfectionCount = tileCounts[ModContent.TileType<CreamBlock>()]
-				+ tileCounts[ModContent.TileType<BlueIce>()];
+				+ tileCounts[ModContent.TileType<OrangeIce>()];
 
 			desertpylonConfectionCount = tileCounts[ModContent.TileType<Creamsand>()]
 				+ tileCounts[ModContent.TileType<Creamsandstone>()]
@@ -27,7 +27,7 @@ namespace TheConfectionRebirth.Biomes
                 + tileCounts[ModContent.TileType<Creamstone>()]
                 + tileCounts[ModContent.TileType<CreamGrass>()]
                 + tileCounts[ModContent.TileType<CreamBlock>()]
-                + tileCounts[ModContent.TileType<BlueIce>()]
+                + tileCounts[ModContent.TileType<OrangeIce>()]
                 + tileCounts[ModContent.TileType<Creamsand>()]
                 + tileCounts[ModContent.TileType<HardenedCreamsand>()]
                 + tileCounts[ModContent.TileType<Creamsandstone>()];
@@ -46,7 +46,7 @@ namespace TheConfectionRebirth.Biomes
 				Main.SceneMetrics.BloodTileCount = 0;
 
 			Main.SceneMetrics.SnowTileCount += tileCounts[ModContent.TileType<CreamBlock>()]
-				+ tileCounts[ModContent.TileType<BlueIce>()];
+				+ tileCounts[ModContent.TileType<OrangeIce>()];
 
 			Main.SceneMetrics.SandTileCount += tileCounts[ModContent.TileType<Creamsand>()]
 				+ tileCounts[ModContent.TileType<HardenedCreamsand>()]

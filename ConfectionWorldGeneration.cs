@@ -614,7 +614,7 @@ namespace TheConfectionRebirth {
 								}
 								else if (Main.tile[m, n].WallType == WallID.IceUnsafe)
 								{
-									Main.tile[m, n].WallType = (ushort)ModContent.WallType<BlueIceWall>();
+									Main.tile[m, n].WallType = (ushort)ModContent.WallType<OrangeIceWall>();
 								}
 								else if (Main.tile[m, n].WallType == WallID.SnowWallUnsafe)
 								{
@@ -1413,7 +1413,7 @@ namespace TheConfectionRebirth {
 								if (Main.tile[num32, num33].HasTile)
 								{
 									int type6 = Main.tile[num32, num33].TileType;
-									if (type6 == ModContent.TileType<CreamGrass>() || type6 == ModContent.TileType<CreamGrass_Foliage>() || type6 == ModContent.TileType<CreamVines>() || type6 == ModContent.TileType<Creamsand>() || type6 == ModContent.TileType<Creamstone>() || type6 == ModContent.TileType<OrangeIce>() || type6 == ModContent.TileType<HardenedCreamsand>() || type6 == ModContent.TileType<Creamsandstone>() || type6 == ModContent.TileType<CreamGrassMowed>())
+									if (type6 == ModContent.TileType<CreamGrass>() || type6 == ModContent.TileType<CreamGrass_Foliage>() || type6 == ModContent.TileType<CreamVines>() || type6 == ModContent.TileType<Creamsand>() || type6 == ModContent.TileType<Creamstone>() || type6 == ModContent.TileType<OrangeIce>() || type6 == ModContent.TileType<HardenedCreamsand>() || type6 == ModContent.TileType<Creamsandstone>() || type6 == ModContent.TileType<GolfGrassConfected>())
 									{
 										flag4 = true;
 										break;
@@ -1445,7 +1445,7 @@ namespace TheConfectionRebirth {
 								if (Main.tile[num32, num33].HasTile)
 								{
 									int type6 = Main.tile[num32, num33].TileType;
-									if (type6 == ModContent.TileType<CreamGrass>() || type6 == ModContent.TileType<CreamGrass_Foliage>() || type6 == ModContent.TileType<CreamVines>() || type6 == ModContent.TileType<Creamsand>() || type6 == ModContent.TileType<Creamstone>() || type6 == ModContent.TileType<OrangeIce>() || type6 == ModContent.TileType<HardenedCreamsand>() || type6 == ModContent.TileType<Creamsandstone>() || type6 == ModContent.TileType<CreamGrassMowed>())
+									if (type6 == ModContent.TileType<CreamGrass>() || type6 == ModContent.TileType<CreamGrass_Foliage>() || type6 == ModContent.TileType<CreamVines>() || type6 == ModContent.TileType<Creamsand>() || type6 == ModContent.TileType<Creamstone>() || type6 == ModContent.TileType<OrangeIce>() || type6 == ModContent.TileType<HardenedCreamsand>() || type6 == ModContent.TileType<Creamsandstone>() || type6 == ModContent.TileType<GolfGrassConfected>())
 									{
 										flag4 = true;
 										break;
@@ -1502,7 +1502,7 @@ namespace TheConfectionRebirth {
 								{
 									flag4 = true;
 								}
-								Main.tile[num15, num16].TileType = (ushort)ModContent.TileType<CreamGrassMowed>();
+								Main.tile[num15, num16].TileType = (ushort)ModContent.TileType<GolfGrassConfected>();
 								WorldGen.SquareTileFrame(num15, num16);
 								NetMessage.SendTileSquare(-1, num15, num16);
 							}
@@ -2079,7 +2079,7 @@ namespace TheConfectionRebirth {
 			}
 			int type = Main.tile[x, num2].TileType;
 			int num5 = -1;
-			if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<CreamGrassMowed>() || type == ModContent.TileType<Creamsand>()) {
+			if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<GolfGrassConfected>() || type == ModContent.TileType<Creamsand>()) {
 				num5 = ModContent.TileType<CreamCattails>();
 			}
 			switch (type) {

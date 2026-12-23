@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -61,6 +62,8 @@ namespace TheConfectionRebirth
 			_reflectedLeafFrequency = typeof(TileDrawing).GetField("_leafFrequency", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedRand = typeof(TileDrawing).GetField("_rand", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedHooper = typeof(Wiring).GetMethod("Hopper", BindingFlags.NonPublic | BindingFlags.Static);
+			_reflectedTileArray = typeof(WallDrawing).GetField("_tileArray", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedDrawBlackHelper = typeof(WallDrawing).GetField("drawBlackHelper", BindingFlags.NonPublic | BindingFlags.Instance);
 		}
 
 		public static void Unload()
@@ -106,6 +109,8 @@ namespace TheConfectionRebirth
 			_reflectedLeafFrequency = null;
 			_reflectedRand = null;
 			_reflectedHooper = null;
+			_reflectedTileArray = null;
+			_reflectedDrawBlackHelper = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -172,6 +177,10 @@ namespace TheConfectionRebirth
 		public static FieldInfo _reflectedMaxTreeShakes;
 		public static FieldInfo _reflectedTreeShakeX;
 		public static FieldInfo _reflectedTreeShakeY;
+
+		// Reflection for WallDrawing.cs
+		public static FieldInfo _reflectedTileArray;
+		public static FieldInfo _reflectedDrawBlackHelper;
 
 		// Reflection for Wiring.cs 
 		// NOTE: will become public eventually considering its vital for chests now
@@ -629,6 +638,24 @@ namespace TheConfectionRebirth
 			{
 				_reflectedHooper.Invoke(null, [sourceX, sourceY]);
 			}
+		}
+
+		public static Tilemap GetTileArray(this WallDrawing self)
+		{
+			if (_reflectedTileArray != null)
+			{
+				return (Tilemap)_reflectedTileArray.GetValue(self);
+			}
+			return new Tilemap();
+		}
+
+		public static DrawBlackHelper GetDrawBlackHelper(this WallDrawing self)
+		{
+			if (_reflectedDrawBlackHelper != null)
+			{
+				return (DrawBlackHelper)_reflectedDrawBlackHelper.GetValue(self);
+			}
+			return new DrawBlackHelper();
 		}
 	}
 }

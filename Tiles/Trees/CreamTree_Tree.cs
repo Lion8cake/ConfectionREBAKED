@@ -21,7 +21,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		public override void SetStaticDefaults()
         {
-            GrowsOnTileId = [ModContent.TileType<CreamGrass>(), ModContent.TileType<CreamGrassMowed>(), ModContent.TileType<CreamTree>()]; //Creamtree is here so trees don't combust when converting into their custom tile type
+            GrowsOnTileId = [ModContent.TileType<CreamGrass>(), ModContent.TileType<GolfGrassConfected>(), ModContent.TileType<CreamTree>()]; //Creamtree is here so trees don't combust when converting into their custom tile type
 		}
 
         public override bool Shake(int x, int y, ref bool createLeaves)

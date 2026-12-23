@@ -704,7 +704,7 @@ namespace TheConfectionRebirth
 
 			#region Ore Bricks Crafting Group
 			//hallowed ore bricks
-			Recipe HallowedBrick = Recipe.Create(ModContent.ItemType<HallowedBrick>(), 5);
+			Recipe HallowedBrick = Recipe.Create(ModContent.ItemType<AncientHallowedBrick>(), 5);
 			HallowedBrick.AddIngredient(ItemID.StoneBlock, 5);
 			HallowedBrick.AddIngredient(ModContent.ItemType<HallowedOre>());
 			HallowedBrick.AddTile(TileID.Furnaces);
@@ -712,14 +712,14 @@ namespace TheConfectionRebirth
 			HallowedBrick.Register();
 
 			//Hallowed ore brick wall
-			Recipe HallowedBrickWall = Recipe.Create(ModContent.ItemType<HallowedBrickWall>(), 4);
-			HallowedBrickWall.AddIngredient(ModContent.ItemType<HallowedBrick>());
+			Recipe HallowedBrickWall = Recipe.Create(ModContent.ItemType<AncientHallowedBrickWall>(), 4);
+			HallowedBrickWall.AddIngredient(ModContent.ItemType<AncientHallowedBrick>());
 			HallowedBrickWall.AddTile(TileID.WorkBenches);
 			HallowedBrickWall.SortAfter(HallowedBrick);
 			HallowedBrickWall.Register();
 
-			Recipe HallowedBrickWall2 = Recipe.Create(ModContent.ItemType<HallowedBrick>());
-			HallowedBrickWall2.AddIngredient(ModContent.ItemType<HallowedBrickWall>(), 4);
+			Recipe HallowedBrickWall2 = Recipe.Create(ModContent.ItemType<AncientHallowedBrick>());
+			HallowedBrickWall2.AddIngredient(ModContent.ItemType<AncientHallowedBrickWall>(), 4);
 			HallowedBrickWall2.AddTile(TileID.WorkBenches);
 			HallowedBrickWall2.SortAfter(HallowedBrickWall);
 			HallowedBrickWall2.Register();

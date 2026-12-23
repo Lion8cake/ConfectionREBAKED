@@ -6,7 +6,8 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class CreamGrassWallArtificial : ModWall
+	[LegacyName("CreamGrassWallArtificial")]
+	public class CreamGrassWallSafe : ModWall
     {
         public override void SetStaticDefaults()
         {

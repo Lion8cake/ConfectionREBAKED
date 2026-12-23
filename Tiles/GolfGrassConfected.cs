@@ -6,7 +6,8 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Tiles
 {
-	public class CreamGrassMowed : ModTile
+	[LegacyName("CreamGrassMowed")]
+	public class GolfGrassConfected : ModTile
 	{
 		public override void SetStaticDefaults()
 		{

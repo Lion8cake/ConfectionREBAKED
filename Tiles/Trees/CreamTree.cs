@@ -790,7 +790,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 			GetTreeBottom(i, j, out var x, out var y);
 			Tile tilebelow = Main.tile[x, y + 1];
 			Tile tilecurrent = Main.tile[x, y];
-			if (tilebelow.TileType != ModContent.TileType<CreamGrass>() && tilecurrent.TileType != ModContent.TileType<CreamGrass>() && tilebelow.TileType != ModContent.TileType<CreamGrassMowed>() && tilecurrent.TileType != ModContent.TileType<CreamGrassMowed>()) 
+			if (tilebelow.TileType != ModContent.TileType<CreamGrass>() && tilecurrent.TileType != ModContent.TileType<CreamGrass>() && tilebelow.TileType != ModContent.TileType<GolfGrassConfected>() && tilecurrent.TileType != ModContent.TileType<GolfGrassConfected>()) 
 			{
 				Main.tile[i, j].TileType = TileID.Trees;
 			}
@@ -1044,7 +1044,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 			{
 				return false;
 			}
-			if (tileType == ModContent.TileType<CreamGrass>() || tileType == ModContent.TileType<CreamGrassMowed>())
+			if (tileType == ModContent.TileType<CreamGrass>() || tileType == ModContent.TileType<GolfGrassConfected>())
 			{
 				return true;
 			}

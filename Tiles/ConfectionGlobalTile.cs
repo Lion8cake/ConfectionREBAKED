@@ -16,24 +16,24 @@ namespace TheConfectionRebirth.Tiles {
 		public override void SetStaticDefaults() { //Daybloom does not appear here yet, a complete rewrite of modded herbs is required first
 			TileObjectData tileObjectData = TileObjectData.GetTileData(TileID.Sunflower, 0);
 			tileObjectData.AnchorValidTiles = tileObjectData.AnchorValidTiles.Append(ModContent.TileType<CreamGrass>()).ToArray();
-			tileObjectData.AnchorValidTiles = tileObjectData.AnchorValidTiles.Append(ModContent.TileType<CreamGrassMowed>()).ToArray();
+			tileObjectData.AnchorValidTiles = tileObjectData.AnchorValidTiles.Append(ModContent.TileType<GolfGrassConfected>()).ToArray();
 			TileObjectData tileObjectData2 = TileObjectData.GetTileData(TileID.Pumpkins, 0);
 			tileObjectData2.AnchorValidTiles = tileObjectData2.AnchorValidTiles.Append(ModContent.TileType<CreamGrass>()).ToArray();
-			tileObjectData2.AnchorValidTiles = tileObjectData2.AnchorValidTiles.Append(ModContent.TileType<CreamGrassMowed>()).ToArray();
+			tileObjectData2.AnchorValidTiles = tileObjectData2.AnchorValidTiles.Append(ModContent.TileType<GolfGrassConfected>()).ToArray();
 			TileObjectData tileObjectData3 = TileObjectData.GetTileData(TileID.FallenLog, 0);
 			tileObjectData3.AnchorValidTiles = tileObjectData3.AnchorValidTiles.Append(ModContent.TileType<CreamGrass>()).ToArray();
-			tileObjectData3.AnchorValidTiles = tileObjectData3.AnchorValidTiles.Append(ModContent.TileType<CreamGrassMowed>()).ToArray();
+			tileObjectData3.AnchorValidTiles = tileObjectData3.AnchorValidTiles.Append(ModContent.TileType<GolfGrassConfected>()).ToArray();
 			TileObjectData tileObjectData4 = TileObjectData.GetTileData(TileID.GemSaplings, 0);
 			tileObjectData4.AnchorValidTiles = tileObjectData4.AnchorValidTiles.Append(ModContent.TileType<Creamstone>()).ToArray();
 		}
 
 		public override void Unload() {
 			TileObjectData tileObjectData = TileObjectData.GetTileData(TileID.Sunflower, 0);
-			tileObjectData.AnchorValidTiles = tileObjectData.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<CreamGrassMowed>() }).ToArray();
+			tileObjectData.AnchorValidTiles = tileObjectData.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<GolfGrassConfected>() }).ToArray();
 			TileObjectData tileObjectData2 = TileObjectData.GetTileData(TileID.Pumpkins, 0);
-			tileObjectData2.AnchorValidTiles = tileObjectData2.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<CreamGrassMowed>() }).ToArray();
+			tileObjectData2.AnchorValidTiles = tileObjectData2.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<GolfGrassConfected>() }).ToArray();
 			TileObjectData tileObjectData3 = TileObjectData.GetTileData(TileID.FallenLog, 0);
-			tileObjectData3.AnchorValidTiles = tileObjectData3.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<CreamGrassMowed>() }).ToArray();
+			tileObjectData3.AnchorValidTiles = tileObjectData3.AnchorValidTiles.Except(new int[] { ModContent.TileType<CreamGrass>(), ModContent.TileType<GolfGrassConfected>() }).ToArray();
 			TileObjectData tileObjectData4 = TileObjectData.GetTileData(TileID.GemSaplings, 0);
 			tileObjectData4.AnchorValidTiles = tileObjectData4.AnchorValidTiles.Except(new int[] { ModContent.TileType<Creamstone>() }).ToArray();
 		}
@@ -158,14 +158,14 @@ namespace TheConfectionRebirth.Tiles {
 
 			if (type != aboveTileType)
 			{
-				if ((aboveTileType == ModContent.TileType<CreamGrass>() || aboveTileType == ModContent.TileType<CreamGrassMowed>() || aboveTileType == ModContent.TileType<CreamVines>()) && type != ModContent.TileType<CreamVines>())
+				if ((aboveTileType == ModContent.TileType<CreamGrass>() || aboveTileType == ModContent.TileType<GolfGrassConfected>() || aboveTileType == ModContent.TileType<CreamVines>()) && type != ModContent.TileType<CreamVines>())
 				{
 					tile.TileType = (ushort)ModContent.TileType<CreamVines>();
 					WorldGen.SquareTileFrame(i, j);
 					return true;
 				}
 
-				if (type == ModContent.TileType<CreamVines>() && aboveTileType != ModContent.TileType<CreamGrassMowed>() && aboveTileType != ModContent.TileType<CreamGrass>())
+				if (type == ModContent.TileType<CreamVines>() && aboveTileType != ModContent.TileType<GolfGrassConfected>() && aboveTileType != ModContent.TileType<CreamGrass>())
 				{
 					if (aboveTileType == -1)
 					{
@@ -185,7 +185,7 @@ namespace TheConfectionRebirth.Tiles {
 				WorldGen.GetTreeBottom(i, j, out var x, out var y);
 				Tile tilebelow = Main.tile[x, y + 1];
 				Tile tilecurrent = Main.tile[x, y];
-				if (tilebelow.TileType == ModContent.TileType<CreamGrass>() || tilebelow.TileType == ModContent.TileType<CreamGrassMowed>() || tilebelow.TileType == ModContent.TileType<CreamTree>() || tilecurrent.TileType == ModContent.TileType<CreamGrass>() || tilecurrent.TileType == ModContent.TileType<CreamGrassMowed>() || tilecurrent.TileType == ModContent.TileType<CreamTree>()) 
+				if (tilebelow.TileType == ModContent.TileType<CreamGrass>() || tilebelow.TileType == ModContent.TileType<GolfGrassConfected>() || tilebelow.TileType == ModContent.TileType<CreamTree>() || tilecurrent.TileType == ModContent.TileType<CreamGrass>() || tilecurrent.TileType == ModContent.TileType<GolfGrassConfected>() || tilecurrent.TileType == ModContent.TileType<CreamTree>()) 
 				{
 					Main.tile[i, j].TileType = (ushort)ModContent.TileType<CreamTree>();
 				}
@@ -275,7 +275,7 @@ namespace TheConfectionRebirth.Tiles {
 					if (type2 == 0 || (num10 > -1 && type2 == 59) || ((num2 == 23 || num2 == 661 || num2 == 199 || num2 == 662) && (type2 == 2 || type2 == 109 || type2 == 477 || type2 == 492))) {
 						if (WorldGen.AllowedToSpreadInfections && (num2 == 23 || num2 == 199 || num2 == 661 || num2 == 662)) {
 							WorldGen.SpreadGrass(num11, num13, ModContent.TileType<CreamGrass>(), grass, repeat: false, color3);
-							WorldGen.SpreadGrass(num11, num13, ModContent.TileType<CreamGrassMowed>(), grass, repeat: false, color3);
+							WorldGen.SpreadGrass(num11, num13, ModContent.TileType<GolfGrassConfected>(), grass, repeat: false, color3);
 							if (num10 > -1) {
 								WorldGen.SpreadGrass(num11, num13, 60, num10, repeat: false, color3);
 							}

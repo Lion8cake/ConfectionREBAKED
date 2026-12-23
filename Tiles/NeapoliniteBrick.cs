@@ -6,8 +6,7 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Tiles
 {
-	[LegacyName("NeapoliniteBrick")]
-	public class AncientNeapoliniteBrick : ModTile
+	public class NeapoliniteBrick : ModTile
     {
         public override void SetStaticDefaults()
         {

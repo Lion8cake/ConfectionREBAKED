@@ -1,11 +1,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Reflection;
+using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.Graphics;
 using Terraria.ModLoader;
+using Terraria.Testing;
 using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Walls
@@ -21,66 +22,74 @@ namespace TheConfectionRebirth.Walls
 
 		public override bool PreDraw(int x, int y, SpriteBatch spriteBatch)
 		{
-			Tilemap _tileArray = (Tilemap)typeof(WallDrawing).GetField("_tileArray", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Main.instance.WallsRenderer);
-			Tile tile = Framing.GetTileSafely(x, y);
-			int wallType = tile.WallType;
+			float gfxQuality = Main.gfxQuality;
+			int num = (int)(120f * (1f - gfxQuality) + 40f * gfxQuality);
+			if (DebugOptions.devLightTilesCheat)
+				num = 1000;
+			int num2 = (int)(num * 0.4f);
+			int num3 = (int)(num * 0.35f);
+			int num4 = (int)(num * 0.3f);
 			int[] wallBlend = Main.wallBlend;
-			VertexColors vertices;
-			int num21 = (int)(120f * (1f - Main.gfxQuality) + 40f * Main.gfxQuality);
-			int num13 = (int)((float)num21 * 0.4f);
-			int num14 = (int)((float)num21 * 0.35f);
-			int num15 = (int)((float)num21 * 0.3f);
-			Vector2 vector = new((float)Main.offScreenRange, (float)Main.offScreenRange);
-			if (Main.drawToScreen)
-			{
-				vector = Vector2.Zero;
-			}
-			Rectangle frame = new Rectangle(0, 0, 32, 32);
+			TileDrawing.GetScreenDrawArea(true, out var drawOffSet, out var firstTileX, out var lastTileX, out var firstTileY, out var lastTileY);
+			Vector2 screenPosition = Main.screenPosition;
+			VertexColors vertices = default;
+			Rectangle sourceRectangle = new(0, 0, 32, 32);
+			Tile tile = Main.tile[x, y];
 			Color color = Lighting.GetColor(x, y);
+			Tilemap _tileArray = Main.instance.WallsRenderer.GetTileArray();
 			if (tile.IsWallFullbright)
 			{
 				color = Color.White;
 			}
-			if (color.R == 0 && color.G == 0 && color.B == 0 && y < Main.UnderworldLayer)
+			if (TileDrawingBase.DrawOwnBlacks)
+			{
+				if (color.R == 0 && color.G == 0 && color.B == 0)
+				{
+					Main.instance.WallsRenderer.GetDrawBlackHelper().DrawBlack(x, y);
+					return false;
+				}
+			}
+			else if (color.R == 0 && color.G == 0 && color.B == 0 && y < Main.UnderworldLayer)
 			{
 				return false;
 			}
-			Main.instance.LoadWall(wallType);
-			frame.X = tile.WallFrameX;
-			frame.Y = tile.WallFrameY + Main.wallFrame[wallType] * 180;
-			if (Lighting.NotRetro && !Main.wallLight[wallType] && !WorldGen.SolidTile(tile))
+			Main.instance.LoadWall(tile.WallType);
+			Texture2D wallDrawTexture = Main.instance.WallsRenderer.GetWallDrawTexture(tile);
+			Main.tileBatch.SetLayer(((tile.HasTile ? 1u : 0u) << 21) | (uint)(tile.WallColor << 16) | tile.WallType, 0);
+			sourceRectangle.X = tile.WallFrameX;
+			sourceRectangle.Y = tile.WallFrameY + Main.wallFrame[tile.WallType] * 180;
+			if (Lighting.NotRetro && !Main.wallLight[tile.WallType] && !WorldGen.SolidTile(tile))
 			{
-				Texture2D tileDrawTexture = (Texture2D)typeof(WallDrawing).GetMethod("GetTileDrawTexture", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(Main.instance.WallsRenderer, new object[] { tile, x, y });
 				vertices.TopRightColor = (vertices.TopLeftColor = (vertices.BottomRightColor = (vertices.BottomLeftColor = new Color((int)(byte)TheConfectionRebirth.SherbR, (int)(byte)TheConfectionRebirth.SherbG, (int)(byte)TheConfectionRebirth.SherbB))));
-				Main.tileBatch.Draw(tileDrawTexture, new Vector2((float)(x * 16 - (int)Main.screenPosition.X - 8), (float)(y * 16 - (int)Main.screenPosition.Y - 8)) + vector, frame, vertices, Vector2.Zero, 1f, (SpriteEffects)0);
+
+				Main.tileBatch.Draw(wallDrawTexture, new Vector2((float)(x * 16 - (int)screenPosition.X - 8), (float)(y * 16 - (int)screenPosition.Y - 8)) + drawOffSet, sourceRectangle, vertices, Vector2.Zero, 1f, (SpriteEffects)0);
 			}
 			else
 			{
-				Color color2 = new Color(TheConfectionRebirth.SherbR, TheConfectionRebirth.SherbG, TheConfectionRebirth.SherbB);
-				Texture2D tileDrawTexture2 = (Texture2D)typeof(WallDrawing).GetMethod("GetTileDrawTexture", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(Main.instance.WallsRenderer, new object[] { tile, x, y });
-				spriteBatch.Draw(tileDrawTexture2, new Vector2((float)(x * 16 - (int)Main.screenPosition.X - 8), (float)(y * 16 - (int)Main.screenPosition.Y - 8)) + vector, (Rectangle?)frame, color2, 0f, Vector2.Zero, 1f, (SpriteEffects)0, 0f);
+				Color color2 = color;
+				Main.tileBatch.Draw(wallDrawTexture, new Vector2((float)(x * 16 - (int)screenPosition.X - 8), (float)(y * 16 - (int)screenPosition.Y - 8)) + drawOffSet, sourceRectangle, color2, Vector2.Zero, 1f, (SpriteEffects)0);
 			}
-			if (color.R > num13 || color.G > num14 || color.B > num15)
+			if (color.R > num2 || color.G > num3 || color.B > num4)
 			{
-				bool num22 = _tileArray[x - 1, y].WallType > 0 && wallBlend[_tileArray[x - 1, y].WallType] != wallBlend[tile.WallType];
+				bool num7 = _tileArray[x - 1, y].WallType > 0 && wallBlend[_tileArray[x - 1, y].WallType] != wallBlend[tile.WallType];
 				bool flag = _tileArray[x + 1, y].WallType > 0 && wallBlend[_tileArray[x + 1, y].WallType] != wallBlend[tile.WallType];
 				bool flag2 = _tileArray[x, y - 1].WallType > 0 && wallBlend[_tileArray[x, y - 1].WallType] != wallBlend[tile.WallType];
 				bool flag3 = _tileArray[x, y + 1].WallType > 0 && wallBlend[_tileArray[x, y + 1].WallType] != wallBlend[tile.WallType];
-				if (num22)
+				if (num7)
 				{
-					spriteBatch.Draw(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)Main.screenPosition.X), (float)(y * 16 - (int)Main.screenPosition.Y)) + vector, (Rectangle?)new Rectangle(0, 0, 2, 16), color, 0f, Vector2.Zero, 1f, (SpriteEffects)0, 0f);
+					WallDrawing.DrawOutline(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)screenPosition.X), (float)(y * 16 - (int)screenPosition.Y)) + drawOffSet, new Rectangle(0, 0, 2, 16), color);
 				}
 				if (flag)
 				{
-					spriteBatch.Draw(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)Main.screenPosition.X + 14), (float)(y * 16 - (int)Main.screenPosition.Y)) + vector, (Rectangle?)new Rectangle(14, 0, 2, 16), color, 0f, Vector2.Zero, 1f, (SpriteEffects)0, 0f);
+					WallDrawing.DrawOutline(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)screenPosition.X + 14), (float)(y * 16 - (int)screenPosition.Y)) + drawOffSet, new Rectangle(14, 0, 2, 16), color);
 				}
 				if (flag2)
 				{
-					spriteBatch.Draw(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)Main.screenPosition.X), (float)(y * 16 - (int)Main.screenPosition.Y)) + vector, (Rectangle?)new Rectangle(0, 0, 16, 2), color, 0f, Vector2.Zero, 1f, (SpriteEffects)0, 0f);
+					WallDrawing.DrawOutline(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)screenPosition.X), (float)(y * 16 - (int)screenPosition.Y)) + drawOffSet, new Rectangle(0, 0, 16, 2), color);
 				}
 				if (flag3)
 				{
-					spriteBatch.Draw(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)Main.screenPosition.X), (float)(y * 16 - (int)Main.screenPosition.Y + 14)) + vector, (Rectangle?)new Rectangle(0, 14, 16, 2), color, 0f, Vector2.Zero, 1f, (SpriteEffects)0, 0f);
+					WallDrawing.DrawOutline(TextureAssets.WallOutline.Value, new Vector2((float)(x * 16 - (int)screenPosition.X), (float)(y * 16 - (int)screenPosition.Y + 14)) + drawOffSet, new Rectangle(0, 14, 16, 2), color);
 				}
 			}
 			return false;

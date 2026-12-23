@@ -4,7 +4,8 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class CookieStonedWallArtificial : ModWall
+    [LegacyName("CookieStonedWallArtificial")]
+    public class CookieStonedWallSafe : ModWall
     {
         public override void SetStaticDefaults()
         {

@@ -1,12 +1,10 @@
 using Terraria;
-using Terraria.GameContent.Creative;
-using Terraria.ID;
 using Terraria.ModLoader;
-using TheConfectionRebirth.Tiles;
 
 namespace TheConfectionRebirth.Items.Placeable
 {
-    public class HallowedBrick : ModItem
+	[LegacyName("HallowedBrick")]
+	public class AncientHallowedBrick : ModItem
     {
         public override void SetStaticDefaults()
         {
@@ -15,7 +13,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.HallowedBrick>());
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.AncientHallowedBrick>());
 		}
     }
 }

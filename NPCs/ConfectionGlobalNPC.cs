@@ -359,7 +359,7 @@ namespace TheConfectionRebirth.NPCs
 						}
 					}
 				}
-				else if (((Main.hardMode && spawner.underGround) || (Main.remixWorld && Main.rand.Next(2) == 0)) && !spawner.waterTile && (spawner.SpawnTileType == ModContent.TileType<Creamsand>() || spawner.SpawnTileType == ModContent.TileType<Creamstone>() || spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<BlueIce>()))
+				else if (((Main.hardMode && spawner.underGround) || (Main.remixWorld && Main.rand.Next(2) == 0)) && !spawner.waterTile && (spawner.SpawnTileType == ModContent.TileType<Creamsand>() || spawner.SpawnTileType == ModContent.TileType<Creamstone>() || spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<OrangeIce>()))
 				{
 					doVanillaSpawn = false;
 					if (NPC.downedPlantBoss && (Main.remixWorld || (!Main.dayTime && Main.time < 16200.0)) && spawner.surfaceSpawn && spawner.RollLuck(10) == 0 && !NPC.AnyNPCs(ModContent.NPCType<RoyalCherryBug>()))
@@ -414,7 +414,7 @@ namespace TheConfectionRebirth.NPCs
 					if (!spawner.ZoneGraveyard && Main.dayTime)
 					{
 						int num45 = Math.Abs(spawner.SpawnTileX - Main.spawnTileX);
-						if (!spawner.waterTile && num45 < Main.maxTilesX / 2 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
+						if (!spawner.waterTile && num45 < Main.maxTilesX / 2 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<GolfGrassConfected>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
 						{
 							if (spawner.SpawnTileType == TileID.SnowBlock || spawner.SpawnTileType == TileID.IceBlock)
 							{
@@ -428,7 +428,7 @@ namespace TheConfectionRebirth.NPCs
 								}
 							}
 						}
-						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.dayTime && Main.time < 18000.0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>()) && Main.rand.Next(4) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface && NPC.CountNPCS(ModContent.NPCType<Pip>()) + NPC.CountNPCS(ModContent.NPCType<Birdnana>()) < 6)
+						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.dayTime && Main.time < 18000.0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<GolfGrassConfected>()) && Main.rand.Next(4) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface && NPC.CountNPCS(ModContent.NPCType<Pip>()) + NPC.CountNPCS(ModContent.NPCType<Birdnana>()) < 6)
 						{
 							doVanillaSpawn = false;
 							if (npcType == ModContent.NPCType<Pip>() || npcType == ModContent.NPCType<Birdnana>())
@@ -436,7 +436,7 @@ namespace TheConfectionRebirth.NPCs
 								return 1f;
 							}
 						}
-						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
+						else if (!spawner.waterTile && num45 < Main.maxTilesX / 3 && Main.rand.Next(15) == 0 && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<GolfGrassConfected>() || spawner.SpawnTileType == ModContent.TileType<CreamBlock>()))
 						{
 							doVanillaSpawn = false;
 							if (npcType == ModContent.NPCType<Pip>() || npcType == ModContent.NPCType<Birdnana>())
@@ -455,7 +455,7 @@ namespace TheConfectionRebirth.NPCs
 						}
 						return 0f;
 					}
-					if (!spawner.ZoneGraveyard && !NPC.TooWindyForButterflies && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<CreamGrassMowed>()) && !spawner.raining && Main.rand.Next(NPC.fireFlyChance) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface)
+					if (!spawner.ZoneGraveyard && !NPC.TooWindyForButterflies && (spawner.SpawnTileType == ModContent.TileType<CreamGrass>() || spawner.SpawnTileType == ModContent.TileType<GolfGrassConfected>()) && !spawner.raining && Main.rand.Next(NPC.fireFlyChance) == 0 && (double)spawner.SpawnTileY <= Main.worldSurface)
 					{
 						if (spawner.SpawnTileType == ModContent.TileType<CreamGrass>())
 						{

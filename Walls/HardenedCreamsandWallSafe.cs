@@ -5,7 +5,8 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class HardenedCreamsandWallArtificial : ModWall
+	[LegacyName("HardenedCreamsandWallArtificial")]
+	public class HardenedCreamsandWallSafe : ModWall
     {
         public override void SetStaticDefaults()
         {

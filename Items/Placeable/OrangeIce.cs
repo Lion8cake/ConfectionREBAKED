@@ -1,6 +1,5 @@
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using Terraria;
 using Terraria.GameContent;
 
@@ -17,7 +16,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
 		public override void SetDefaults()
 		{
-			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BlueIce>());
+			Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.OrangeIce>());
 		}
 	}
 }

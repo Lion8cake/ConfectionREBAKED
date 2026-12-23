@@ -5,7 +5,7 @@ using TheConfectionRebirth.Dusts;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class NeapoliniteBrickWall : ModWall
+	public class NeapoliniteBrickWall : ModWall
     {
         public override void SetStaticDefaults()
         {

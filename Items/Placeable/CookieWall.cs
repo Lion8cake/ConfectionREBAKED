@@ -1,5 +1,3 @@
-using Terraria.GameContent.Creative;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria;
 
@@ -14,7 +12,7 @@ namespace TheConfectionRebirth.Items.Placeable
 
         public override void SetDefaults()
         {
-			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.CookieWallArtificial>());
+			Item.DefaultToPlaceableWall(ModContent.WallType<Walls.CookieWallSafe>());
 		}
     }
 }

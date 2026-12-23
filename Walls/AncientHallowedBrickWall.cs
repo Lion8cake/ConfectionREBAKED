@@ -5,7 +5,8 @@ using Terraria.ModLoader;
 
 namespace TheConfectionRebirth.Walls
 {
-    public class HallowedBrickWall : ModWall
+	[LegacyName("HallowBrickWall")]
+	public class AncientHallowedBrickWall : ModWall
     {
         public override void SetStaticDefaults()
         {
