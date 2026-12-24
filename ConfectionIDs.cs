@@ -4,10 +4,14 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Tiles;
 
-namespace TheConfectionRebirth {
-	public class ConfectionIDs {
-		public static class Sets {
-			public static List<int> ConfectCountCollection = new List<int> {
+namespace TheConfectionRebirth 
+{
+	public class ConfectionIDs 
+	{
+		public static class Sets 
+		{
+			public static List<int> ConfectCountCollection = new List<int> 
+			{
 				ModContent.TileType<Creamstone>(),
 				ModContent.TileType<CreamGrass>(),
 				ModContent.TileType<GolfGrassConfected>(),
@@ -85,7 +89,8 @@ namespace TheConfectionRebirth {
 			/// <br/>Example: SoulofLightOnlyItem, items inside this blacklist will ONLY be created with souls of light
 			/// <br/>This is so modded (and vanilla) items cannot be crafted by confection items if specifically for the hallow
 			/// </summary>
-			public class RecipeBlacklist {
+			public class RecipeBlacklist 
+			{
 				public static bool[] SoulofLightOnlyItem = ItemID.Sets.Factory.CreateNamedSet("SoulofLightOnlyItem").Description("The blacklists confection items from appearing in recipes for certain items.").RegisterBoolSet(ItemID.LightKey, ItemID.SoulBottleLight, ItemID.Chik, ItemID.Megashark, ItemID.LightDisc, ItemID.FairyBell, ItemID.RainbowRod, ItemID.AngelWings, ItemID.CrystalStorm, ItemID.DaoofPow);
 
 				public static bool[] SoulofNightOnlyItem = ItemID.Sets.Factory.CreateNamedSet("SoulofNightOnlyItem").Description("The blacklists confection items from appearing in recipes for certain items.").RegisterBoolSet(ItemID.NightKey, ItemID.SoulBottleNight, ItemID.DaoofPow, ItemID.CursedFlames, ItemID.FleshCloningVaat, ItemID.MechanicalWorm);

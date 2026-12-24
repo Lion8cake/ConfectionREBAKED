@@ -69,7 +69,7 @@ namespace TheConfectionRebirth
 
 		public int coneTimer;
 		public int coneSummonID;
-		public static bool hasSwirlBuff(Player player) => player.HasBuff(ModContent.BuffType<SwirlySwarmI>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmII>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmIII>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmIV>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmV>());
+		public static bool HasSwirlBuff(Player player) => player.HasBuff(ModContent.BuffType<SwirlySwarmI>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmII>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmIII>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmIV>()) || player.HasBuff(ModContent.BuffType<SwirlySwarmV>());
 
 		public int neapolinitePowerLevel;
 
@@ -139,7 +139,7 @@ namespace TheConfectionRebirth
 				coneTimer = 0;
 				summonerCone = -1;
 			}
-			if (!hasSwirlBuff(Player))
+			if (!HasSwirlBuff(Player))
 			{
 				if (coneSummonID > -1)
 				{
@@ -195,33 +195,12 @@ namespace TheConfectionRebirth
 		{
 			if (candleFire)
 			{
-				WeightedRandom<string> deathmessage = new();
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.0", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.1", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.2", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.3", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.4", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.5", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire.6", Player.name));
-				damageSource = PlayerDeathReason.ByCustomReason(deathmessage);
-				return true;
-			}
-			if (damageSource.SourceCustomReason == "DimensionSplit")
-			{
-				WeightedRandom<string> deathmessage = new();
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.DimensionSplit.0", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.DimensionSplit.1", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.DimensionSplit.2", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.DimensionSplit.3", Player.name));
-				damageSource = PlayerDeathReason.ByCustomReason(deathmessage);
-				return true;
-			}
-			if (damageSource.SourceCustomReason == "FoaminSuffocation")
-			{
-				WeightedRandom<string> deathmessage = new();
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.ChokedOutByRootbeer.0", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.ChokedOutByRootbeer.1", Player.name));
-				deathmessage.Add(Language.GetTextValue("Mods.TheConfectionRebirth.PlayerDeathReason.ChokedOutByRootbeer.2", Player.name));
+				LocalizedText[] deathReasons = Language.FindAll(Lang.CreateDialogFilter("Mods.TheConfectionRebirth.PlayerDeathReason.CandleFire."));
+				WeightedRandom<NetworkText> deathmessage = new();
+				for (int i = 0; i < deathReasons.Length; i++)
+				{
+					deathmessage.Add(deathReasons[i].ToNetworkText(Player.name));
+				}
 				damageSource = PlayerDeathReason.ByCustomReason(deathmessage);
 				return true;
 			}
@@ -236,8 +215,6 @@ namespace TheConfectionRebirth
 			bool dungeon = Player.ZoneDungeon;
 			bool desert = Player.ZoneDesert;
 			bool confection = Player.InModBiome<ConfectionBiome>();
-
-			
 
 			if (!attempt.inHoney && !attempt.inLava)
 			{
@@ -445,7 +422,7 @@ namespace TheConfectionRebirth
 				if (summonerCone < -1)
 					summonerCone = -1;
 			}
-			if (hasSwirlBuff(Player))
+			if (HasSwirlBuff(Player))
 			{
 				List<int> validSummonIDs = new List<int>();
 				for (int i = 0; i < Main.maxProjectiles; i++)
@@ -661,10 +638,10 @@ namespace TheConfectionRebirth
 			int time = 300;
 			int type = 0;
 			int[][] validTypes = new int[4][] { //Turn this into a BuffID set
-				new int[5] { ModContent.BuffType<VanillaValorI>(), ModContent.BuffType<VanillaValorII>(), ModContent.BuffType<VanillaValorIII>(), ModContent.BuffType<VanillaValorIV>(), ModContent.BuffType<VanillaValorV>() },
-				new int[5] { ModContent.BuffType<ChocolateChargeI>(), ModContent.BuffType<ChocolateChargeII>(), ModContent.BuffType<ChocolateChargeIII>(), ModContent.BuffType<ChocolateChargeIV>(), ModContent.BuffType<ChocolateChargeV>() },
-				new int[5] { ModContent.BuffType<StrawberryStrikeI>(), ModContent.BuffType<StrawberryStrikeII>(), ModContent.BuffType<StrawberryStrikeIII>(), ModContent.BuffType<StrawberryStrikeIV>(), ModContent.BuffType<StrawberryStrikeV>() },
-				new int[5] { ModContent.BuffType<SwirlySwarmI>(), ModContent.BuffType<SwirlySwarmII>(), ModContent.BuffType<SwirlySwarmIII>(), ModContent.BuffType<SwirlySwarmIV>(), ModContent.BuffType<SwirlySwarmV>() }
+				[ModContent.BuffType<VanillaValorI>(), ModContent.BuffType<VanillaValorII>(), ModContent.BuffType<VanillaValorIII>(), ModContent.BuffType<VanillaValorIV>(), ModContent.BuffType<VanillaValorV>()],
+				[ModContent.BuffType<ChocolateChargeI>(), ModContent.BuffType<ChocolateChargeII>(), ModContent.BuffType<ChocolateChargeIII>(), ModContent.BuffType<ChocolateChargeIV>(), ModContent.BuffType<ChocolateChargeV>()],
+				[ModContent.BuffType<StrawberryStrikeI>(), ModContent.BuffType<StrawberryStrikeII>(), ModContent.BuffType<StrawberryStrikeIII>(), ModContent.BuffType<StrawberryStrikeIV>(), ModContent.BuffType<StrawberryStrikeV>()],
+				[ModContent.BuffType<SwirlySwarmI>(), ModContent.BuffType<SwirlySwarmII>(), ModContent.BuffType<SwirlySwarmIII>(), ModContent.BuffType<SwirlySwarmIV>(), ModContent.BuffType<SwirlySwarmV>()]
 			};
 			type = validTypes[BuffType][Power];
 
