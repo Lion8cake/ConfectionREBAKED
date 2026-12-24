@@ -5,22 +5,18 @@ using MonoMod.Cil;
 using ReLogic.Content;
 using ReLogic.Peripherals.RGB;
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Reflection;
 using Terraria;
-using Terraria.Achievements;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.Enums;
 using Terraria.GameContent;
-using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Animations;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.GameContent.Liquid;
 using Terraria.GameContent.RGB;
 using Terraria.GameContent.Skies.CreditsRoll;
 using Terraria.GameContent.UI;
@@ -34,7 +30,6 @@ using Terraria.IO;
 using Terraria.Localization;
 using Terraria.Map;
 using Terraria.ModLoader;
-using Terraria.Net;
 using Terraria.UI;
 using Terraria.Utilities;
 using TheConfectionRebirth.Achievements;
@@ -135,13 +130,13 @@ namespace TheConfectionRebirth
 			On_WorldGen.PlaceOasisPlant += PlantOasisPlantEdit;
 			On_Player.MowGrassTile += LAWWWWNNNNMOOOWWWWWWAAAAAA;
 			On_SmartCursorHelper.Step_LawnMower += SMARTLAWWWWWWNNNNNMOWWWWAAAAASSSSS;
-			//IL_NPC.SpawnNPC += LawnSpawnPrevention; //gets garbage collected, useless
+			IL_NPC.Spawner.PostCheckChosenSpawnTile += LawnSpawnPrevention;
 			On_SmartCursorHelper.Step_GrassSeeds += CreamBeansSmartCursor;
 			IL_WaterfallManager.FindWaterfalls += CloudWaterfalls;
 			On_TileDrawing.DrawMultiTileVinesInWind += On_TileDrawing_DrawMultiTileVinesInWind;
 			IL_Sandstorm.EmitDust += CreamsandSandstorm;
 			IL_Player.Update += TileFallDamage;
-			On_Player.PlaceThing_PaintScrapper_LongMoss += MossScapper;
+			On_Player.PlaceThing_PaintScraper_LongMoss += MossScapper;
 
 			if (ConfectionModCalling.AltLibrary == null)
 			{
@@ -151,7 +146,7 @@ namespace TheConfectionRebirth
 				On_UIWorldCreation.SetDefaultOptions += ConfectionSelectionMenu.OnSetDefaultOptions;
 				IL_UIWorldCreation.SetupGamepadPoints += ConfectionSelectionMenu.ILSetUpGamepadPoints;
 				On_UIWorldListItem.ctor += ConfectionWorldIconEdit;
-				On_WorldGen.Convert_int_int_int_int_bool_bool += Convert;
+				On_WorldGen.Convert_int_int_int_bool_bool += Convert;
 				IL_Lang.GetDryadWorldStatusDialog += DryadWorldStatusEdit;
 				IL_WorldGen.AddUpAlignmentCounts += AddUpAligmenttmodEvilsandGoods;
 				IL_WorldGen.CountTiles += SettmodvilsandGoods;
@@ -172,7 +167,7 @@ namespace TheConfectionRebirth
 			IL_PlayerDrawLayers.DrawPlayer_27_HeldItem += SherbertTorchHeldFlameEdit;
 			On_Player.ItemCheck_ApplyHoldStyle_Inner += FlareGunHoldStyle;
 			On_WorldGen.RandomizeBackgroundBasedOnPlayer += PreventOtherBackgroundChanges;
-			On_Sandstorm.ShouldSandstormDustPersist += On_Sandstorm_ShouldSandstormDustPersist;
+			On_Sandstorm.ShowSandstormVisuals += ShowSandstormVisuals;
 			On_Mount.Hover += RotatePixieMountHover;
 			IL_ShopHelper.AddHappinessReportText += EditNPCHappiness;
 			On_Main.UpdateTime_StartDay += StartDay_SpecialDates;
@@ -182,7 +177,7 @@ namespace TheConfectionRebirth
 			IL_CreditsRollEvent.TryStartingCreditsRoll += CreditsRollIngameTimeDurationExtention;
 			IL_CreditsRollEvent.UpdateTime += CreditsRollIngameTimeDurationExtention;
 			IL_CreditsRollEvent.SetRemainingTimeDirect += CreditsRollIngameTimeDurationExtention;
-			On_NPCKillsTracker.GetKillCount_NPC += syncKillCount;
+			On_NPCKillsTracker.GetKillCount_NPC += SyncKillCount;
 			IL_NPC.UpdateCollision += preventModdedSandsharkCollision;
 			On_NPC.ApplyTileCollision += SandsharkCollision;
 			On_CommonCode.ModifyItemDropFromNPC += ItemDropColors;
@@ -222,17 +217,17 @@ namespace TheConfectionRebirth
 			On_WorldGen.PlaceOasisPlant -= PlantOasisPlantEdit;
 			On_Player.MowGrassTile -= LAWWWWNNNNMOOOWWWWWWAAAAAA;
 			On_SmartCursorHelper.Step_LawnMower -= SMARTLAWWWWWWNNNNNMOWWWWAAAAASSSSS;
-			//IL_NPC.SpawnNPC -= LawnSpawnPrevention;
+			IL_NPC.Spawner.PostCheckChosenSpawnTile -= LawnSpawnPrevention;
 			On_SmartCursorHelper.Step_GrassSeeds -= CreamBeansSmartCursor;
 			IL_WaterfallManager.FindWaterfalls -= CloudWaterfalls;
 			On_TileDrawing.DrawMultiTileVinesInWind -= On_TileDrawing_DrawMultiTileVinesInWind;
 			IL_Sandstorm.EmitDust -= CreamsandSandstorm;
 			IL_Player.Update -= TileFallDamage;
-			On_Player.PlaceThing_PaintScrapper_LongMoss -= MossScapper;
+			On_Player.PlaceThing_PaintScraper_LongMoss -= MossScapper;
 			IL_UIGenProgressBar.DrawSelf -= AddGoodToWorldgenBar;
 			if (ConfectionModCalling.AltLibrary == null)
 			{
-				On_WorldGen.Convert_int_int_int_int_bool_bool -= Convert;
+				On_WorldGen.Convert_int_int_int_bool_bool -= Convert;
 				On_UIWorldListItem.ctor -= ConfectionWorldIconEdit;
 				IL_Lang.GetDryadWorldStatusDialog -= DryadWorldStatusEdit;
 				IL_WorldGen.AddUpAlignmentCounts -= AddUpAligmenttmodEvilsandGoods;
@@ -252,7 +247,7 @@ namespace TheConfectionRebirth
 			IL_PlayerDrawLayers.DrawPlayer_27_HeldItem -= SherbertTorchHeldFlameEdit;
 			On_Player.ItemCheck_ApplyHoldStyle_Inner -= FlareGunHoldStyle;
 			On_WorldGen.RandomizeBackgroundBasedOnPlayer -= PreventOtherBackgroundChanges;
-			On_Sandstorm.ShouldSandstormDustPersist -= On_Sandstorm_ShouldSandstormDustPersist;
+			On_Sandstorm.ShowSandstormVisuals -= ShowSandstormVisuals;
 			On_Mount.Hover -= RotatePixieMountHover;
 			IL_ShopHelper.AddHappinessReportText -= EditNPCHappiness;
 			On_Main.UpdateTime_StartDay -= StartDay_SpecialDates;
@@ -262,7 +257,7 @@ namespace TheConfectionRebirth
 			IL_CreditsRollEvent.TryStartingCreditsRoll -= CreditsRollIngameTimeDurationExtention;
 			IL_CreditsRollEvent.UpdateTime -= CreditsRollIngameTimeDurationExtention;
 			IL_CreditsRollEvent.SetRemainingTimeDirect -= CreditsRollIngameTimeDurationExtention;
-			On_NPCKillsTracker.GetKillCount_NPC -= syncKillCount;
+			On_NPCKillsTracker.GetKillCount_NPC -= SyncKillCount;
 			IL_NPC.UpdateCollision -= preventModdedSandsharkCollision;
 			On_NPC.ApplyTileCollision -= SandsharkCollision;
 			On_CommonCode.ModifyItemDropFromNPC -= ItemDropColors;
@@ -291,8 +286,10 @@ namespace TheConfectionRebirth
 			//For Content creators: Message me (Lion8cake) on discord if you have any mod call suggestions
 			return args switch
 			{
-			["confectionorHallow"] => ConfectionWorldGeneration.confectionorHallow,
-			["SetconfectionorHallow", bool boolean] => ConfectionWorldGeneration.confectionorHallow = boolean,
+			["confectionorHallow"] => ConfectionWorldGeneration.confection,
+			["SetconfectionorHallow", bool boolean] => ConfectionWorldGeneration.confection = boolean,
+			["GetConfection"] => ConfectionWorldGeneration.confection,
+			["SetConfection", bool boolean] => ConfectionWorldGeneration.confection = boolean,
 
 			//IDs
 			["ConvertsToConfection", int tileID, int num] => ConfectionIDs.Sets.ConvertsToConfection[tileID] = num,
@@ -397,11 +394,11 @@ namespace TheConfectionRebirth
 		{
 			if (self.achievement.Name == ModContent.GetInstance<DrixerMixer>().Achievement.Name)
 			{
-				return ConfectionWorldGeneration.confectionorHallow;
+				return ConfectionWorldGeneration.confection;
 			}
 			else if (self.achievement.Name == "DRAX_ATTAX")
 			{
-				return !ConfectionWorldGeneration.confectionorHallow;
+				return !ConfectionWorldGeneration.confection;
 			}
 			return orig.Invoke(self);
 		}
@@ -686,7 +683,7 @@ namespace TheConfectionRebirth
 
 		private void ItemDropColors(On_CommonCode.orig_ModifyItemDropFromNPC orig, NPC npc, int itemIndex)
 		{
-			Item item = Main.item[itemIndex];
+			WorldItem item = Main.item[itemIndex];
 			if (item.type == ItemID.SharkFin && npc.type == ModContent.NPCType<SacchariteSharpnose>())
 			{
 				item.color = new Color(182, 115, 82, 255);
@@ -707,7 +704,7 @@ namespace TheConfectionRebirth
 			List<IAnimationSegment> _segments = (List<IAnimationSegment>)typeof(CreditsRollComposer).GetField("_segments", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance).GetValue(self);
 			anchorOffset.Y -= 40f;
 			int num = 80;
-			LocalizedText[] array = Language.FindAll(Lang.CreateDialogFilter(sourceCategory + ".", null));
+			LocalizedText[] array = Language.FindAll(Lang.CreateDialogFilter(sourceCategory + "."));
 			for (int i = 0; i < array.Length; i++)
 			{
 				_segments.Add(new Segments.LocalizedTextSegment(startTime + i * num, Language.GetText(sourceCategory + "." + (i + 1)), anchorOffset));
@@ -867,12 +864,12 @@ namespace TheConfectionRebirth
 			return currentType;
 		}
 
-		private int syncKillCount(On_NPCKillsTracker.orig_GetKillCount_NPC orig, NPCKillsTracker self, NPC npc)
+		private int SyncKillCount(On_NPCKillsTracker.orig_GetKillCount_NPC orig, NPCKillsTracker self, NPC npc)
 		{
 			int prevKills = orig.Invoke(self, npc);
 			if (npc.type == ModContent.NPCType<Sprinkling>() || npc.type == ModContent.NPCType<Sprinkler>())
 			{
-				prevKills = NPC.killCount[ModContent.NPCType<Sprinkling>()];
+				return self.GetKillCount(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[ModContent.NPCType<Sprinkling>()]);
 			}
 			return prevKills;
 		}
@@ -963,7 +960,7 @@ namespace TheConfectionRebirth
 			checkBirthdays();
 			if (Main.drunkWorld && Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				ConfectionWorldGeneration.confectionorHallow = !ConfectionWorldGeneration.confectionorHallow;
+				ConfectionWorldGeneration.confection = !ConfectionWorldGeneration.confection;
 			}
 			orig.Invoke(ref stopEvents);
 		}
@@ -1176,7 +1173,7 @@ namespace TheConfectionRebirth
 					Color color = new Color(SherbR, SherbG, SherbB, 255);
 					if (Main.tile[i, j].IsActuated)
 					{
-						color = ConfectionWorldGeneration.ActColor(color, Main.tile[i, j]);
+						color = Main.tile[i, j].actColor(color);
 					}
 					drawdata.finalColor = color;
 				}
@@ -1502,36 +1499,11 @@ namespace TheConfectionRebirth
 			c.GotoNext(MoveType.Before, i => i.MatchLdsfld<WorldGen>("tileCounts"), i => i.MatchLdcI4(0), i => i.MatchLdsfld<WorldGen>("tileCounts"));
 			c.EmitDelegate(() =>
 			{
-				WorldGen.totalSolid2 +=
-				WorldGen.tileCounts[ModContent.TileType<Creamstone>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamGrass>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamGrassMowed>()] +
-				WorldGen.tileCounts[ModContent.TileType<Creamsand>()] +
-				WorldGen.tileCounts[ModContent.TileType<BlueIce>()] +
-				WorldGen.tileCounts[ModContent.TileType<Creamsandstone>()] +
-				WorldGen.tileCounts[ModContent.TileType<HardenedCreamsand>()] +
-				WorldGen.tileCounts[ModContent.TileType<CookieBlock>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamBlock>()] +
-				WorldGen.tileCounts[ModContent.TileType<PinkFairyFloss>()] +
-				WorldGen.tileCounts[ModContent.TileType<PurpleFairyFloss>()] +
-				WorldGen.tileCounts[ModContent.TileType<BlueFairyFloss>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneAmethyst>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneSaphire>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneTopaz>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneRuby>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneDiamond>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneEmerald>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossGreen>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossBrown>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossRed>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossBlue>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossPurple>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossLava>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossKrypton>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossXenon>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossArgon>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossNeon>()] +
-				WorldGen.tileCounts[ModContent.TileType<CreamstoneMossHelium>()];
+				for (int i = 0; i < TileLoader.TileCount; i++) 
+				{
+					if (ConfectionIDs.Sets.IsConfectionPercentTile[i])
+						WorldGen.totalSolid2 += WorldGen.tileCounts[i];
+				}
 			});
 		}
 
@@ -1659,9 +1631,9 @@ namespace TheConfectionRebirth
 		#endregion
 
 		#region World Icon Edit
-		private void ConfectionWorldIconEdit(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed)
+		private void ConfectionWorldIconEdit(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed, bool hasBeenPlayedByActivePlayer, bool isNewlyGenerated)
 		{
-			orig.Invoke(self, data, orderInList, canBePlayed);
+			orig.Invoke(self, data, orderInList, canBePlayed, hasBeenPlayedByActivePlayer, isNewlyGenerated);
 			bool confData = self.Data.TryGetHeaderData(ModContent.GetInstance<ConfectionWorldGeneration>(), out var _data);
 			UIElement WorldIcon = (UIElement)typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(self);
 			WorldFileData Data = (WorldFileData)typeof(AWorldListItem).GetField("_data", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(self);
@@ -1822,13 +1794,18 @@ namespace TheConfectionRebirth
 			c.EmitNewobj(typeof(Rectangle).GetConstructor([typeof(int), typeof(int), typeof(int), typeof(int)]));
 			c.GotoNext(MoveType.Before, i => i.MatchCallvirt<SpriteBatch>("Draw"));
 			c.EmitDelegate((SpriteBatch spriteBatch, Texture2D tex, Vector2 topLeft, Rectangle rect, Color white) => {
-				spriteBatch.Draw(tex, topLeft, rect, white);
-				bool flag = ConfectionWorldGeneration.confectionorHallow;
-				if (WorldGen.drunkWorldGen && Main.rand.NextBool(2))
+				bool flag = ConfectionWorldGeneration.confection;
+				bool flag2 = ConfectionWorldGeneration.generatingRandomGood;
+				if (WorldGen.drunkWorldGen && Main.rand.Next(2) == 0)
 				{
-					flag = !flag;
+					flag = Main.rand.Next(2) == 0;
+					flag2 = Main.rand.Next(4) == 0;
 				}
-				spriteBatch.Draw(flag ? texOuterConfection.Value : texOuterHallow.Value, topLeft, white);
+				if (!flag2)
+				{
+					spriteBatch.Draw(tex, topLeft, rect, white);
+					spriteBatch.Draw(flag ? texOuterConfection.Value : texOuterHallow.Value, topLeft, white);
+				}
 			}); //thanks alf for the delegate :sob:
 			c.EmitLdarg(1);
 			c.EmitDelegate(() =>
@@ -1847,7 +1824,7 @@ namespace TheConfectionRebirth
 		#endregion
 
 		#region PaintScrapperSupport
-		private void MossScapper(On_Player.orig_PlaceThing_PaintScrapper_LongMoss orig, Player self, int x, int y)
+		private void MossScapper(On_Player.orig_PlaceThing_PaintScraper_LongMoss orig, Player self, int x, int y)
 		{
 			orig.Invoke(self, x, y);
 			Tile tile = Main.tile[x, y];
@@ -1923,13 +1900,12 @@ namespace TheConfectionRebirth
 			{
 				itemType = ItemID.RainbowMoss;
 			}
-			int number = Item.NewItem(new EntitySource_ItemUse(self, self.HeldItem), x * 16, y * 16, 16, 16, itemType);
-			NetMessage.SendData(MessageID.SyncItem, -1, -1, null, number, 1f);
+			Item.RequestNewItem(WorldGen.GetItemSource_FromTileBreak(x, y), Utils.ToWorldCoordinates(new Point(x, y), 8f, 8f), itemType, 1, 0, NewItemOwnership.ReserveForLocalPlayer);
 		}
 		#endregion
 
 		#region solution Conversion
-		private void Convert(On_WorldGen.orig_Convert_int_int_int_int_bool_bool orig, int i, int j, int conversionType, int size, bool tiles, bool walls) {
+		private void Convert(On_WorldGen.orig_Convert_int_int_int_bool_bool orig, int i, int j, int conversionType, bool tiles, bool walls) {
 			//Conversion Type:
 			//7 = Forest
 			//6 = Snow
@@ -1939,641 +1915,449 @@ namespace TheConfectionRebirth
 			//2 = Hallow
 			//1 = Corruption
 			//0/default = purity
-			orig.Invoke(i, j, conversionType, size, tiles, walls);
-			for (int k = i - size; k <= i + size; k++) {
-				for (int l = j - size; l <= j + size; l++)
+			orig.Invoke(i, j, conversionType, tiles, walls);
+			if (!WorldGen.InWorld(i, j, 1) || (!tiles && !walls))
+			{
+				return;
+			}
+			Tile theTile = Main.tile[i, j];
+			ushort type = theTile.TileType;
+			ushort wall = theTile.WallType;
+			if (!theTile.HasTile && wall <= 0)
+			{
+				return;
+			}
+			using (ConfectionReflectionUtilities.ConversionRecursionCtor())
+			{
+				if (conversionType == ModContent.GetInstance<ConfectionBiomeConversion>().Type)
 				{
-					if (!WorldGen.InWorld(k, l, 1) || Math.Abs(k - i) + Math.Abs(l - j) >= 6)
+					walls = walls && wall > 0 && WallLoader.Convert(i, i, conversionType);
+					tiles = tiles && theTile.HasTile && TileLoader.Convert(i, j, conversionType);
+					if (walls)
 					{
-						continue;
-					}
-					Tile tile = Main.tile[k, l];
-					int type = tile.TileType;
-					int wall = tile.WallType;
-					bool convertWall = walls && wall > 0 && WallLoader.Convert(k, l, conversionType);
-					bool convertTile = tiles && tile.HasTile && TileLoader.Convert(k, l, conversionType);
-					if (conversionType == ModContent.GetInstance<ConfectionBiomeConversion>().Type)
-					{
-						if (convertWall)
+						#region Walls
+						if (WallID.Sets.Conversion.Stone[wall] && wall != ModContent.WallType<CreamstoneWall>())
 						{
-							#region Walls
-							if (WallID.Sets.Conversion.Stone[wall] && wall != ModContent.WallType<CreamstoneWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneWall>();
-								WorldGen.SquareWallFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.Snow[wall] && wall != ModContent.WallType<CreamWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.Dirt[wall] && wall != ModContent.WallType<CookieWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CookieWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.HardenedSand[wall] && wall != ModContent.WallType<CreamsandstoneWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamsandstoneWall>();
-								WorldGen.SquareWallFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.Sandstone[wall] && wall != ModContent.WallType<HardenedCreamsandWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<HardenedCreamsandWall>();
-								WorldGen.SquareWallFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.Grass[wall] && wall != ModContent.WallType<CreamGrassWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamGrassWall>();
-								WorldGen.SquareWallFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (WallID.Sets.Conversion.Ice[wall] && wall != ModContent.WallType<BlueIceWall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<BlueIceWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (WallID.Sets.Conversion.NewWall1[wall] && wall != ModContent.WallType<Creamstone2Wall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<Creamstone2Wall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (WallID.Sets.Conversion.NewWall2[wall] && wall != ModContent.WallType<Creamstone3Wall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<Creamstone3Wall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (WallID.Sets.Conversion.NewWall3[wall] && wall != ModContent.WallType<Creamstone4Wall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<Creamstone4Wall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (WallID.Sets.Conversion.NewWall4[wall] && wall != ModContent.WallType<Creamstone5Wall>())
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<Creamstone5Wall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (wall == WallID.Cloud)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<PinkFairyFlossWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (wall == WallID.Cave6Unsafe || wall == WallID.Cave6Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CookieStonedWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-								break;
-							}
-							else if (wall == WallID.Cave4Unsafe || wall == WallID.Cave4Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<BlueCreamyMossyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.Cave2Unsafe || wall == WallID.Cave2Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<BrownCreamyMossyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.CaveUnsafe || wall == WallID.Cave1Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<GreenCreamyMossyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.Cave5Unsafe || wall == WallID.Cave5Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<PurpleCreamyMossyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.Cave3Unsafe || wall == WallID.Cave3Echo)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<RedCreamyMossyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.AmethystUnsafe || wall == WallID.AmethystEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneAmethystWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.TopazUnsafe || wall == WallID.TopazEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneTopazWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.SapphireUnsafe || wall == WallID.SapphireEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneSapphireWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.EmeraldUnsafe || wall == WallID.EmeraldEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneEmeraldWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.RubyUnsafe || wall == WallID.RubyEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneRubyWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == WallID.DiamondUnsafe || wall == WallID.DiamondEcho)
-							{
-								Main.tile[k, l].WallType = (ushort)ModContent.WallType<CreamstoneDiamondWall>();
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneWall>());
+						}
+						else if (WallID.Sets.Conversion.Snow[wall] && wall != ModContent.WallType<CreamWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamWall>());
+						}
+						else if (WallID.Sets.Conversion.Dirt[wall] && wall != ModContent.WallType<CookieWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CookieWall>());
+						}
+						else if (WallID.Sets.Conversion.HardenedSand[wall] && wall != ModContent.WallType<CreamsandstoneWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamsandstoneWall>());
+						}
+						else if (WallID.Sets.Conversion.Sandstone[wall] && wall != ModContent.WallType<HardenedCreamsandWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<HardenedCreamsandWall>());
+						}
+						else if (WallID.Sets.Conversion.Grass[wall] && wall != ModContent.WallType<CreamGrassWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamGrassWall>());
+						}
+						else if (WallID.Sets.Conversion.Ice[wall] && wall != ModContent.WallType<OrangeIceWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<OrangeIceWall>());
+						}
+						else if (WallID.Sets.Conversion.NewWall1[wall] && wall != ModContent.WallType<Creamstone2Wall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<Creamstone2Wall>());
+						}
+						else if (WallID.Sets.Conversion.NewWall2[wall] && wall != ModContent.WallType<Creamstone3Wall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<Creamstone3Wall>());
+						}
+						else if (WallID.Sets.Conversion.NewWall3[wall] && wall != ModContent.WallType<Creamstone4Wall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<Creamstone4Wall>());
+						}
+						else if (WallID.Sets.Conversion.NewWall4[wall] && wall != ModContent.WallType<Creamstone5Wall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<Creamstone5Wall>());
+						}
+						else if (wall == WallID.Cloud)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<PinkFairyFlossWall>());
+						}
+						else if (wall == WallID.Cave6Unsafe || wall == WallID.Cave6Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CookieStonedWall>());
+						}
+						else if (wall == WallID.Cave4Unsafe || wall == WallID.Cave4Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<BlueCreamyMossyWall>());
+						}
+						else if (wall == WallID.Cave2Unsafe || wall == WallID.Cave2Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<BrownCreamyMossyWall>());
+						}
+						else if (wall == WallID.CaveUnsafe || wall == WallID.Cave1Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<GreenCreamyMossyWall>());
+						}
+						else if (wall == WallID.Cave5Unsafe || wall == WallID.Cave5Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<PurpleCreamyMossyWall>());
+						}
+						else if (wall == WallID.Cave3Unsafe || wall == WallID.Cave3Echo)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<RedCreamyMossyWall>());
+						}
+						else if (wall == WallID.AmethystUnsafe || wall == WallID.AmethystEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneAmethystWall>());
+						}
+						else if (wall == WallID.TopazUnsafe || wall == WallID.TopazEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneTopazWall>());
+						}
+						else if (wall == WallID.SapphireUnsafe || wall == WallID.SapphireEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneSapphireWall>());
+						}
+						else if (wall == WallID.EmeraldUnsafe || wall == WallID.EmeraldEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneEmeraldWall>());
+						}
+						else if (wall == WallID.RubyUnsafe || wall == WallID.RubyEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneRubyWall>());
+						}
+						else if (wall == WallID.DiamondUnsafe || wall == WallID.DiamondEcho)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(ModContent.GetInstance<ConfectionBiomeConversion>().Type, i, j, ref theTile, ModContent.WallType<CreamstoneDiamondWall>());
+						}
 						#endregion
+					}
+					if (tiles)
+					{
+						#region TileIDConversions
+						if (type == TileID.Torches && TileID.Sets.Conversion.Torch(theTile, conversionType))
+						{
+							// We dont use Convert_ActuallyConvertTorch here due it hardcoding the use of tileID 4
+							theTile.TileType = (ushort)ModContent.TileType<ConfectionTorch>();
+							theTile.TileFrameY = 0;
+							WorldGen.SquareTileFrame(i, j, true);
+							NetMessage.SendTileSquare(-1, i, j, 1);
+						}
+						else if (TileID.Sets.Conversion.Stone[type] && type != ModContent.TileType<Creamstone>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<Creamstone>());
+						}
+						else if (TileID.Sets.Conversion.Sand[type] && type != ModContent.TileType<Creamsand>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<Creamsand>());
+						}
+						else if (TileID.Sets.Conversion.Grass[type] && type != ModContent.TileType<CreamGrass>() && type != ModContent.TileType<GolfGrassConfected>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamGrass>());
+						}
+						else if (TileID.Sets.Conversion.Ice[type] && type != ModContent.TileType<OrangeIce>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<OrangeIce>());
+						}
+						else if (TileID.Sets.Conversion.Sandstone[type] && type != ModContent.TileType<Creamsandstone>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<Creamsandstone>());
+						}
+						else if (TileID.Sets.Conversion.HardenedSand[type] && type != ModContent.TileType<HardenedCreamsand>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<HardenedCreamsand>());
+						}
+						else if (TileID.Sets.Conversion.Dirt[type] && type != ModContent.TileType<CookieBlock>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CookieBlock>());
+						}
+						else if (TileID.Sets.Conversion.Snow[type] && type != ModContent.TileType<CreamBlock>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamBlock>());
+						}
+						else if (TileID.Sets.Conversion.GolfGrass[type] && type != ModContent.TileType<GolfGrassConfected>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<GolfGrassConfected>());
+						}
+						else if (TileID.Sets.Conversion.Thorn[type])
+						{
+							WorldGen.KillTile(i, j);
+							if (Main.netMode == NetmodeID.MultiplayerClient)
+							{
+								NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j);
+							}
+						}
+						#endregion
+
+						#region ManualTileConverting
+						else if (type == TileID.Ruby)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneRuby>());
+						}
+						else if (type == TileID.Sapphire)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneSaphire>());
+						}
+						else if (type == TileID.Diamond)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneDiamond>());
+						}
+						else if (type == TileID.Emerald)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneEmerald>());
+						}
+						else if (type == TileID.Amethyst)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneAmethyst>());
+						}
+						else if (type == TileID.Topaz)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneTopaz>());
+						}
+						else if (type == TileID.Cloud)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<PinkFairyFloss>());
+						}
+						else if (type == TileID.RainCloud)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<PurpleFairyFloss>());
+						}
+						else if (type == TileID.SnowCloud)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<BlueFairyFloss>());
+						}
+						else if (type == TileID.GreenMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossGreen>());
+						}
+						else if (type == TileID.BrownMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossBrown>());
+						}
+						else if (type == TileID.RedMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossRed>());
+						}
+						else if (type == TileID.BlueMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossBlue>());
+						}
+						else if (type == TileID.PurpleMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossPurple>());
+						}
+						else if (type == TileID.LavaMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossLava>());
+						}
+						else if (type == TileID.KryptonMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossKrypton>());
+						}
+						else if (type == TileID.XenonMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossXenon>());
+						}
+						else if (type == TileID.ArgonMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossArgon>());
+						}
+						else if (type == TileID.VioletMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossNeon>());
+						}
+						else if (type == TileID.RainbowMoss)
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CreamstoneMossHelium>());
 						}
 
-						if (convertTile)
+						if (type == TileID.Mud && (Main.tile[i - 1, j].TileType == ModContent.TileType<CreamGrass>() || Main.tile[i + 1, j].TileType == ModContent.TileType<CreamGrass>() || Main.tile[i, j - 1].TileType == ModContent.TileType<CreamGrass>() || Main.tile[i, j + 1].TileType == ModContent.TileType<CreamGrass>()))
 						{
-							#region TileIDConversions
-							if (TileID.Sets.Conversion.Stone[type] && type != ModContent.TileType<Creamstone>())
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, ModContent.TileType<CookieBlock>());
+						}
+						#endregion
+					}
+				}
+				else
+				{
+					if (walls)
+					{
+						if (conversionType == BiomeConversionID.Purity)
+						{
+							if (wall == ModContent.WallType<CreamGrassWall>() || wall == ModContent.WallType<CreamGrassWallSafe>())
 							{
-								WorldGen.TryKillingTreesAboveIfTheyWouldBecomeInvalid(k, l, ModContent.TileType<Creamstone>());
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<Creamstone>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Sand[type] && type != ModContent.TileType<Creamsand>())
-							{
-								WorldGen.TryKillingTreesAboveIfTheyWouldBecomeInvalid(k, l, ModContent.TileType<Creamsand>());
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<Creamsand>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Grass[type] && type != ModContent.TileType<CreamGrass>() && type != ModContent.TileType<CreamGrassMowed>())
-							{
-								WorldGen.TryKillingTreesAboveIfTheyWouldBecomeInvalid(k, l, ModContent.TileType<CreamGrass>());
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamGrass>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Ice[type] && type != ModContent.TileType<BlueIce>())
-							{
-								WorldGen.TryKillingTreesAboveIfTheyWouldBecomeInvalid(k, l, ModContent.TileType<BlueIce>());
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<BlueIce>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Sandstone[type] && type != ModContent.TileType<Creamsandstone>())
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<Creamsandstone>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.HardenedSand[type] && type != ModContent.TileType<HardenedCreamsand>())
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<HardenedCreamsand>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Dirt[type] && type != ModContent.TileType<CookieBlock>())
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CookieBlock>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Snow[type] && type != ModContent.TileType<CreamBlock>())
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamBlock>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.GolfGrass[type] && type != ModContent.TileType<CreamGrassMowed>())
-							{
-								WorldGen.TryKillingTreesAboveIfTheyWouldBecomeInvalid(k, l, ModContent.TileType<CreamGrassMowed>());
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamGrassMowed>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (TileID.Sets.Conversion.Thorn[type])
-							{
-								WorldGen.KillTile(k, l);
-								if (Main.netMode == NetmodeID.MultiplayerClient)
+								ushort newType5 = WallID.JungleUnsafe;
+								if (j < Main.worldSurface)
 								{
-									NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, k, l);
+									newType5 = ((WorldGen.genRand.Next(10) != 0) ? WallID.GrassUnsafe : WallID.FlowerUnsafe);
 								}
+								ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, newType5);
 							}
-							#endregion
+						}
 
-							#region ManualTileConverting
-							else if (Main.tile[k, l].TileType == TileID.Ruby)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneRuby>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Sapphire)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneSaphire>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Diamond)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneDiamond>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Emerald)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneEmerald>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Amethyst)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneAmethyst>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Topaz)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneTopaz>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.Cloud)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<PinkFairyFloss>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.RainCloud)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<PurpleFairyFloss>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.SnowCloud)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<BlueFairyFloss>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.GreenMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossGreen>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.BrownMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossBrown>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.RedMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossRed>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.BlueMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossBlue>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.PurpleMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossPurple>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.LavaMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossLava>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.KryptonMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossKrypton>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.XenonMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossXenon>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.ArgonMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossArgon>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.VioletMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossNeon>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == TileID.RainbowMoss)
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CreamstoneMossHelium>();
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-
-							if (type == TileID.Mud && (Main.tile[k - 1, l].TileType == ModContent.TileType<CreamGrass>() || Main.tile[k + 1, l].TileType == ModContent.TileType<CreamGrass>() || Main.tile[k, l - 1].TileType == ModContent.TileType<CreamGrass>() || Main.tile[k, l + 1].TileType == ModContent.TileType<CreamGrass>()))
-							{
-								Main.tile[k, l].TileType = (ushort)ModContent.TileType<CookieBlock>();
-								WorldGen.SquareTileFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l);
-							}
-							#endregion
+						if (wall == ModContent.WallType<CookieWall>() || wall == ModContent.WallType<CookieWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.DirtUnsafe);
+						}
+						else if (wall == ModContent.WallType<CookieStonedWall>() || wall == ModContent.WallType<CookieStonedWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cave6Unsafe);
+						}
+						else if (wall == ModContent.WallType<PinkFairyFlossWall>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cloud);
+						}
+						else if (wall == ModContent.WallType<BlueCreamyMossyWall>() || wall == ModContent.WallType<BlueCreamyMossyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cave4Unsafe);
+						}
+						else if (wall == ModContent.WallType<BrownCreamyMossyWall>() || wall == ModContent.WallType<BrownCreamyMossyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cave2Unsafe);
+						}
+						else if (wall == ModContent.WallType<GreenCreamyMossyWall>() || wall == ModContent.WallType<GreenCreamyMossyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.CaveUnsafe);
+						}
+						else if (wall == ModContent.WallType<PurpleCreamyMossyWall>() || wall == ModContent.WallType<PurpleCreamyMossyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cave5Unsafe);
+						}
+						else if (wall == ModContent.WallType<RedCreamyMossyWall>() || wall == ModContent.WallType<RedCreamyMossyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.Cave3Unsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneAmethystWall>() || wall == ModContent.WallType<CreamstoneAmethystWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.AmethystUnsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneTopazWall>() || wall == ModContent.WallType<CreamstoneTopazWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.TopazUnsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneSapphireWall>() || wall == ModContent.WallType<CreamstoneSapphireWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.SapphireUnsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneEmeraldWall>() || wall == ModContent.WallType<CreamstoneEmeraldWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.EmeraldUnsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneRubyWall>() || wall == ModContent.WallType<CreamstoneRubyWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.RubyUnsafe);
+						}
+						else if (wall == ModContent.WallType<CreamstoneDiamondWall>() || wall == ModContent.WallType<CreamstoneDiamondWallSafe>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertWall(conversionType, i, j, ref theTile, WallID.DiamondUnsafe);
 						}
 					}
-					else
+
+					if (tiles)
 					{
-						if (convertWall)
+						if (type == ModContent.TileType<CookieBlock>())
 						{
-							if (conversionType == BiomeConversionID.Purity)
-							{
-								if (wall == ModContent.WallType<CreamGrassWall>() || wall == ModContent.WallType<CreamGrassWallArtificial>())
-								{
-									if ((double)l < Main.worldSurface)
-									{
-										if (WorldGen.genRand.Next(10) == 0)
-										{
-											tile.WallType = WallID.FlowerUnsafe;
-										}
-										else
-										{
-											tile.WallType = WallID.GrassUnsafe;
-										}
-									}
-									else
-									{
-										tile.WallType = WallID.JungleUnsafe;
-									}
-									WorldGen.SquareWallFrame(k, l);
-									NetMessage.SendTileSquare(-1, k, l);
-								}
-							}
-
-							if (wall == ModContent.WallType<CookieWall>() || wall == ModContent.WallType<CookieWallArtificial>())
-							{
-								Main.tile[k, l].WallType = WallID.DirtUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CookieStonedWall>() || wall == ModContent.WallType<CookieStonedWallArtificial>())
-							{
-								Main.tile[k, l].WallType = WallID.Cave6Unsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<PinkFairyFlossWall>())
-							{
-								Main.tile[k, l].WallType = WallID.Cloud;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<BlueCreamyMossyWall>() || wall == ModContent.WallType<BlueCreamyMossyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.Cave4Unsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<BrownCreamyMossyWall>() || wall == ModContent.WallType<BrownCreamyMossyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.Cave2Unsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<GreenCreamyMossyWall>() || wall == ModContent.WallType<GreenCreamyMossyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.CaveUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<PurpleCreamyMossyWall>() || wall == ModContent.WallType<PurpleCreamyMossyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.Cave5Unsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<RedCreamyMossyWall>() || wall == ModContent.WallType<RedCreamyMossyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.Cave3Unsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneAmethystWall>() || wall == ModContent.WallType<CreamstoneAmethystWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.AmethystUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneTopazWall>() || wall == ModContent.WallType<CreamstoneTopazWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.TopazUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneSapphireWall>() || wall == ModContent.WallType<CreamstoneSapphireWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.SapphireUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneEmeraldWall>() || wall == ModContent.WallType<CreamstoneEmeraldWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.EmeraldUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneRubyWall>() || wall == ModContent.WallType<CreamstoneRubyWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.RubyUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (wall == ModContent.WallType<CreamstoneDiamondWall>() || wall == ModContent.WallType<CreamstoneDiamondWallSafe>())
-							{
-								Main.tile[k, l].WallType = WallID.DiamondUnsafe;
-								WorldGen.SquareWallFrame(k, l);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Dirt);
 						}
-
-						if (convertTile) 
+						else if (type == ModContent.TileType<CreamBlock>())
 						{
-							if (type == ModContent.TileType<CookieBlock>())
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.SnowBlock);
+						}
+						else if (type == ModContent.TileType<CreamstoneRuby>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Ruby);
+						}
+						else if (type == ModContent.TileType<CreamstoneSaphire>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Sapphire);
+						}
+						else if (type == ModContent.TileType<CreamstoneDiamond>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Diamond);
+						}
+						else if (type == ModContent.TileType<CreamstoneEmerald>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Emerald);
+						}
+						else if (type == ModContent.TileType<CreamstoneAmethyst>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Amethyst);
+						}
+						else if (type == ModContent.TileType<CreamstoneTopaz>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Topaz);
+						}
+						else if (type == ModContent.TileType<PinkFairyFloss>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.Cloud);
+						}
+						else if (type == ModContent.TileType<PurpleFairyFloss>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.RainCloud);
+						}
+						else if (type == ModContent.TileType<BlueFairyFloss>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.SnowCloud);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossGreen>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.GreenMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossBrown>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.BrownMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossRed>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.RedMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossBlue>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.BlueMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossPurple>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.PurpleMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossLava>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.LavaMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossKrypton>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.KryptonMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossXenon>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.XenonMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossArgon>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.ArgonMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossNeon>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.VioletMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<CreamstoneMossHelium>())
+						{
+							ConfectionReflectionUtilities.Convert_ActuallyConvertTile(conversionType, i, j, ref theTile, TileID.RainbowMoss);
+						}
+						else if (type == (ushort)ModContent.TileType<SacchariteBlock>() || type == (ushort)ModContent.TileType<EnchantedSacchariteBlock>())
+						{
+							if (Main.rand.NextBool(3))
 							{
-								Main.tile[k, l].TileType = TileID.Dirt;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
+								WorldGen.KillTile(i, j);
 							}
-							else if (type == ModContent.TileType<CreamBlock>())
+							else
 							{
-								Main.tile[k, l].TileType = TileID.SnowBlock;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
+								WorldGen.KillTile(i, j, noItem: true);
 							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneRuby>())
+							if (Main.netMode == NetmodeID.MultiplayerClient)
 							{
-								Main.tile[k, l].TileType = TileID.Ruby;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneSaphire>())
-							{
-								Main.tile[k, l].TileType = TileID.Sapphire;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneDiamond>())
-							{
-								Main.tile[k, l].TileType = TileID.Diamond;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneEmerald>())
-							{
-								Main.tile[k, l].TileType = TileID.Emerald;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneAmethyst>())
-							{
-								Main.tile[k, l].TileType = TileID.Amethyst;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<CreamstoneTopaz>())
-							{
-								Main.tile[k, l].TileType = TileID.Topaz;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<PinkFairyFloss>())
-							{
-								Main.tile[k, l].TileType = TileID.Cloud;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<PurpleFairyFloss>())
-							{
-								Main.tile[k, l].TileType = TileID.RainCloud;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == ModContent.TileType<BlueFairyFloss>())
-							{
-								Main.tile[k, l].TileType = TileID.SnowCloud;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossGreen>())
-							{
-								Main.tile[k, l].TileType = TileID.GreenMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossBrown>())
-							{
-								Main.tile[k, l].TileType = TileID.BrownMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossRed>())
-							{
-								Main.tile[k, l].TileType = TileID.RedMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossBlue>())
-							{
-								Main.tile[k, l].TileType = TileID.BlueMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossPurple>())
-							{
-								Main.tile[k, l].TileType = TileID.PurpleMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossLava>())
-							{
-								Main.tile[k, l].TileType = TileID.LavaMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossKrypton>())
-							{
-								Main.tile[k, l].TileType = TileID.KryptonMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossXenon>())
-							{
-								Main.tile[k, l].TileType = TileID.XenonMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossArgon>())
-							{
-								Main.tile[k, l].TileType = TileID.ArgonMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossNeon>())
-							{
-								Main.tile[k, l].TileType = TileID.VioletMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<CreamstoneMossHelium>())
-							{
-								Main.tile[k, l].TileType = TileID.RainbowMoss;
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
-							}
-							else if (Main.tile[k, l].TileType == (ushort)ModContent.TileType<SacchariteBlock>() || Main.tile[k, l].TileType == (ushort)ModContent.TileType<EnchantedSacchariteBlock>())
-							{
-								if (Main.rand.NextBool(3))
-								{
-									WorldGen.KillTile(k, l);
-								}
-								else
-								{
-									WorldGen.KillTile(k, l, noItem: true);
-								}
-								WorldGen.SquareTileFrame(k, l, true);
-								NetMessage.SendTileSquare(-1, k, l, 1);
+								NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j);
 							}
 						}
 					}
@@ -2602,7 +2386,7 @@ namespace TheConfectionRebirth
 			});
 		}
 
-		private bool On_Sandstorm_ShouldSandstormDustPersist(On_Sandstorm.orig_ShouldSandstormDustPersist orig)
+		private bool ShowSandstormVisuals(On_Sandstorm.orig_ShowSandstormVisuals orig)
 		{
 			if (Sandstorm.Happening && Main.LocalPlayer.ZoneSandstorm && (Main.bgStyle == 2 || Main.bgStyle == 5 || Main.bgStyle == ModContent.GetInstance<ConfectionSandSurfaceBackgroundStyle>().Slot))
 			{
@@ -2731,26 +2515,20 @@ namespace TheConfectionRebirth
 		#endregion
 
 		#region SmartCursorBeans
-		private void CreamBeansSmartCursor(On_SmartCursorHelper.orig_Step_GrassSeeds orig, object providedInfo, ref int focusedX, ref int focusedY) {
+		private void CreamBeansSmartCursor(On_SmartCursorHelper.orig_Step_GrassSeeds orig, SmartCursorHelper.SmartCursorUsageInfo providedInfo, ref int focusedX, ref int focusedY) 
+		{
 			orig.Invoke(providedInfo, ref focusedX, ref focusedY);
-			var SmartCursorUsageInfo = typeof(SmartCursorHelper).GetNestedType("SmartCursorUsageInfo", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
-			Item item = (Item)SmartCursorUsageInfo.GetField("item", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableStartX = (int)SmartCursorUsageInfo.GetField("reachableStartX", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableEndX = (int)SmartCursorUsageInfo.GetField("reachableEndX", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableStartY = (int)SmartCursorUsageInfo.GetField("reachableStartY", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableEndY = (int)SmartCursorUsageInfo.GetField("reachableEndY", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			Vector2 mouse = (Vector2)SmartCursorUsageInfo.GetField("mouse", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			List<Tuple<int, int>> _targets = (List<Tuple<int, int>>)typeof(SmartCursorHelper).GetField("_targets", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public).GetValue(null);
+			List<Tuple<int, int>> _targets = ConfectionReflectionUtilities.GetTargets();
 			if (focusedX > -1 || focusedY > -1) {
 				return;
 			}
-			int type = item.type;
+			int type = providedInfo.item.type;
 			if ((type < 0 || !ItemID.Sets.GrassSeeds[type]) && type != ModContent.ItemType<Items.Placeable.CreamBeans>()) {
 				return;
 			}
 			_targets.Clear();
-			for (int i = reachableStartX; i <= reachableEndX; i++) {
-				for (int j = reachableStartY; j <= reachableEndY; j++) {
+			for (int i = providedInfo.reachableStartX; i <= providedInfo.reachableEndX; i++) {
+				for (int j = providedInfo.reachableStartY; j <= providedInfo.reachableEndY; j++) {
 					Tile tile = Main.tile[i, j];
 					bool flag = !Main.tile[i - 1, j].HasTile || !Main.tile[i, j + 1].HasTile || !Main.tile[i + 1, j].HasTile || !Main.tile[i, j - 1].HasTile;
 					bool flag2 = !Main.tile[i - 1, j - 1].HasTile || !Main.tile[i - 1, j + 1].HasTile || !Main.tile[i + 1, j + 1].HasTile || !Main.tile[i + 1, j - 1].HasTile;
@@ -2769,13 +2547,13 @@ namespace TheConfectionRebirth
 				float num = -1f;
 				Tuple<int, int> tuple = _targets[0];
 				for (int k = 0; k < _targets.Count; k++) {
-					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, mouse);
+					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, providedInfo.mouse);
 					if (num == -1f || num2 < num) {
 						num = num2;
 						tuple = _targets[k];
 					}
 				}
-				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, reachableStartX, reachableStartY, reachableEndX, reachableEndY)) {
+				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY)) {
 					focusedX = tuple.Item1;
 					focusedY = tuple.Item2;
 				}
@@ -2785,42 +2563,31 @@ namespace TheConfectionRebirth
 		#endregion
 
 		#region LAAAAAAWWWWWWNNNNNMOWWWWWWAAAAAAA!!!!!
-		private void LawnSpawnPrevention(ILContext il) {
+		private void LawnSpawnPrevention(ILContext il) 
+		{
 			ILCursor c = new(il);
-			c.GotoNext(
-				MoveType.After,
-				i => i.MatchLdloca(9),
-				i => i.MatchLdloc(77),
-				i => i.MatchStfld<NPCSpawnInfo>("PlayerFloorY"));
-			c.EmitLdloc(6); //num35
-			c.EmitLdloca(2); // ref flag12
-			c.EmitDelegate((int num35, ref bool flag12) => {
-				if (num35 == ModContent.TileType<CreamGrassMowed>() && !Main.bloodMoon && !Main.eclipse && Main.invasionType <= 0 && !Main.pumpkinMoon && !Main.snowMoon && !Main.slimeRain && Main.rand.Next(100) < 10) {
-					flag12 = false;
+			c.GotoNext(MoveType.After, i => i.MatchLdarg(3), i => i.MatchLdcI4(TileID.GolfGrass));
+			c.EmitLdarg(3);
+			c.EmitDelegate((bool isTileMowed, int tileType) =>
+			{
+				if (tileType == ModContent.TileType<GolfGrassConfected>())
+				{
+					return true;
 				}
+				return isTileMowed;
 			});
 		}
 
-		private void SMARTLAWWWWWWNNNNNMOWWWWAAAAASSSSS(On_SmartCursorHelper.orig_Step_LawnMower orig, object providedInfo, ref int fX, ref int fY) {
+		private void SMARTLAWWWWWWNNNNNMOWWWWAAAAASSSSS(On_SmartCursorHelper.orig_Step_LawnMower orig, SmartCursorHelper.SmartCursorUsageInfo providedInfo, ref int fX, ref int fY) 
+		{
 			orig.Invoke(providedInfo, ref fX, ref fY);
-			var SmartCursorUsageInfo = typeof(SmartCursorHelper).GetNestedType("SmartCursorUsageInfo", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
-			Item item = (Item)SmartCursorUsageInfo.GetField("item", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int screenTargetX = (int)SmartCursorUsageInfo.GetField("screenTargetX", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int screenTargetY = (int)SmartCursorUsageInfo.GetField("screenTargetY", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableStartX = (int)SmartCursorUsageInfo.GetField("reachableStartX", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableEndX = (int)SmartCursorUsageInfo.GetField("reachableEndX", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableStartY = (int)SmartCursorUsageInfo.GetField("reachableStartY", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			int reachableEndY = (int)SmartCursorUsageInfo.GetField("reachableEndY", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			Vector2 mouse = (Vector2)SmartCursorUsageInfo.GetField("mouse", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance).GetValue(providedInfo);
-			List<Tuple<int, int>> _targets = (List<Tuple<int, int>>)typeof(SmartCursorHelper).GetField("_targets", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public).GetValue(null);
-			_ = screenTargetX;
-			_ = screenTargetY;
-			if (item.type != 4049 || fX != -1 || fY != -1) {
+			List<Tuple<int, int>> _targets = ConfectionReflectionUtilities.GetTargets();
+			if (providedInfo.item.type != ItemID.LawnMower || fX != -1 || fY != -1) {
 				return;
 			}
 			_targets.Clear();
-			for (int i = reachableStartX; i <= reachableEndX; i++) {
-				for (int j = reachableStartY; j <= reachableEndY; j++) {
+			for (int i = providedInfo.reachableStartX; i <= providedInfo.reachableEndX; i++) {
+				for (int j = providedInfo.reachableStartY; j <= providedInfo.reachableEndY; j++) {
 					Tile tile = Main.tile[i, j];
 					if (tile.HasTile && (tile.TileType == ModContent.TileType<CreamGrass>())) {
 						_targets.Add(new Tuple<int, int>(i, j));
@@ -2831,13 +2598,13 @@ namespace TheConfectionRebirth
 				float num = -1f;
 				Tuple<int, int> tuple = _targets[0];
 				for (int k = 0; k < _targets.Count; k++) {
-					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, mouse);
+					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, providedInfo.mouse);
 					if (num == -1f || num2 < num) {
 						num = num2;
 						tuple = _targets[k];
 					}
 				}
-				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, reachableStartX, reachableStartY, reachableEndX, reachableEndY)) {
+				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY)) {
 					fX = tuple.Item1;
 					fY = tuple.Item2;
 				}
@@ -2845,13 +2612,14 @@ namespace TheConfectionRebirth
 			_targets.Clear();
 		}
 
-		private void LAWWWWNNNNMOOOWWWWWWAAAAAA(On_Player.orig_MowGrassTile orig, Player self, Vector2 thePos) {
+		private void LAWWWWNNNNMOOOWWWWWWAAAAAA(On_Player.orig_MowGrassTile orig, Player self, Vector2 thePos) 
+		{
 			orig.Invoke(self, thePos);
 			Point point = thePos.ToTileCoordinates();
 			Tile tile = Main.tile[point.X, point.Y];
 			ushort num = 0;
 			if (tile.TileType == ModContent.TileType<CreamGrass>()) {
-				num = (ushort)ModContent.TileType<CreamGrassMowed>();
+				num = (ushort)ModContent.TileType<GolfGrassConfected>();
 			}
 			if (num != 0) {
 				int num2 = WorldGen.KillTile_GetTileDustAmount(fail: true, tile, point.X, point.Y);
@@ -2961,16 +2729,17 @@ namespace TheConfectionRebirth
 			}
 		}
 
-		private void LilyPadDrawingPreventer(On_TileDrawing.orig_DrawSingleTile orig, TileDrawing self, Terraria.DataStructures.TileDrawInfo drawData, bool solidLayer, int waterStyleOverride, Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY) {
-			drawData.tileCache = Main.tile[tileX, tileY]; //Doesnt quite work yet, probably something to do with lilypads being drawn elsewhere (not inside of TileDrawing), probs use vs to look for any instance of LilyPad or 518
-			drawData.typeCache = drawData.tileCache.TileType;
-			drawData.tileFrameX = drawData.tileCache.TileFrameX;
-			drawData.tileFrameY = drawData.tileCache.TileFrameY;
-			drawData.tileLight = Lighting.GetColor(tileX, tileY);
-			if (drawData.tileCache.LiquidAmount > 0 && drawData.tileCache.TileType == ModContent.TileType<CreamLilyPads>()) {
+		private void LilyPadDrawingPreventer(On_TileDrawing.orig_DrawSingleTile orig, TileDrawing self, Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY) {
+			TileDrawInfo tileDrawInfo = new TileDrawInfo();
+			tileDrawInfo.tileCache = Main.tile[tileX, tileY]; //Doesnt quite work yet, probably something to do with lilypads being drawn elsewhere (not inside of TileDrawing), probs use vs to look for any instance of LilyPad or 518
+			tileDrawInfo.typeCache = tileDrawInfo.tileCache.TileType; // What? - Lion 2026
+			tileDrawInfo.tileFrameX = tileDrawInfo.tileCache.TileFrameX;
+			tileDrawInfo.tileFrameY = tileDrawInfo.tileCache.TileFrameY;
+			tileDrawInfo.tileLight = Lighting.GetColor(tileX, tileY);
+			if (tileDrawInfo.tileCache.LiquidAmount > 0 && tileDrawInfo.tileCache.TileType == ModContent.TileType<CreamLilyPads>()) {
 				return;
 			}
-			orig.Invoke(self, drawData, solidLayer, waterStyleOverride, screenPosition, screenOffset, tileX, tileY);
+			orig.Invoke(self, screenPosition, screenOffset, tileX, tileY);
 		}
 
 		private void PlaceLilyPadEdit(ILContext il) {
@@ -3003,7 +2772,7 @@ namespace TheConfectionRebirth
 			c.EmitLdloc(5); //type
 			c.EmitLdloca(6); //ref num5
 			c.EmitDelegate((int type, ref int num5) => {
-				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<CreamGrassMowed>() || type == ModContent.TileType<Creamsand>()) {
+				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<GolfGrassConfected>() || type == ModContent.TileType<Creamsand>()) {
 					num5 = ModContent.TileType<CreamLilyPads>();
 				}
 			});
@@ -3105,15 +2874,15 @@ namespace TheConfectionRebirth
 					}
 					else if (tileSafely.HasTile && !TileID.Sets.Platforms[tileSafely.TileType] && (!Main.tileSolid[tileSafely.TileType] || Main.tileSolidTop[tileSafely.TileType])) {
 						WorldGen.KillTile(x, y);
-						if (Main.netMode == 2) {
-							NetMessage.SendData(17, -1, -1, null, 0, x, y);
+						if (Main.netMode == NetmodeID.Server) {
+							NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, x, y);
 						}
 					}
 				}
 			});
 			c.EmitLdloc(1); //type
 			c.EmitDelegate((int type) => {
-				return type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<Creamsand>() || type == ModContent.TileType<CreamGrassMowed>();
+				return type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<Creamsand>() || type == ModContent.TileType<GolfGrassConfected>();
 			});
 			c.EmitBrfalse(IL_0000);
 			c.EmitRet(); //return
@@ -3189,7 +2958,7 @@ namespace TheConfectionRebirth
 			c.EmitLdloc(6); //type
 			c.EmitLdloca(7); //ref num5
 			c.EmitDelegate((int type, ref int num5) => {
-				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<CreamGrassMowed>() || type == ModContent.TileType<Creamsand>()) {
+				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<GolfGrassConfected>() || type == ModContent.TileType<Creamsand>()) {
 					num5 = ModContent.TileType<CreamCattails>();
 				}
 			});
@@ -3239,7 +3008,7 @@ namespace TheConfectionRebirth
 			c.EmitLdloc(5); //type
 			c.EmitLdloca(6); //ref num5
 			c.EmitDelegate((int type, ref int num5) => { //injects this delegate just before the switch to set num5 to the TileFrameY
-				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<CreamGrassMowed>() || type == ModContent.TileType<Creamsand>()) { 
+				if (type == ModContent.TileType<CreamGrass>() || type == ModContent.TileType<GolfGrassConfected>() || type == ModContent.TileType<Creamsand>()) { 
 					num5 = ModContent.TileType<CreamCattails>(); 
 				}
 			}); //num5 is usually used for tileframeY of the cattail type (normal, desert, hallow(unused), corruption, crimson, mushroom)
@@ -3406,7 +3175,7 @@ namespace TheConfectionRebirth
 					}
 					if (tile.LiquidAmount > 0 || tile.CheckingLiquid) {
 						int num5 = Type; 
-						if (!TileID.Sets.Torch[Type]) {
+						if (!TileID.Sets.Torches[Type]) {
 							if (num5 <= ModContent.TileType<CreamSeaOats>()) {
 								if (num5 == ModContent.TileType<CreamSeaOats>()) {
 									return false;
@@ -3421,7 +3190,7 @@ namespace TheConfectionRebirth
 						WorldGen.PlaceCatTail(i, j);
 					}
 					else if (Type == ModContent.TileType<CreamSeaOats>()) {
-						ConfectionWorldGeneration.PlantSeaOat(i, j);
+						ConfectionReflectionUtilities.PlantSeaOat(i, j);
 					}
 				}
 			}
@@ -3573,7 +3342,7 @@ namespace TheConfectionRebirth
 			bool flag = orig.Invoke(x, y, typeAttemptedToPlace);
 			Tile tile = Main.tile[x, y + 1];
 			if (tile.HasTile && tile.Slope == 0 && !tile.IsHalfBlock) {
-				if ((tile.TileType == ModContent.TileType<CreamGrass>() || tile.TileType == ModContent.TileType<CreamGrassMowed>()) && typeAttemptedToPlace == ModContent.TileType<CreamGrass_Foliage>()) {
+				if ((tile.TileType == ModContent.TileType<CreamGrass>() || tile.TileType == ModContent.TileType<GolfGrassConfected>()) && typeAttemptedToPlace == ModContent.TileType<CreamGrass_Foliage>()) {
 					flag = true;
 				}
 			}
@@ -3615,7 +3384,7 @@ namespace TheConfectionRebirth
 				c.EmitLdloc1(); //num2
 				c.EmitLdloc0(); //num
 				c.EmitDelegate((int num2, int num) => {
-					return (!(num2 != ModContent.TileType<CreamGrass_Foliage>() || num == ModContent.TileType<CreamGrass>() || num == ModContent.TileType<CreamGrassMowed>()));
+					return (!(num2 != ModContent.TileType<CreamGrass_Foliage>() || num == ModContent.TileType<CreamGrass>() || num == ModContent.TileType<GolfGrassConfected>()));
 				});
 				c.EmitBrtrue(IL_0433);
 
@@ -3635,7 +3404,7 @@ namespace TheConfectionRebirth
 						tile = Main.tile[x, y]; //The last use of the tile variable uses the coords [x + 1, y + 1], so we reset it here
 						flag = tile.TileFrameX == 144; //This is supposed to convert crimson mushrooms to yumdrops but doesnt????
 					}
-					if (num == ModContent.TileType<CreamGrass>() || num == ModContent.TileType<CreamGrassMowed>()) {
+					if (num == ModContent.TileType<CreamGrass>() || num == ModContent.TileType<GolfGrassConfected>()) {
 						num2 = ModContent.TileType<CreamGrass_Foliage>();
 					}
 				});
@@ -3661,7 +3430,7 @@ namespace TheConfectionRebirth
 			c.EmitLdloc(0); //num
 			c.EmitLdloc(1); //num2
 			c.EmitDelegate((ref Tile tile5, int i, int j, int num, int num2) => {
-				if (tile5.TileType == ModContent.TileType<CreamGrass>() || tile5.TileType == ModContent.TileType<CreamGrassMowed>()) { //Turns Creamgrass or golf creamgrass into Cookie block when lava is near
+				if (tile5.TileType == ModContent.TileType<CreamGrass>() || tile5.TileType == ModContent.TileType<GolfGrassConfected>()) { //Turns Creamgrass or golf creamgrass into Cookie block when lava is near
 					tile5.TileType = (ushort)ModContent.TileType<CookieBlock>();
 					WorldGen.SquareTileFrame(i, j);
 					if (Main.netMode == NetmodeID.Server) {
@@ -3674,7 +3443,7 @@ namespace TheConfectionRebirth
 		private bool PickaxeKillTile(On_Player.orig_DoesPickTargetTransformOnKill orig, Player self, HitTile hitCounter, int damage, int x, int y, int pickPower, int bufferIndex, Tile tileTarget) {
 			if (hitCounter.AddDamage(bufferIndex, damage, updateAmount: false) >= 100 && (
 				tileTarget.TileType == ModContent.TileType<CreamGrass>() 
-				|| tileTarget.TileType == ModContent.TileType<CreamGrassMowed>() 
+				|| tileTarget.TileType == ModContent.TileType<GolfGrassConfected>() 
 				|| tileTarget.TileType == ModContent.TileType<CreamstoneMossGreen>()
 				|| tileTarget.TileType == ModContent.TileType<CreamstoneMossBrown>()
 				|| tileTarget.TileType == ModContent.TileType<CreamstoneMossBlue>()

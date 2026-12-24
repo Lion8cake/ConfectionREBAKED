@@ -87,7 +87,7 @@ namespace TheConfectionRebirth.Tiles {
 				}
 				if (TileID.Sets.Conversion.Sand[Main.tile[i, j].TileType]) {
 					if (!WorldGen.genRand.NextBool(20)) {
-						ConfectionWorldGeneration.PlantSeaOat(i, j - 1);
+						ConfectionReflectionUtilities.PlantSeaOat(i, j - 1);
 					}
 				}
 				bool[] sand = TileID.Sets.Conversion.Sand;
@@ -104,16 +104,20 @@ namespace TheConfectionRebirth.Tiles {
 						}
 					}
 				}
-				if (i > Main.worldSurface) {
-					if (Main.tile[i, j].HasUnactuatedTile) {
+				if (i > Main.worldSurface) 
+				{
+					if (Main.tile[i, j].HasUnactuatedTile) 
+					{
 						GrassOverrideGrowth(i, j, num, num11, num22, num33); //Allows other grasses to overgrow creamgrass (there isnt really a dynamic way of doing this)
 					}
 				}
 			}
 		}
 
-		public override bool? IsTileBiomeSightable(int i, int j, int type, ref Color sightColor) {
-			if (ConfectionIDs.Sets.ConfectionBiomeSight[type]) {
+		public override bool? IsTileBiomeSightable(int i, int j, int type, ref Color sightColor) 
+		{
+			if (ConfectionIDs.Sets.ConfectionBiomeSight[type]) 
+			{
 				sightColor = new Color(210, 196, 145);
 				return true;
 			}

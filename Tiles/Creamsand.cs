@@ -28,6 +28,7 @@ namespace TheConfectionRebirth.Tiles
 			ConfectionIDs.Sets.ConfectionBiomeSight[Type] = true;
 			ConfectionIDs.Sets.Confection[Type] = true;
 			ConfectionIDs.Sets.IsNaturalConfectionTile[Type] = true;
+			ConfectionIDs.Sets.IsConfectionPercentTile[Type] = true;
 
 			MineResist = 0.5f;
 			DustType = ModContent.DustType<CreamsandDust>();

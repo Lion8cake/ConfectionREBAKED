@@ -44,8 +44,8 @@ namespace TheConfectionRebirth.Tiles
 		public override void RandomUpdate(int i, int j, bool underground) {
 			if (Main.tile[i, j].HasUnactuatedTile) {
 				if (!underground) {
-					if (ConfectionWorldGeneration.CheckSeaOat(i, j) && WorldGen.genRand.NextBool(20)) {
-						ConfectionWorldGeneration.GrowSeaOat(i, j);
+					if (ConfectionReflectionUtilities.CheckSeaOat(i, j) && WorldGen.genRand.NextBool(20)) {
+						ConfectionReflectionUtilities.GrowSeaOat(i, j);
 					}
 				}
 			}

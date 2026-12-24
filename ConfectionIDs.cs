@@ -162,6 +162,13 @@ namespace TheConfectionRebirth
 			public static bool[] IsEnemyVanillaCritImmune = NPCID.Sets.Factory.CreateNamedSet("IsEnemyVanillaCritImmune")
 				.Description("Immunity for certain NPCs who shouldn't be effected by the Vanilla Valor defence ignoring capabilities.")
 				.RegisterBoolSet(NPCID.DungeonGuardian);
+
+			/// <summary>
+			/// Whether or not a tile is counted as the confection biome's world percentage. 
+			/// </summary>
+			public static bool[] IsConfectionPercentTile = TileID.Sets.Factory.CreateNamedSet("IsConfectionPercentTile")
+				.Description(" Whether or not a tile is counted as the confection biome's world percentage.")
+				.RegisterBoolSet();
 		}
 	}
 }

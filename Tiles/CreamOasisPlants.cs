@@ -45,7 +45,7 @@ namespace TheConfectionRebirth.Tiles
 			bool[] sand = TileID.Sets.Conversion.Sand;
 			Tile tile = Main.tile[i, j];
 			if (!sand[tile.TileType]) {
-				if (!ConfectionWorldGeneration.OasisPlantWaterCheck(i, j, boost: true)) {
+				if (!ConfectionReflectionUtilities.OasisPlantWaterCheck(i, j, boost: true)) {
 					WorldGen.KillTile(i, j);
 					if (Main.netMode == NetmodeID.Server) {
 						NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j);

@@ -110,7 +110,7 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			if (projectile.active)
 			{
-				if (ConfectionPlayer.hasSwirlBuff(player))
+				if (ConfectionPlayer.HasSwirlBuff(player))
 				{
 					if (player.GetModPlayer<ConfectionPlayer>().coneSummonID == projectile.whoAmI)
 					{

@@ -9,6 +9,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
+using Terraria.Modules;
 using Terraria.UI;
 using Terraria.Utilities;
 using static Terraria.GameContent.TilePaintSystemV2;
@@ -37,7 +38,7 @@ namespace TheConfectionRebirth
 			_reflectedGetShimmerEquivalentType = typeof(Item).GetMethod("GetShimmerEquivalentType", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
 			_reflectedFindDecraftAmount = typeof(Item).GetMethod("FindDecraftAmount", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
 			_reflectedDamage_GetHitbox = typeof(Projectile).GetMethod("Damage_GetHitbox", BindingFlags.Instance | BindingFlags.NonPublic);
-			_reflectedActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedActColor = typeof(Tile).GetMethod("actColor", BindingFlags.Instance | BindingFlags.NonPublic, [ typeof(Color) ]);
 			_reflectedWaterfallDist = typeof(WaterfallManager).GetField("waterfallDist", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedRainFrameBackground = typeof(WaterfallManager).GetField("rainFrameBackground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedRainFrameForeground = typeof(WaterfallManager).GetField("rainFrameForeground", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
@@ -64,6 +65,16 @@ namespace TheConfectionRebirth
 			_reflectedHooper = typeof(Wiring).GetMethod("Hopper", BindingFlags.NonPublic | BindingFlags.Static);
 			_reflectedTileArray = typeof(WallDrawing).GetField("_tileArray", BindingFlags.NonPublic | BindingFlags.Instance);
 			_reflectedDrawBlackHelper = typeof(WallDrawing).GetField("drawBlackHelper", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedTargets = typeof(SmartCursorHelper).GetField("_targets", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
+			_reflectedConvert_ActuallyConvertWall = typeof(WorldGen).GetMethod("Convert_ActuallyConvertWall", BindingFlags.NonPublic | BindingFlags.Static);
+			_reflectedConvert_ActuallyConvertTile = typeof(WorldGen).GetMethod("Convert_ActuallyConvertTile", BindingFlags.NonPublic | BindingFlags.Static);
+			_reflectedConversionRecursionConstructor = typeof(WorldGen).GetNestedType("ConversionRecursion").GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, types: []);
+			_reflectedGrowMoreVines = typeof(WorldGen).GetMethod("GrowMoreVines", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedOasisPlantWaterCheck = typeof(WorldGen).GetMethod("OasisPlantWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedGrowSeaOat = typeof(WorldGen).GetMethod("GrowSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedCheckSeaOat = typeof(WorldGen).GetMethod("CheckSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedSeaOatWaterCheck = typeof(WorldGen).GetMethod("SeaOatWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedPlantSeaOat = typeof(WorldGen).GetMethod("PlantSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 		}
 
 		public static void Unload()
@@ -111,6 +122,15 @@ namespace TheConfectionRebirth
 			_reflectedHooper = null;
 			_reflectedTileArray = null;
 			_reflectedDrawBlackHelper = null;
+			_reflectedTargets = null;
+			_reflectedConvert_ActuallyConvertWall = null;
+			_reflectedConvert_ActuallyConvertTile = null;
+			_reflectedConversionRecursionConstructor = null;
+			_reflectedGrowMoreVines = null;
+			_reflectedOasisPlantWaterCheck = null;
+			_reflectedCheckSeaOat = null;
+			_reflectedSeaOatWaterCheck = null;
+			_reflectedPlantSeaOat = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -177,16 +197,29 @@ namespace TheConfectionRebirth
 		public static FieldInfo _reflectedMaxTreeShakes;
 		public static FieldInfo _reflectedTreeShakeX;
 		public static FieldInfo _reflectedTreeShakeY;
+		public static MethodInfo _reflectedConvert_ActuallyConvertWall;
+		public static MethodInfo _reflectedConvert_ActuallyConvertTile;
+		public static ConstructorInfo _reflectedConversionRecursionConstructor;
+		public static MethodInfo _reflectedGrowMoreVines;
+		public static MethodInfo _reflectedOasisPlantWaterCheck;
+		public static MethodInfo _reflectedGrowSeaOat;
+		public static MethodInfo _reflectedCheckSeaOat;
+		public static MethodInfo _reflectedSeaOatWaterCheck;
+		public static MethodInfo _reflectedPlantSeaOat;
 
 		// Reflection for WallDrawing.cs
 		public static FieldInfo _reflectedTileArray;
 		public static FieldInfo _reflectedDrawBlackHelper;
 
+		// Reflection for SmartCursor.cs
+		public static FieldInfo _reflectedTargets;
+
 		// Reflection for Wiring.cs 
 		// NOTE: will become public eventually considering its vital for chests now
 		public static MethodInfo _reflectedHooper;
 
-		public static void reflectedSpecialPoint(this Terraria.GameContent.Drawing.TileDrawing tileDrawing, int x, int y, int type) {
+		public static void reflectedSpecialPoint(this TileDrawing tileDrawing, int x, int y, int type) 
+		{
 			if (_reflectedSpecialPointSpecialPositions != null && _reflectedSpecialPointSpecialsCount != null)
 			{
 				if (_reflectedSpecialPointSpecialPositions.GetValue(tileDrawing) is Point[][] _specialPositions)
@@ -656,6 +689,106 @@ namespace TheConfectionRebirth
 				return (DrawBlackHelper)_reflectedDrawBlackHelper.GetValue(self);
 			}
 			return new DrawBlackHelper();
+		}
+
+		public static List<Tuple<int, int>> GetTargets()
+		{
+			if (_reflectedTargets != null)
+			{
+				return (List<Tuple<int, int>>)_reflectedTargets.GetValue(null);
+			}
+			return null;
+		}
+
+		public static void SetTargets(List<Tuple<int, int>> value)
+		{
+			if (_reflectedTargets != null)
+			{
+				_reflectedTargets.SetValue(null, value);
+			}
+		}
+
+		public static void Convert_ActuallyConvertWall(int conversionType, int x, int y, ref Tile theTile, int newType)
+		{
+			if (_reflectedConvert_ActuallyConvertWall != null)
+			{
+				object[] args = [conversionType, x, y, theTile, newType];
+				_reflectedConvert_ActuallyConvertWall.Invoke(null, args);
+				theTile = (Tile)args[3];
+			}
+		}
+
+		public static void Convert_ActuallyConvertTile(int conversionType, int x, int y, ref Tile theTile, int newType)
+		{
+			if (_reflectedConvert_ActuallyConvertTile != null)
+			{
+				object[] args = [conversionType, x, y, theTile, newType];
+				_reflectedConvert_ActuallyConvertTile.Invoke(null, args);
+				theTile = (Tile)args[3];
+			}
+		}
+
+		public static IDisposable ConversionRecursionCtor()
+		{
+			if (_reflectedConversionRecursionConstructor != null)
+			{
+				return (IDisposable)_reflectedConversionRecursionConstructor.Invoke(null, []);
+			}
+			return null;
+		}
+
+		public static bool GrowMoreVines(int x, int y)
+		{
+			if (_reflectedGrowMoreVines != null)
+			{
+				return (bool)_reflectedGrowMoreVines.Invoke(null, new object[] { x, y });
+			}
+			return false;
+		}
+
+		public static bool OasisPlantWaterCheck(int x, int y, bool boost = false)
+		{
+			if (_reflectedOasisPlantWaterCheck != null)
+			{
+				return (bool)_reflectedOasisPlantWaterCheck.Invoke(null, new object[] { x, y, boost });
+			}
+			return false;
+		}
+
+		public static bool GrowSeaOat(int x, int y)
+		{
+			if (_reflectedGrowSeaOat != null)
+			{
+				return (bool)_reflectedGrowSeaOat.Invoke(null, new object[] { x, y });
+			}
+			return false;
+		}
+
+		public static bool CheckSeaOat(int x, int y)
+		{
+			if (_reflectedCheckSeaOat != null)
+			{
+				return (bool)_reflectedCheckSeaOat.Invoke(null, new object[] { x, y });
+			}
+			return false;
+		}
+
+		public static bool SeaOatWaterCheck(int x, int y)
+		{
+			if (_reflectedSeaOatWaterCheck != null)
+			{
+				return (bool)_reflectedSeaOatWaterCheck.Invoke(null, new object[] { x, y });
+			}
+			return false;
+		}
+
+		public static bool PlantSeaOat(int x, int y)
+		{
+			if (_reflectedPlantSeaOat != null)
+			{
+				return (bool)_reflectedPlantSeaOat.Invoke(null, new object[] { x, y });
+			}
+			return false;
 		}
 	}
 }

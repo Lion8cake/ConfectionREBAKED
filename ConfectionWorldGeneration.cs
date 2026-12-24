@@ -9,6 +9,7 @@ using System.IO;
 using System.Reflection;
 using Terraria;
 using Terraria.Chat;
+using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Generation;
 using Terraria.GameContent.Generation.Dungeon.Features;
@@ -35,6 +36,8 @@ namespace TheConfectionRebirth {
 	public class ConfectionWorldGeneration : ModSystem {
 
 		public static bool confection;
+
+		public static bool generatingRandomGood;
 
 		public static int totalCandy;
 
@@ -332,6 +335,8 @@ namespace TheConfectionRebirth {
 
 		public override void PreWorldGen() 
 		{
+			generatingRandomGood = SelectedHallowOption == HallowOptions.Random;
+
 			confection = SelectedHallowOption switch
 			{
 				HallowOptions.Random => Main.rand.NextBool(),
@@ -1806,32 +1811,6 @@ namespace TheConfectionRebirth {
 		#endregion
 
 		#region Reflections and other System type methods for tiles
-		//Stalac Checks, unfinished, cattail checks, finished, sea oats check, finished, oasis plants finished
-		//TODO: convert mormal stalacs to these
-		public static bool GrowMoreVines(int x, int y) {
-			return (bool)typeof(WorldGen).GetMethod("GrowMoreVines", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y });
-		}
-
-		public static bool OasisPlantWaterCheck(int x, int y, bool boost = false) {
-			return (bool)typeof(WorldGen).GetMethod("OasisPlantWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y, boost });
-		}
-
-		public static bool GrowSeaOat(int x, int y) {
-			return (bool)typeof(WorldGen).GetMethod("GrowSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y });
-		}
-
-		public static bool CheckSeaOat(int x, int y) {
-			return (bool)typeof(WorldGen).GetMethod("CheckSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y });
-		}
-
-		public static bool SeaOatWaterCheck(int x, int y) {
-			return (bool)typeof(WorldGen).GetMethod("SeaOatWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y });
-		}
-
-		public static bool PlantSeaOat(int x, int y) {
-			return (bool)typeof(WorldGen).GetMethod("PlantSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Invoke(null, new object[] { x, y });
-		}
-
 		public static void GrowCreamCatTail(int x, int j) {
 			if (Main.netMode == 1) {
 				return;

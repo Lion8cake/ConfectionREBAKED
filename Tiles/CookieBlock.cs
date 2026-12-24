@@ -21,6 +21,7 @@ namespace TheConfectionRebirth.Tiles
 			ConfectionIDs.Sets.ConfectionBiomeSight[Type] = true;
 			ConfectionIDs.Sets.Confection[Type] = true;
 			ConfectionIDs.Sets.IsExtraConfectionTile[Type] = true;
+			ConfectionIDs.Sets.IsConfectionPercentTile[Type] = true;
 
 			Main.tileMerge[Type][ModContent.TileType<Creamstone>()] = true;
 

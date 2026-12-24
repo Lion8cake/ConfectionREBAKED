@@ -31,6 +31,7 @@ namespace TheConfectionRebirth.Tiles
 			ConfectionIDs.Sets.ConfectionBiomeSight[Type] = true; 
 			ConfectionIDs.Sets.Confection[Type] = true;
 			ConfectionIDs.Sets.IsNaturalConfectionTile[Type] = true;
+			ConfectionIDs.Sets.IsConfectionPercentTile[Type] = true;
 
 			Main.tileMerge[Type][ModContent.TileType<Creamstone>()] = true;
 			Main.tileMerge[Type][ModContent.TileType<CookieBlock>()] = true;
@@ -100,7 +101,7 @@ namespace TheConfectionRebirth.Tiles
 		{
 			if (!underground) 
 			{
-				if (ConfectionWorldGeneration.GrowMoreVines(i, j)) 
+				if (ConfectionReflectionUtilities.GrowMoreVines(i, j)) 
 				{
 					int maxValue3 = 60;
 					if (Main.tile[i, j].TileType == ModContent.TileType<CreamVines>()) 

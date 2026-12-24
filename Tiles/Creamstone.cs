@@ -25,6 +25,7 @@ namespace TheConfectionRebirth.Tiles
 			ConfectionIDs.Sets.ConfectionBiomeSight[Type] = true;
 			ConfectionIDs.Sets.Confection[Type] = true;
 			ConfectionIDs.Sets.IsNaturalConfectionTile[Type] = true;
+			ConfectionIDs.Sets.IsConfectionPercentTile[Type] = true;
 
 			Main.tileMerge[Type][ModContent.TileType<SacchariteBlock>()] = true; //For some reason, it wont connect to these tiles
 			Main.tileMerge[Type][ModContent.TileType<CreamstoneStalactite>()] = true;

@@ -53,7 +53,7 @@ namespace TheConfectionRebirth.Tiles
 		public override void RandomUpdate(int i, int j, bool underground) 
 		{
 			if (!underground) {
-				if (ConfectionWorldGeneration.GrowMoreVines(i, j)) {
+				if (ConfectionReflectionUtilities.GrowMoreVines(i, j)) {
 					int maxValue3 = 60;
 					if (Main.tile[i, j].TileType == ModContent.TileType<CreamVines>()) {
 						maxValue3 = 20;
