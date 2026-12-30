@@ -7,6 +7,7 @@ using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
+using TheConfectionRebirth.Hooks;
 
 namespace TheConfectionRebirth.Tiles
 {
@@ -52,15 +53,17 @@ namespace TheConfectionRebirth.Tiles
 			return false;
 		}
 
-		private void DrawMultiTileGrass(int x, int num3, SpriteBatch unused) {
+		private void DrawMultiTileGrass(int x, int num3, SpriteBatch unused) 
+		{
 			Vector2 unscaledPosition = Main.Camera.UnscaledPosition;
 			Vector2 zero = Vector2.Zero;
 			int sizeX = 1;
 			int num4 = 1;
 			Tile tile = Main.tile[x, num3];
-			if (tile != null && tile.HasTile) {
+			if (tile != null && tile.HasTile) 
+			{
 				sizeX = 1;
-				num4 = TheConfectionRebirth.ClimbCreamCatTail(x, num3);
+				num4 = CreamCattailsEdit.ClimbCreamCatTail(x, num3);
 				num3 -= num4 - 1;
 				DrawMultiTileGrassInWind(unscaledPosition, zero, x, num3, sizeX, num4);
 			}

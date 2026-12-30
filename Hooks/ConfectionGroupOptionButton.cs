@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria.Localization;
 
-namespace TheConfectionRebirth
+namespace TheConfectionRebirth.Hooks
 {
     public class GroupOptionButton<T> : Terraria.GameContent.UI.Elements.GroupOptionButton<T>
     {

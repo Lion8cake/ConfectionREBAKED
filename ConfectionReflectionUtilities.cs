@@ -8,6 +8,8 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
+using Terraria.GameContent.UI.Elements;
+using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.Modules;
 using Terraria.UI;
@@ -68,13 +70,18 @@ namespace TheConfectionRebirth
 			_reflectedTargets = typeof(SmartCursorHelper).GetField("_targets", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
 			_reflectedConvert_ActuallyConvertWall = typeof(WorldGen).GetMethod("Convert_ActuallyConvertWall", BindingFlags.NonPublic | BindingFlags.Static);
 			_reflectedConvert_ActuallyConvertTile = typeof(WorldGen).GetMethod("Convert_ActuallyConvertTile", BindingFlags.NonPublic | BindingFlags.Static);
-			_reflectedConversionRecursionConstructor = typeof(WorldGen).GetNestedType("ConversionRecursion").GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, types: []);
+			_reflectedConversionRecursionConstructor = typeof(WorldGen).GetNestedType("ConversionRecursion", BindingFlags.NonPublic).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, types: []);
 			_reflectedGrowMoreVines = typeof(WorldGen).GetMethod("GrowMoreVines", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedOasisPlantWaterCheck = typeof(WorldGen).GetMethod("OasisPlantWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedGrowSeaOat = typeof(WorldGen).GetMethod("GrowSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedCheckSeaOat = typeof(WorldGen).GetMethod("CheckSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedSeaOatWaterCheck = typeof(WorldGen).GetMethod("SeaOatWaterCheck", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedPlantSeaOat = typeof(WorldGen).GetMethod("PlantSeaOat", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedGlitchVariation = typeof(AWorldListItem).GetField("_glitchVariation", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedGlitchFrame = typeof(AWorldListItem).GetField("_glitchFrame", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedGlitchFrameCounter = typeof(AWorldListItem).GetField("_glitchFrameCounter", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedData = typeof(AWorldListItem).GetField("_data", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedWorldIcon = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.Instance | BindingFlags.NonPublic);
 		}
 
 		public static void Unload()
@@ -131,6 +138,9 @@ namespace TheConfectionRebirth
 			_reflectedCheckSeaOat = null;
 			_reflectedSeaOatWaterCheck = null;
 			_reflectedPlantSeaOat = null;
+			_reflectedGlitchVariation = null;
+			_reflectedData = null;
+			_reflectedWorldIcon = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -213,6 +223,15 @@ namespace TheConfectionRebirth
 
 		// Reflection for SmartCursor.cs
 		public static FieldInfo _reflectedTargets;
+
+		// Reflection for AWorldListItem.cs
+		public static FieldInfo _reflectedGlitchVariation;
+		public static FieldInfo _reflectedGlitchFrame;
+		public static FieldInfo _reflectedGlitchFrameCounter;
+		public static FieldInfo _reflectedData;
+
+		// Reflection for UIWorldListItem.cs
+		public static FieldInfo _reflectedWorldIcon;
 
 		// Reflection for Wiring.cs 
 		// NOTE: will become public eventually considering its vital for chests now
@@ -789,6 +808,51 @@ namespace TheConfectionRebirth
 				return (bool)_reflectedPlantSeaOat.Invoke(null, new object[] { x, y });
 			}
 			return false;
+		}
+
+		public static int GetGlitchVariation(this AWorldListItem self)
+		{
+			if (_reflectedGlitchVariation != null)
+			{
+				return (int)_reflectedGlitchVariation.GetValue(self);
+			}
+			return -1;
+		}
+
+		public static int GetGlitchFrame(this AWorldListItem self)
+		{
+			if (_reflectedGlitchFrame != null)
+			{
+				return (int)_reflectedGlitchFrame.GetValue(self);
+			}
+			return -1;
+		}
+
+		public static int GetGlitchCounter(this AWorldListItem self)
+		{
+			if (_reflectedGlitchFrameCounter != null)
+			{
+				return (int)_reflectedGlitchFrameCounter.GetValue(self);
+			}
+			return -1;
+		}
+
+		public static WorldFileData GetData(this AWorldListItem self)
+		{
+			if (_reflectedData != null)
+			{
+				return (WorldFileData)_reflectedData.GetValue(self);
+			}
+			return null;
+		}
+
+		public static UIElement GetWorldIcon(this UIWorldListItem self)
+		{
+			if (_reflectedWorldIcon != null)
+			{
+				return (UIWorldListItem)_reflectedWorldIcon.GetValue(self);
+			}
+			return null;
 		}
 	}
 }

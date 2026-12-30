@@ -50,7 +50,7 @@ namespace TheConfectionRebirth.Tiles
 
 		public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
 		{
-			Color color = new Color(TheConfectionRebirth.SherbR, TheConfectionRebirth.SherbG, TheConfectionRebirth.SherbB, 255); //uses an IL edit due to poor programming on tmodloader's end. This is for when the DrawEffects issue is fixed
+			Color color = new Color(TheConfectionRebirth.SherbR, TheConfectionRebirth.SherbG, TheConfectionRebirth.SherbB, 255);
 			if (drawData.tileCache.IsActuated)
 			{
 				color = drawData.tileCache.actColor(color);

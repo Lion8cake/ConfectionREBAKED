@@ -26,11 +26,13 @@ namespace TheConfectionRebirth.Hooks
 			var c = new ILCursor(il);
 
 			// Increase world gen container size
-			c.GotoNext(i => i.MatchStloc(0));
+			c.GotoNext(MoveType.After, i => i.MatchLdcI4(18));
+
 			c.Emit(OpCodes.Ldc_I4, 48);
 			c.Emit(OpCodes.Add);
-			c.GotoNext(i => i.MatchLdcR4(170f)) // Fix page position
-				.GotoNext(i => i.MatchLdloc0());
+
+			c.GotoNext(MoveType.After, i => i.MatchLdcR4(170f)); // Fix page position
+
 			c.Emit(OpCodes.Ldc_R4, 38f);
 			c.Emit(OpCodes.Add);
 		}
@@ -39,12 +41,23 @@ namespace TheConfectionRebirth.Hooks
 		{
 			var c = new ILCursor(il);
 
+			int containerVarNum = -1; // 0
+			int accumulatedHeightVarNum = -1; // 1
+			int accumulatedWidthVarNum = -1;
+
 			// Getting spacing indexes for copying later
-			c.GotoNext(i => i.MatchLdstr("evil"));
-			c.GotoNext(i => i.MatchLdloc(1));
+			c.GotoNext(MoveType.After, 
+				i => i.MatchLdloc(out containerVarNum), 
+				i => i.MatchLdloc(out accumulatedHeightVarNum), 
+				i => i.MatchLdarg(0), 
+				i => i.MatchLdftn<UIWorldCreation>("ClickEvilOption"), 
+				i => i.MatchNewobj<UIElement.MouseEvent>(".ctor"), 
+				i => i.MatchLdstr("evil"),
+				i => i.MatchLdloc(out accumulatedWidthVarNum));
+			c.GotoNext(MoveType.Before, i => i.MatchLdloc(accumulatedHeightVarNum));
 			int startOfSpacing = c.Index;
-			c.GotoNext(i => i.MatchCall(out _));
-			int endOfSpacing = c.Index + 1;
+			c.GotoNext(MoveType.After, i => i.MatchCall(out _));
+			int endOfSpacing = c.Index;
 
 			// Navigate to position to add options 
 			c.Index = c.Instrs.Count - 1;
@@ -54,9 +67,9 @@ namespace TheConfectionRebirth.Hooks
 
 			// Adding Hallowed options
 			c.Emit(OpCodes.Ldarg_0); // self
-			c.Emit(OpCodes.Ldloc_0); // container
-			c.Emit(OpCodes.Ldloc_1); // accumulatedHeight
-			c.Emit(OpCodes.Ldloc, 10); // usableWidthPercent
+			c.Emit(OpCodes.Ldloc, containerVarNum); // container
+			c.Emit(OpCodes.Ldloc, accumulatedHeightVarNum); // accumulatedHeight
+			c.Emit(OpCodes.Ldloc, accumulatedWidthVarNum); // usableWidthPercent
 			c.EmitDelegate((UIWorldCreation self, UIElement container, float accumulatedHeight, float usableWidthPercent) =>
 				AddHallowOptions(self, container, accumulatedHeight, ClickHallowedOption, "hallow",
 					usableWidthPercent));
@@ -68,51 +81,71 @@ namespace TheConfectionRebirth.Hooks
 		internal static void ILSetUpGamepadPoints(ILContext il)
 		{
 			var c = new ILCursor(il);
-			List<SnapPoint> snapGroupHallow = null;
-			UILinkPoint[] arrayUW = null;
-			c.GotoNext(MoveType.After, i => i.MatchLdarg0(), i => i.MatchLdloc1(), i => i.MatchLdstr("evil"), i => i.MatchCall<UIWorldCreation>("GetSnapGroup"), i => i.MatchStloc(10));
-			c.EmitLdloc1(); //snapPoints
-			c.EmitDelegate((List<SnapPoint> snapPoints) => {
-				snapGroupHallow = GetSnapGroup(snapPoints, "hallow");
-			});
-			c.GotoNext(MoveType.After, i => i.MatchLdloc(26), i => i.MatchLdloc(10), i => i.MatchCallvirt<List<SnapPoint>>("get_Count"), i => i.MatchBlt(out _));
-			c.EmitLdloc0(); //num
-			c.EmitLdloc(12); //uILinkPoint
-			c.EmitDelegate((int num, UILinkPoint uILinkPoint) =>
+
+			int snapPointsVarNum = -1;
+			int snapGroupEvilVarNum = -1;
+			int uLinkPointVarNum = -1;
+			int uILinkPointBottomSettingsVarNum = -1;
+			int controllerPositionIDVarNum = -1;
+			int arrayEvilVarNum = -1;
+
+			VariableDefinition snapGroupGoodVarNum = new(il.Import(typeof(List<SnapPoint>)));
+			il.Body.Variables.Add(snapGroupGoodVarNum);
+
+			VariableDefinition arrayGoodVarNum = new(il.Import(typeof(UILinkPoint[])));
+			il.Body.Variables.Add(arrayGoodVarNum);
+
+			c.GotoNext(MoveType.After, i => i.MatchLdarg(0), i => i.MatchLdloc(out snapPointsVarNum), i => i.MatchLdstr("evil"), i => i.MatchCall<UIWorldCreation>("GetSnapGroup"), i => i.MatchStloc(out snapGroupEvilVarNum));
+			c.EmitLdloc(snapPointsVarNum);
+			c.EmitDelegate((List<SnapPoint> snapPoints) => 
 			{
-				arrayUW = new UILinkPoint[snapGroupHallow.Count];
-				for (int l = 0; l < snapGroupHallow.Count; l++)
+				return GetSnapGroup(snapPoints, "hallow");
+			});
+			c.EmitStloc(snapGroupGoodVarNum);
+
+			c.GotoNext(i => i.MatchLdloc(out controllerPositionIDVarNum), i => i.MatchCallvirt<Dictionary<int, UILinkPoint>>("get_Item"), i => i.MatchStloc(out uLinkPointVarNum));
+			c.GotoNext(i => i.MatchLdloc(uLinkPointVarNum), i => i.MatchStloc(out uILinkPointBottomSettingsVarNum));
+			c.GotoNext(MoveType.After, i => i.MatchLdloc(out _), i => i.MatchLdloc(snapGroupEvilVarNum), i => i.MatchCallvirt<List<SnapPoint>>("get_Count"), i => i.MatchBlt(out _));
+			c.EmitLdloc(controllerPositionIDVarNum);
+			c.EmitLdloc(uLinkPointVarNum);
+			c.EmitLdloc(snapGroupGoodVarNum);
+			c.EmitDelegate((int num, UILinkPoint uILinkPoint, List<SnapPoint> snapGroupGood) =>
+			{
+				UILinkPoint[] arrayGood = new UILinkPoint[snapGroupGood.Count];
+				for (int l = 0; l < snapGroupGood.Count; l++)
 				{
-					UILinkPointNavigator.SetPosition(num, snapGroupHallow[l].Position);
+					UILinkPointNavigator.SetPosition(num, snapGroupGood[l].Position);
 					uILinkPoint = UILinkPointNavigator.Points[num];
 					uILinkPoint.Unlink();
-					arrayUW[l] = uILinkPoint;
+					arrayGood[l] = uILinkPoint;
 					num++;
 				}
+				return arrayGood;
 			});
-			c.GotoNext(MoveType.After, i => i.MatchLdloc(28), i => i.MatchLdloc(20), i => i.MatchLdlen(), i => i.MatchConvI4(), i => i.MatchBlt(out _));
-			c.EmitLdloc(20); //array3 //Evils button
-			c.EmitLdloc(12); //uILinkPoint2 //Create button
-			c.EmitDelegate((UILinkPoint[] array3, UILinkPoint uILinkPoint2) =>
+
+			c.EmitStloc(arrayGoodVarNum);
+			c.GotoNext(MoveType.After, i => i.MatchLdloc(out arrayEvilVarNum), i => i.MatchLdlen(), i => i.MatchConvI4(), i => i.MatchBlt(out _), i => i.MatchLdloc(arrayEvilVarNum));
+			c.EmitLdloc(uILinkPointBottomSettingsVarNum); //uILinkPoint2 //Create button
+			c.EmitLdloca(arrayGoodVarNum);
+			c.EmitDelegate((UILinkPoint[] prevArray, UILinkPoint uILinkPoint2, ref UILinkPoint[] arrayGood) =>
 			{
-				LoopHorizontalLineLinks(arrayUW);
-				EstablishUpDownRelationship(array3, arrayUW);
-				for (int n = 0; n < arrayUW.Length; n++)
+				LoopHorizontalLineLinks(arrayGood);
+				EstablishUpDownRelationship(prevArray, arrayGood);
+				for (int n = 0; n < arrayGood.Length; n++)
 				{
-					arrayUW[n].Down = uILinkPoint2.ID;
+					arrayGood[n].Down = uILinkPoint2.ID;
 				}
+				return arrayGood;
 			});
-			c.GotoNext(MoveType.After, i => i.MatchLdloc(12), i => i.MatchLdloc(20), i => i.MatchLdcI4(0), i => i.MatchLdelemRef(), i => i.MatchLdfld<UILinkPoint>("ID"), i => i.MatchStfld<UILinkPoint>("Up"));
-			c.EmitLdloc(20); //array3 //Evils button
-			c.EmitLdloc(13); //uILinkPoint3 //Back button
-			c.EmitLdloc(12); //uILinkPoint2 //Create button
-			c.EmitDelegate((UILinkPoint[] array3, UILinkPoint uILinkPoint3, UILinkPoint uILinkPoint2) =>
+			for (int i = 0; i < 4; i++)
 			{
-				array3[^1].Down = arrayUW[^1].ID;
-				arrayUW[^1].Down = uILinkPoint3.ID;
-				uILinkPoint3.Up = arrayUW[^1].ID;
-				uILinkPoint2.Up = arrayUW[0].ID;
-			});
+				c.GotoNext(MoveType.After, i => i.MatchLdloc(arrayEvilVarNum));
+				c.EmitLdloc(arrayGoodVarNum);
+				c.EmitDelegate((UILinkPoint[] prevArray, UILinkPoint[] arrayGood) =>
+				{
+					return arrayGood;
+				});
+			}
 		}
 
 		#region voidsFromUIWorldCreation
@@ -166,19 +199,20 @@ namespace TheConfectionRebirth.Hooks
 		public static void ILShowOptionDescription(ILContext il)
 		{
 			var c = new ILCursor(il);
+			int localizedTextVarNum = -1;
 
 			// Navigate to before final break
 			c.Index = c.Instrs.Count - 1;
-			c.GotoPrev(i => i.MatchBrfalse(out _));
+			c.GotoPrev(i => i.MatchBrfalse(out _), i => i.MatchLdarg(0), il => il.MatchLdfld(out _), i => i.MatchLdloc(out localizedTextVarNum));
 
 			// Add description handling logic
 			c.Emit(OpCodes.Pop);
-			c.Emit(OpCodes.Ldloc_0); // localizedText
+			c.Emit(OpCodes.Ldloc, localizedTextVarNum); // localizedText
 			c.Emit(OpCodes.Ldarg_2); // listeningElement
 			c.EmitDelegate((LocalizedText localizedText, UIElement listeningElement) =>
 				listeningElement is not GroupOptionButton<HallowOptions> hallowButton ? localizedText : hallowButton.Description);
-			c.Emit(OpCodes.Stloc_0);
-			c.Emit(OpCodes.Ldloc_0);
+			c.Emit(OpCodes.Stloc, localizedTextVarNum);
+			c.Emit(OpCodes.Ldloc, localizedTextVarNum);
 		}
 
 		private static void AddHallowOptions(UIWorldCreation self, UIElement container, float accumulatedHeight,
@@ -207,7 +241,7 @@ namespace TheConfectionRebirth.Hooks
 			};
 			for (int i = 0; i < HallowedButtons.Length; i++)
 			{
-				var groupOptionButton = new global::TheConfectionRebirth.GroupOptionButton<HallowOptions>(
+				var groupOptionButton = new global::TheConfectionRebirth.Hooks.GroupOptionButton<HallowOptions>(
 					Enum.GetValues<HallowOptions>()[i],
 					titles[i],
 					descriptions[i],
