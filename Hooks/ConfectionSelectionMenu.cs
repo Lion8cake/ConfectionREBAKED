@@ -106,10 +106,10 @@ namespace TheConfectionRebirth.Hooks
 			c.GotoNext(i => i.MatchLdloc(out controllerPositionIDVarNum), i => i.MatchCallvirt<Dictionary<int, UILinkPoint>>("get_Item"), i => i.MatchStloc(out uLinkPointVarNum));
 			c.GotoNext(i => i.MatchLdloc(uLinkPointVarNum), i => i.MatchStloc(out uILinkPointBottomSettingsVarNum));
 			c.GotoNext(MoveType.After, i => i.MatchLdloc(out _), i => i.MatchLdloc(snapGroupEvilVarNum), i => i.MatchCallvirt<List<SnapPoint>>("get_Count"), i => i.MatchBlt(out _));
-			c.EmitLdloc(controllerPositionIDVarNum);
+			c.EmitLdloca(controllerPositionIDVarNum);
 			c.EmitLdloc(uLinkPointVarNum);
 			c.EmitLdloc(snapGroupGoodVarNum);
-			c.EmitDelegate((int num, UILinkPoint uILinkPoint, List<SnapPoint> snapGroupGood) =>
+			c.EmitDelegate((ref int num, UILinkPoint uILinkPoint, List<SnapPoint> snapGroupGood) =>
 			{
 				UILinkPoint[] arrayGood = new UILinkPoint[snapGroupGood.Count];
 				for (int l = 0; l < snapGroupGood.Count; l++)
@@ -137,6 +137,7 @@ namespace TheConfectionRebirth.Hooks
 				}
 				return arrayGood;
 			});
+
 			for (int i = 0; i < 4; i++)
 			{
 				c.GotoNext(MoveType.After, i => i.MatchLdloc(arrayEvilVarNum));
