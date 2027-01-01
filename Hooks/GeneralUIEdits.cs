@@ -163,8 +163,7 @@ namespace TheConfectionRebirth.Hooks
 		{
 			ILCursor c = new(il);
 			c.GotoNext(MoveType.After,
-				i => i.MatchLdfld<UIGenProgressBar>("_texOuterCrimson"),
-				i => i.MatchCallvirt<Asset<Texture2D>>("get_Value"),
+				i => i.MatchLdloc(out _),
 				i => i.MatchLdloc(out _),
 				i => i.MatchCall("Terraria.Utils", "TopLeft"));
 			c.EmitLdcI4(0); //new Rectange(0, 0, 266, 70)

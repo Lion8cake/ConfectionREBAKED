@@ -2,12 +2,17 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Reflection;
 using System.Threading;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Animations;
 using Terraria.GameContent.Drawing;
+using Terraria.GameContent.Events;
+using Terraria.GameContent.Skies.CreditsRoll;
 using Terraria.GameContent.UI.Elements;
 using Terraria.IO;
 using Terraria.ModLoader;
@@ -82,6 +87,12 @@ namespace TheConfectionRebirth
 			_reflectedGlitchFrameCounter = typeof(AWorldListItem).GetField("_glitchFrameCounter", BindingFlags.Instance | BindingFlags.NonPublic);
 			_reflectedData = typeof(AWorldListItem).GetField("_data", BindingFlags.Instance | BindingFlags.NonPublic);
 			_reflectedWorldIcon = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.Instance | BindingFlags.NonPublic);
+			_reflectedSegments = typeof(CreditsRollComposer).GetField("_segments", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedBackgroundOffset = typeof(CreditsRollComposer).GetField("_backgroundOffset", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedOriginAtBottom = typeof(CreditsRollComposer).GetField("_originAtBottom", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedEmoteBubbleOffsetWhenOnRight = typeof(CreditsRollComposer).GetField("_emoteBubbleOffsetWhenOnRight", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedEmoteBubbleOffsetWhenOnLeft = typeof(CreditsRollComposer).GetField("_emoteBubbleOffsetWhenOnLeft", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
+			_reflectedGetSceneFixVector = typeof(CreditsRollComposer).GetMethod("GetSceneFixVector", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 		}
 
 		public static void Unload()
@@ -141,6 +152,12 @@ namespace TheConfectionRebirth
 			_reflectedGlitchVariation = null;
 			_reflectedData = null;
 			_reflectedWorldIcon = null;
+			_reflectedSegments = null;
+			_reflectedBackgroundOffset = null;
+			_reflectedOriginAtBottom = null;
+			_reflectedEmoteBubbleOffsetWhenOnRight = null;
+			_reflectedEmoteBubbleOffsetWhenOnLeft = null;
+			_reflectedGetSceneFixVector = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -236,6 +253,14 @@ namespace TheConfectionRebirth
 		// Reflection for Wiring.cs 
 		// NOTE: will become public eventually considering its vital for chests now
 		public static MethodInfo _reflectedHooper;
+
+		//Reflection for CreditsRollEvent.cs
+		public static FieldInfo _reflectedSegments;
+		public static FieldInfo _reflectedBackgroundOffset;
+		public static FieldInfo _reflectedOriginAtBottom;
+		public static FieldInfo _reflectedEmoteBubbleOffsetWhenOnRight;
+		public static FieldInfo _reflectedEmoteBubbleOffsetWhenOnLeft;
+		public static MethodInfo _reflectedGetSceneFixVector;
 
 		public static void reflectedSpecialPoint(this TileDrawing tileDrawing, int x, int y, int type) 
 		{
@@ -853,6 +878,60 @@ namespace TheConfectionRebirth
 				return (UIWorldListItem)_reflectedWorldIcon.GetValue(self);
 			}
 			return null;
+		}
+
+		public static List<IAnimationSegment> GetSegments(this CreditsRollComposer self)
+		{
+			if (_reflectedSegments != null)
+			{
+				return (List<IAnimationSegment>)_reflectedSegments.GetValue(self);
+			}
+			return null;
+		}
+
+		public static Vector2 GetBackgroundOffset(this CreditsRollComposer self)
+		{
+			if (_reflectedBackgroundOffset != null)
+			{
+				return (Vector2)_reflectedBackgroundOffset.GetValue(self);
+			}
+			return Vector2.Zero;
+		}
+
+		public static Vector2 GetOriginAtBottom(this CreditsRollComposer self)
+		{
+			if (_reflectedOriginAtBottom != null)
+			{
+				return (Vector2)_reflectedOriginAtBottom.GetValue(self);
+			}
+			return Vector2.Zero;
+		}
+
+		public static Vector2 GetEmoteBubbleOffsetWhenOnRight(this CreditsRollComposer self)
+		{
+			if (_reflectedEmoteBubbleOffsetWhenOnRight != null)
+			{
+				return (Vector2)_reflectedEmoteBubbleOffsetWhenOnRight.GetValue(self);
+			}
+			return Vector2.Zero;
+		}
+
+		public static Vector2 GetEmoteBubbleOffsetWhenOnLeft(this CreditsRollComposer self)
+		{
+			if (_reflectedEmoteBubbleOffsetWhenOnLeft != null)
+			{
+				return (Vector2)_reflectedEmoteBubbleOffsetWhenOnLeft.GetValue(self);
+			}
+			return Vector2.Zero;
+		}
+
+		public static Vector2 GetSceneFixVector(this CreditsRollComposer self) 
+		{
+			if (_reflectedGetSceneFixVector != null)
+			{
+				return (Vector2)_reflectedGetSceneFixVector.Invoke(self, new object[] { });
+			}
+			return Vector2.Zero;
 		}
 	}
 }

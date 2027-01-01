@@ -36,12 +36,12 @@ namespace TheConfectionRebirth.Hooks
 		internal static void AddUpAligmenttmodEvilsandGoods(ILContext il)
 		{
 			ILCursor c = new(il);
-			c.GotoNext(MoveType.After, i => i.MatchLdcI4(0), i => i.MatchStsfld<WorldGen>("totalGood2"), i => i.MatchLdcI4(0), i => i.MatchStsfld<WorldGen>("totalBlood2"));
+			c.GotoNext(MoveType.After, i => i.MatchLdcI4(0), i => i.MatchStsfld<WorldGen>("totalBlood2"));
 			c.EmitDelegate(() =>
 			{
 				ConfectionWorldGeneration.totalCandy2 = 0;
 			});
-			c.GotoNext(MoveType.After, i => i.MatchLdloc2(), i => i.MatchLdsfld("Terraria.ID.TileID/Sets", "CrimsonCountCollection"), i => i.MatchCallvirt<List<int>>("get_Count"), i => i.MatchBlt(out _));
+			c.GotoNext(MoveType.After, i => i.MatchLdloc(out _), i => i.MatchLdsfld("Terraria.ID.TileID/Sets", "CrimsonCountCollection"), i => i.MatchCallvirt<List<int>>("get_Count"), i => i.MatchBlt(out _));
 			c.EmitDelegate(() =>
 			{
 				for (int l = 0; l < ConfectionIDs.Sets.ConfectCountCollection.Count; l++)
@@ -63,21 +63,31 @@ namespace TheConfectionRebirth.Hooks
 		internal static void DryadWorldStatusEdit(ILContext il)
 		{
 			ILCursor c = new(il);
+
 			ILLabel IL_01b2 = c.DefineLabel();
 			ILLabel IL_013f = c.DefineLabel();
-			c.GotoNext(MoveType.Before, i => i.MatchLdloc0(), i => i.MatchRet());
+
+			int returnTextVarNum = -1;
+			int goodPercentVarNum = -1;
+			int evilPercentVarNum = -1;
+			int bloodPercentVarNum = -1;
+			int messageTextVarNum = -1;
+
+			c.GotoNext(MoveType.Before, i => i.MatchLdloc(out returnTextVarNum), i => i.MatchRet());
 			c.EmitBr(IL_013f);
-			c.GotoNext(MoveType.After, i => i.MatchLdstr("DryadSpecialText.WorldStatusHallow"), i => i.MatchLdsfld<Main>("worldName"), i => i.MatchLdloc1(), i => i.MatchBox(out _), i => i.MatchCall("Terraria.Localization.Language", "GetTextValue"), i => i.MatchStloc0());
+			c.GotoNext(MoveType.After, i => i.MatchLdstr("DryadSpecialText.WorldStatusHallow"), i => i.MatchLdsfld<Main>("worldName"), i => i.MatchLdloc(out goodPercentVarNum), i => i.MatchBox(out _), i => i.MatchCall("Terraria.Localization.Language", "GetTextValue"), i => i.MatchStloc(returnTextVarNum));
 			c.MarkLabel(IL_013f);
-			c.GotoNext(MoveType.Before, i => i.MatchLdloc0(), i => i.MatchLdstr(" "), i => i.MatchLdloc(4));
+			c.GotoNext(MoveType.Before, i => i.MatchLdloc(returnTextVarNum), i => i.MatchLdstr(" "), i => i.MatchLdloc(4));
 			c.EmitLdarg0();
 			c.EmitLdindU1();
 			c.EmitBrfalse(IL_01b2);
-			c.EmitLdloc0();
+			c.EmitLdloc(returnTextVarNum);
 			c.EmitRet();
 			c.MarkLabel(IL_01b2);
 			c.Goto(0);
 
+			// Makes sure that this gets the appropriate variable indecies
+			c.GotoNext(i => i.MatchLdsfld<WorldGen>(nameof(WorldGen.tEvil)), i => i.MatchStloc(out evilPercentVarNum), i => i.MatchLdsfld<WorldGen>(nameof(WorldGen.tBlood)), i => i.MatchStloc(out bloodPercentVarNum));
 			//This adds the tgoods and tbads to the dialogs so dialogs such as "the world is in balance" or "you have more work to do" can function properly with modded edits to the dryad dialog system
 			c.GotoNext(MoveType.Before, i => i.MatchConvR8(), i => i.MatchLdcR8(1.2), i => i.MatchMul());
 			c.EmitDelegate(() =>
@@ -97,11 +107,11 @@ namespace TheConfectionRebirth.Hooks
 			//This commented out code is for the 'fairy tale' dialog, confection has its own text so we wont be needing to add the confection's onto the hallow's total
 			//Uncomment this code to allow your tGood to count towards the fairy tale dialog
 
-			//c.GotoNext(MoveType.After, i => i.MatchAdd(), i => i.MatchConvR8(), i => i.MatchBle(out _), i => i.MatchLdloc1());
+			//c.GotoNext(MoveType.After, i => i.MatchAdd(), i => i.MatchConvR8(), i => i.MatchBle(out _), i => i.MatchLdloc(1));
 			//c.EmitDelegate(tmodGoodCount);
 			//c.EmitAdd(); //(tGood + tmodGood) >= tEvil + tBlood 
 
-			c.GotoNext(MoveType.After, i => i.MatchLdloc1(), i => i.MatchLdcI4(20), i => i.MatchAdd());
+			c.GotoNext(MoveType.After, i => i.MatchLdloc(goodPercentVarNum), i => i.MatchLdcI4(20), i => i.MatchAdd());
 			c.EmitDelegate(tmodGoodCount);
 			c.EmitAdd(); //(tEvil + tBlood > tGood + 20 + tmodGood)
 			c.Goto(0);
@@ -109,15 +119,15 @@ namespace TheConfectionRebirth.Hooks
 			//Applies the addition of tmodEvil to tEvil and tBlood for each boolean check
 			for (int j = 0; j < 5; j++)
 			{
-				c.GotoNext(MoveType.After, i => i.MatchLdloc2(), i => i.MatchLdloc3(), i => i.MatchAdd());
+				c.GotoNext(MoveType.After, i => i.MatchLdloc(evilPercentVarNum), i => i.MatchLdloc(bloodPercentVarNum), i => i.MatchAdd());
 				c.EmitDelegate(tmodEvilCount);
 				c.EmitAdd();
 			}
 
 			//We add extra code for both the percentages display but also displaying our own world description too
-			c.GotoNext(MoveType.After, i => i.MatchLdstr("DryadSpecialText.WorldDescriptionBalanced"), i => i.MatchCall("Terraria.Localization.Language", "GetTextValue"), i => i.MatchStloc(4));
+			c.GotoNext(MoveType.After, i => i.MatchLdstr("DryadSpecialText.WorldDescriptionBalanced"), i => i.MatchCall("Terraria.Localization.Language", "GetTextValue"), i => i.MatchStloc(out messageTextVarNum));
 			c.EmitLdarg(0);
-			c.EmitLdloca(0);
+			c.EmitLdloca(returnTextVarNum);
 			c.EmitLdarg(0);
 			c.EmitLdindU1();
 			//Percentage adder/editor
@@ -154,7 +164,7 @@ namespace TheConfectionRebirth.Hooks
 				return flag;
 			});
 			c.EmitStindI1();
-			c.EmitLdloca(4);
+			c.EmitLdloca(messageTextVarNum);
 			//description editor
 			c.EmitDelegate((ref string arg) =>
 			{
