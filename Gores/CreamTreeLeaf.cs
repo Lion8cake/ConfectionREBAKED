@@ -2,11 +2,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent;
 
-namespace TheConfectionRebirth.Tiles.Trees
+namespace TheConfectionRebirth.Gores
 {
 	public class CreamTreeLeaf : ModGore
 	{
-		public override string Texture => "TheConfectionRebirth/Tiles/Trees/CreamTree_Leaf";
+		public override string Texture => "TheConfectionRebirth/Gores/CreamTree_Leaf";
 
 		public override void SetStaticDefaults() 
 		{

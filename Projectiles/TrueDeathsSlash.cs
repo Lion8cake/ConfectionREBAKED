@@ -5,6 +5,7 @@ using System;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria.GameContent;
+using TheConfectionRebirth.Hooks;
 
 namespace TheConfectionRebirth.Projectiles
 {

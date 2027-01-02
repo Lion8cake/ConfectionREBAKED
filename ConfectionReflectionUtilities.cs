@@ -1,9 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Reflection;
 using System.Threading;
 using Terraria;
@@ -11,15 +8,15 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Animations;
 using Terraria.GameContent.Drawing;
-using Terraria.GameContent.Events;
 using Terraria.GameContent.Skies.CreditsRoll;
 using Terraria.GameContent.UI.Elements;
+using Terraria.Graphics;
 using Terraria.IO;
 using Terraria.ModLoader;
-using Terraria.Modules;
 using Terraria.UI;
 using Terraria.Utilities;
 using static Terraria.GameContent.TilePaintSystemV2;
+using static Terraria.Graphics.FinalFractalHelper;
 using static Terraria.WaterfallManager;
 
 namespace TheConfectionRebirth 
@@ -93,6 +90,8 @@ namespace TheConfectionRebirth
 			_reflectedEmoteBubbleOffsetWhenOnRight = typeof(CreditsRollComposer).GetField("_emoteBubbleOffsetWhenOnRight", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedEmoteBubbleOffsetWhenOnLeft = typeof(CreditsRollComposer).GetField("_emoteBubbleOffsetWhenOnLeft", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedGetSceneFixVector = typeof(CreditsRollComposer).GetMethod("GetSceneFixVector", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+			_reflectedCollision_MoveSandshark = typeof(NPC).GetMethod("Collision_MoveSandshark", BindingFlags.NonPublic | BindingFlags.Instance);
+			_reflectedFractalProfiles = typeof(FinalFractalHelper).GetField("_fractalProfiles", BindingFlags.NonPublic | BindingFlags.Static);
 		}
 
 		public static void Unload()
@@ -158,6 +157,8 @@ namespace TheConfectionRebirth
 			_reflectedEmoteBubbleOffsetWhenOnRight = null;
 			_reflectedEmoteBubbleOffsetWhenOnLeft = null;
 			_reflectedGetSceneFixVector = null;
+			_reflectedCollision_MoveSandshark = null;
+			_reflectedFractalProfiles = null;
 		}
 
 		// Reflection for TileDrawing.cs
@@ -215,6 +216,7 @@ namespace TheConfectionRebirth
 		public static MethodInfo _reflectedDamage_StartIteratingNPC;
 		public static MethodInfo _reflectedDamage_StopIteratingNPC;
 		public static MethodInfo _reflectedTryDoingOnHitEffects;
+		public static MethodInfo _reflectedCollision_MoveSandshark;
 
 		// Reflection for TilePaintSystemV2.cs
 		public static FieldInfo _reflectedRequests;
@@ -254,13 +256,16 @@ namespace TheConfectionRebirth
 		// NOTE: will become public eventually considering its vital for chests now
 		public static MethodInfo _reflectedHooper;
 
-		//Reflection for CreditsRollEvent.cs
+		// Reflection for CreditsRollEvent.cs
 		public static FieldInfo _reflectedSegments;
 		public static FieldInfo _reflectedBackgroundOffset;
 		public static FieldInfo _reflectedOriginAtBottom;
 		public static FieldInfo _reflectedEmoteBubbleOffsetWhenOnRight;
 		public static FieldInfo _reflectedEmoteBubbleOffsetWhenOnLeft;
 		public static MethodInfo _reflectedGetSceneFixVector;
+
+		// Reflection for FinalFractalHelper.cs
+		public static FieldInfo _reflectedFractalProfiles;
 
 		public static void reflectedSpecialPoint(this TileDrawing tileDrawing, int x, int y, int type) 
 		{
@@ -875,7 +880,7 @@ namespace TheConfectionRebirth
 		{
 			if (_reflectedWorldIcon != null)
 			{
-				return (UIWorldListItem)_reflectedWorldIcon.GetValue(self);
+				return (UIElement)_reflectedWorldIcon.GetValue(self);
 			}
 			return null;
 		}
@@ -932,6 +937,23 @@ namespace TheConfectionRebirth
 				return (Vector2)_reflectedGetSceneFixVector.Invoke(self, new object[] { });
 			}
 			return Vector2.Zero;
+		}
+
+		public static void Collision_MoveSandshark(this NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+		{
+			if (_reflectedCollision_MoveSandshark != null)
+			{
+				_reflectedCollision_MoveSandshark.Invoke(self, [fall, cPosition, cWidth, cHeight]);
+			}
+		}
+
+		public static Dictionary<int, FinalFractalProfile> GetFractaProfiles()
+		{
+			if (_reflectedFractalProfiles != null)
+			{
+				return (Dictionary<int, FinalFractalProfile>)_reflectedFractalProfiles.GetValue(null);
+			}
+			return null;
 		}
 	}
 }

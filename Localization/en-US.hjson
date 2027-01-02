@@ -756,7 +756,7 @@ Mods: {
 					6% increased magic damage
 					Increases maximum mana by 80
 					'''
-				SetBonus: 
+				SetBonus:
 					'''
 					For every 25 mana regenerated in 3 seconds a strawberry is summoned every second
 					for 5 seconds. These strawberries home in on enemies and damage for half of the
@@ -1763,6 +1763,16 @@ Mods: {
 			ConfectionLavaFountain: {
 				Tooltip: ""
 				DisplayName: Confection Lava Fountain
+			}
+
+			AncientHallowedBrick: {
+				DisplayName: Ancient Hallowed Brick
+				Tooltip: ""
+			}
+
+			AncientHallowedBrickWall: {
+				DisplayName: Ancient Hallowed Brick Wall
+				Tooltip: ""
 			}
 		}
 

@@ -12,6 +12,7 @@ using TheConfectionRebirth.Biomes;
 using TheConfectionRebirth.Items;
 using TheConfectionRebirth.Items.Banners;
 using TheConfectionRebirth.Items.Weapons;
+using TheConfectionRebirth.Hooks;
 
 namespace TheConfectionRebirth.NPCs
 {

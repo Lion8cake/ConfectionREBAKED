@@ -9,6 +9,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 using TheConfectionRebirth.Dusts;
+using TheConfectionRebirth.Gores;
 
 namespace TheConfectionRebirth.Tiles.Trees
 {

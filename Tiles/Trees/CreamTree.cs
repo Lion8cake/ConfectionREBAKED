@@ -14,6 +14,7 @@ using static Terraria.GameContent.TilePaintSystemV2;
 using ReLogic.Content;
 using TheConfectionRebirth.Dusts;
 using TheConfectionRebirth.Items;
+using TheConfectionRebirth.Gores;
 
 namespace TheConfectionRebirth.Tiles.Trees
 {

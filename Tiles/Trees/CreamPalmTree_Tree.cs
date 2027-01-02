@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using TheConfectionRebirth.Items;
 using static Terraria.WorldGen;
 using Microsoft.Xna.Framework;
+using TheConfectionRebirth.Gores;
 
 namespace TheConfectionRebirth.Tiles.Trees
 {

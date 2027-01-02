@@ -7,6 +7,7 @@ using ReLogic.Content;
 using TheConfectionRebirth.Dusts;
 using Terraria.GameContent;
 using Terraria.ID;
+using TheConfectionRebirth.Hooks;
 
 namespace TheConfectionRebirth.Projectiles
 {

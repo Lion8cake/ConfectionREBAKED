@@ -10,6 +10,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
+using TheConfectionRebirth.Gores;
 using TheConfectionRebirth.Items;
 using static Terraria.GameContent.TilePaintSystemV2;
 
@@ -574,40 +575,6 @@ namespace TheConfectionRebirth.Tiles.Trees
 				return true;
 			else
 				return null;
-		}
-
-		public override void Load()
-		{
-			On_WorldGen.GetTileVisualHitbox += HookVisualDisplacement;
-		}
-
-		public override void Unload()
-		{
-			On_WorldGen.GetTileVisualHitbox -= HookVisualDisplacement;
-		}
-
-		private Rectangle? HookVisualDisplacement(On_WorldGen.orig_GetTileVisualHitbox orig, int x, int y)
-		{
-			Rectangle? rect = orig.Invoke(x, y);
-			Rectangle value;
-			if (rect != null)
-			{
-				value = (Rectangle)rect;
-			}
-			else
-			{
-				return null;
-			}
-            Tile tile = Main.tile[x, y];
-			if (!tile.HasUnactuatedTile)
-			{
-				return null;
-			}
-			if (tile.TileType == ModContent.TileType<CreamPalmTree>())
-			{
-				value.X += tile.TileFrameY;
-			}
-			return value;
 		}
 	}
 }

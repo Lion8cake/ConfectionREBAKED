@@ -180,9 +180,9 @@ namespace TheConfectionRebirth.Hooks
 					flag = Main.rand.Next(2) == 0;
 					flag2 = Main.rand.Next(4) == 0;
 				}
+				spriteBatch.Draw(tex, topLeft, flag2 ? null : rect, white);
 				if (!flag2)
 				{
-					spriteBatch.Draw(tex, topLeft, rect, white);
 					spriteBatch.Draw(flag ? TheConfectionRebirth.texOuterConfection.Value : TheConfectionRebirth.texOuterHallow.Value, topLeft, white);
 				}
 			}); //thanks alf for the delegate :sob:

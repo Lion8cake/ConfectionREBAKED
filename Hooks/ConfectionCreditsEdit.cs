@@ -122,8 +122,8 @@ namespace TheConfectionRebirth.Hooks
 			c.EmitLdloca(num_varNum); //Emit ldloc_0 (num)
 			c.EmitLdloca(num3_varNum); //Emit ldloc_2 (num3)
 			c.EmitLdloca(val2_varNum); //Emit ldloc_3 (vector2 or val2)
-			c.EmitDelegate((CreditsRollComposer self, ref int num, ref int num3, ref Vector2 vector2) => { //Get the needed variables and instance
-																										   //Edit inside here for more text and animations, shown here is just how to add 1 text and 1 animation
+			c.EmitDelegate((CreditsRollComposer self, ref int num, ref int num3, ref Vector2 vector2) => //Get the needed variables and instance
+			{																							 //Edit inside here for more text and animations, shown here is just how to add 1 text and 1 animation
 				num += PlaySegment_ModdedTextRoll(self, num, "Mods.TheConfectionRebirth.CreditsRollCategory_ConfectionTeam", vector2).totalTime; //Play our credit text
 				num += num3; //wait
 				num += PlaySegment_LionEightCake_HungryStyalist(self, num, vector2).totalTime; //Play our custom animation

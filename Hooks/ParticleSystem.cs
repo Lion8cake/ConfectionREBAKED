@@ -6,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 using TheConfectionRebirth.Dusts;
 
-namespace TheConfectionRebirth
+namespace TheConfectionRebirth.Hooks
 {
 	public enum ParticleLayer : byte
 	{

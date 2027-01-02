@@ -27,24 +27,29 @@ namespace TheConfectionRebirth.Tiles
 			HitSound = SoundID.Grass;
 		}
 
-		public override void RandomUpdate(int i, int j, bool underground) {
+		public override void RandomUpdate(int i, int j, bool underground) 
+		{
 			ConfectionWorldGeneration.CheckCreamCatTail(i, j);
-			if (Main.tile[i, j].HasTile && WorldGen.genRand.NextBool(8)) {
+			if (Main.tile[i, j].HasTile && WorldGen.genRand.NextBool(8)) 
+			{
 				WorldGen.GrowCatTail(i, j);
 				ConfectionWorldGeneration.CheckCreamCatTail(i, j);
 			}
 		}
 
-		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
+		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) 
+		{
 			ConfectionWorldGeneration.CheckCreamCatTail(i, j);
 			return false;
 		}
 
-		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) {
+		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) 
+		{
 			spriteBatch.End();
 			spriteBatch.Begin(0, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.EffectMatrix);
 
-			if (Main.tile[i, j].TileFrameX / 18 <= 4) {
+			if (Main.tile[i, j].TileFrameX / 18 <= 4) 
+			{
 				DrawMultiTileGrass(i, j, spriteBatch);
 			}
 
@@ -81,12 +86,15 @@ namespace TheConfectionRebirth.Tiles
 			Texture2D texture2D = null;
 			Color color = Color.Transparent;
 			bool flag = WorldGen.InAPlaceWithWind(topLeftX, topLeftY, sizeX, sizeY);
-			if (type == ModContent.TileType<CreamCattails>()) {
+			if (type == ModContent.TileType<CreamCattails>()) 
+			{
 				flag = WorldGen.InAPlaceWithWind(topLeftX, topLeftY, sizeX, 1);
 			}
 			Vector2 vector3 = default;
-			for (int i = topLeftX; i < topLeftX + sizeX; i++) {
-				for (int j = topLeftY; j < topLeftY + sizeY; j++) {
+			for (int i = topLeftX; i < topLeftX + sizeX; i++) 
+			{
+				for (int j = topLeftY; j < topLeftY + sizeY; j++) 
+				{
 					Tile tile = Main.tile[i, j];
 					ushort type2 = tile.TileType;
 					if (type2 != type || !TileDrawing.IsVisible(tile)) {
@@ -96,10 +104,12 @@ namespace TheConfectionRebirth.Tiles
 					short tileFrameX = tile.TileFrameX;
 					short tileFrameY = tile.TileFrameY;
 					float num2 = 1f - (float)(j - topLeftY + 1) / (float)sizeY;
-					if (num2 == 0f) {
+					if (num2 == 0f) 
+					{
 						num2 = 0.1f;
 					}
-					if (!flag) {
+					if (!flag) 
+					{
 						num2 = 0f;
 					}
 					Main.instance.TilesRenderer.GetTileDrawData(i, j, tile, type2, ref tileFrameX, ref tileFrameY, out var tileWidth, out var tileHeight, out var tileTop, out var halfBrickHeight, out var addFrX, out var addFrY, out var tileSpriteEffect, out var _, out var _, out var _);
@@ -115,9 +125,11 @@ namespace TheConfectionRebirth.Tiles
 					vector3 = new(windCycle * 1f, Math.Abs(windCycle) * 2f * num2);
 					Vector2 origin = vector - vector2;
 					Texture2D tileDrawTexture = Main.instance.TilesRenderer.GetTileDrawTexture(tile, i, j);
-					if (tileDrawTexture != null) {
+					if (tileDrawTexture != null) 
+					{
 						Main.spriteBatch.Draw(tileDrawTexture, vector + new Vector2(0f, vector3.Y), (Rectangle?)new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY, tileWidth, tileHeight - halfBrickHeight), tileLight, windCycle * num * num2, origin, 1f, tileSpriteEffect, 0f);
-						if (texture2D != null) {
+						if (texture2D != null) 
+						{
 							Main.spriteBatch.Draw(texture2D, vector + new Vector2(0f, vector3.Y), (Rectangle?)new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY, tileWidth, tileHeight - halfBrickHeight), color, windCycle * num * num2, origin, 1f, tileSpriteEffect, 0f);
 						}
 					}
