@@ -1,12 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Steamworks;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -21,8 +17,6 @@ using TheConfectionRebirth.Items.Armor.BirthdayOutfit;
 using TheConfectionRebirth.Items.Armor.NeapoliniteSet;
 using TheConfectionRebirth.Items.Placeable;
 using TheConfectionRebirth.Items.Weapons;
-using TheConfectionRebirth.Mounts;
-using TheConfectionRebirth.NPCs;
 using TheConfectionRebirth.Projectiles;
 
 namespace TheConfectionRebirth

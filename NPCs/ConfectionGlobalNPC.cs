@@ -925,15 +925,6 @@ namespace TheConfectionRebirth.NPCs
 			return null;
 		}
 
-		public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
-		{
-			if (player.HasBuff(ModContent.BuffType<VanillaValorV>()) && !ConfectionIDs.Sets.IsEnemyVanillaCritImmune[npc.type])
-			{
-				modifiers.HideCombatText();
-				modifiers.Defense *= 0;
-			}
-		}
-
 		// TODO: check to see if this code is nessisary anymore, whip tag damage has been completely reworked
 
 		//public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -957,6 +948,25 @@ namespace TheConfectionRebirth.NPCs
 		//		}
 		//	}
 		//}
+
+		public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
+		{
+			if (player.HasBuff(ModContent.BuffType<VanillaValorV>()) && !ConfectionIDs.Sets.IsEnemyVanillaCritImmune[npc.type])
+			{
+				modifiers.HideCombatText();
+				modifiers.Defense *= 0;
+			}
+		}
+
+		public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
+		{
+			Player player = Main.player[projectile.owner];
+			if (player.active && player.HasBuff(ModContent.BuffType<VanillaValorV>()) && !ConfectionIDs.Sets.IsEnemyVanillaCritImmune[npc.type])
+			{
+				modifiers.HideCombatText();
+				modifiers.Defense *= 0;
+			}
+		}
 
 		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
 		{

@@ -220,13 +220,14 @@ namespace TheConfectionRebirth.Tiles.Trees
 
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 		{
-			DrawSingleTile(Main.instance.TilesRenderer.GetCurrentTileDrawInfo().Value, Main.Camera.UnscaledPosition, new Vector2(Main.offScreenRange, Main.offScreenRange), i, j);
+			DrawSingleTile(Main.Camera.UnscaledPosition, new Vector2(Main.offScreenRange, Main.offScreenRange), i, j);
 			return false;
 		}
 
 		#region trunk rendering
-		private void DrawSingleTile(TileDrawInfo drawData, Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY)
+		private void DrawSingleTile(Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY)
 		{
+			TileDrawInfo drawData = new TileDrawInfo();
 			drawData.tileCache = Main.tile[tileX, tileY];
 			drawData.typeCache = drawData.tileCache.TileType;
 			drawData.tileFrameX = drawData.tileCache.TileFrameX;
@@ -315,7 +316,7 @@ namespace TheConfectionRebirth.Tiles.Trees
 		public override void NearbyEffects(int i, int j, bool closer)
 		{
 			GetTreeBottom(i, j, out var x, out var y);
-			Tile tilebelow = Main.tile[x, y + 1];
+			Tile tilebelow = Main.tile[x, y];
 			Tile tilecurrent = Main.tile[x, y];
 			if (tilebelow.TileType != ModContent.TileType<Creamsand>() && tilecurrent.TileType != ModContent.TileType<Creamsand>())
 			{

@@ -89,7 +89,7 @@ namespace TheConfectionRebirth.Projectiles
 			int totalSegments = Projectile.WhipSettings.Segments;
 
 			Texture2D texture = TextureAssets.Projectile[Type].Value;
-			Rectangle frame = texture.Frame(Projectile.frame, 5);
+			Rectangle frame = texture.Frame(Projectile.frame + 1, 6);
 			int frameHeight = frame.Height;
 			frame.Height -= 2;
 			Vector2 originalOrigin = frame.Size() / 2f;

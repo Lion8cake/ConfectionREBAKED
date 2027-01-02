@@ -57,7 +57,6 @@ namespace TheConfectionRebirth
 			_reflectedTryDoingOnHitEffects = typeof(Projectile).GetMethod("TryDoingOnHitEffects", BindingFlags.Instance | BindingFlags.NonPublic);
 			_reflectedShouldTileShine = typeof(TileDrawing).GetMethod("ShouldTileShine", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedRequests = typeof(TilePaintSystemV2).GetField("_requests", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
-			_reflectedCurrentTileDrawInfo = typeof(TileDrawing).GetField("_currentTileDrawInfo", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedDrawBasicTile = typeof(TileDrawing).GetMethod("DrawBasicTile", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
 			_reflectedNumTreeShakes = typeof(WorldGen).GetField("numTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
 			_reflectedMaxTreeShakes = typeof(WorldGen).GetField("maxTreeShakes", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public | BindingFlags.Instance);
@@ -127,7 +126,6 @@ namespace TheConfectionRebirth
 			_reflectedTryDoingOnHitEffects = null;
 			_reflectedShouldTileShine = null;
 			_reflectedRequests = null;
-			_reflectedCurrentTileDrawInfo = null;
 			_reflectedDrawBasicTile = null;
 			_reflectedNumTreeShakes = null;
 			_reflectedMaxTreeShakes = null;
@@ -626,15 +624,6 @@ namespace TheConfectionRebirth
 			return null;
 		}
 
-		public static ThreadLocal<TileDrawInfo> GetCurrentTileDrawInfo(this TileDrawing self)
-		{
-			if (_reflectedCurrentTileDrawInfo != null)
-			{
-				return (ThreadLocal<TileDrawInfo>)_reflectedCurrentTileDrawInfo.GetValue(self);
-			}
-			return null;
-		}
-
 		public static void DrawBasicTile(this TileDrawing self, Vector2 screenPosition, Vector2 screenOffset, int tileX, int tileY, TileDrawInfo drawData, Rectangle normalTileRect, Vector2 normalTilePosition)
 		{
 			if (_reflectedDrawBasicTile != null)
@@ -740,16 +729,16 @@ namespace TheConfectionRebirth
 			return new DrawBlackHelper();
 		}
 
-		public static List<Tuple<int, int>> GetTargets()
+		public static List<Point> GetTargets()
 		{
 			if (_reflectedTargets != null)
 			{
-				return (List<Tuple<int, int>>)_reflectedTargets.GetValue(null);
+				return (List<Point>)_reflectedTargets.GetValue(null);
 			}
 			return null;
 		}
 
-		public static void SetTargets(List<Tuple<int, int>> value)
+		public static void SetTargets(List<Point> value)
 		{
 			if (_reflectedTargets != null)
 			{

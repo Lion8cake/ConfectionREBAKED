@@ -22,7 +22,6 @@ namespace TheConfectionRebirth.Tiles
 			TileID.Sets.MultiTileSway[Type] = true;
 
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2Top);
-			TileObjectData.newTile.DrawYOffset = -2;
 			TileObjectData.newTile.StyleWrapLimit = 6;
 			TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
 			TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.Platform, TileObjectData.newTile.Width, 0);

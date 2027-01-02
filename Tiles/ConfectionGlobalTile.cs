@@ -201,7 +201,7 @@ namespace TheConfectionRebirth.Tiles {
 			if (type == TileID.PalmTree)
 			{
 				WorldGen.GetTreeBottom(i, j, out var x, out var y);
-				Tile tilebelow = Main.tile[x, y + 1];
+				Tile tilebelow = Main.tile[x, y];
 				Tile tilecurrent = Main.tile[x, y];
 				if (tilebelow.TileType == ModContent.TileType<Creamsand>() || tilebelow.TileType == ModContent.TileType<CreamPalmTree>() || tilecurrent.TileType == ModContent.TileType<Creamsand>() || tilecurrent.TileType == ModContent.TileType<CreamPalmTree>())
 				{

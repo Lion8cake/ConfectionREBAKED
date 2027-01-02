@@ -73,17 +73,17 @@ namespace TheConfectionRebirth.Projectiles
 				Projectile.tileCollide = false;
 				Projectile.usesIDStaticNPCImmunity = true;
 				Projectile.idStaticNPCHitCooldown = 5;
-				if (dozenTarget[1] != -1 && !Main.npc[dozenTarget[1]].active)
+				if (dozenTarget[0] != -1 && !Main.npc[dozenTarget[0]].active)
 				{
 					dozenAttack = false;
 					return false;
 				}
-				if (dozenTarget[2] != -1 && !Main.player[dozenTarget[2]].active)
+				if (dozenTarget[1] != -1 && !Main.player[dozenTarget[1]].active)
 				{
 					dozenAttack = false;
 					return false;
 				}
-				Entity target = (dozenTarget[1] != -1) ? Main.npc[dozenTarget[1]] : Main.player[dozenTarget[2]];
+				Entity target = (dozenTarget[0] != -1) ? Main.npc[dozenTarget[0]] : Main.player[dozenTarget[1]];
 				Vector2 point2 = Projectile.position + new Vector2(Projectile.width * 0.5f, Projectile.height * 0.5f);
 				Vector2 point = new Vector2(target.Center.X, target.Center.Y);
 				Vector2 finalVel = Vector2.Zero;
@@ -131,27 +131,27 @@ namespace TheConfectionRebirth.Projectiles
 		public override void SendExtraAI(BinaryWriter writer)
 		{
 			writer.Write(dozenAttack);
+			writer.Write(dozenTarget[0]);
 			writer.Write(dozenTarget[1]);
-			writer.Write(dozenTarget[2]);
 			writer.Write(dozenAttackCount);
 		}
 
 		public override void ReceiveExtraAI(BinaryReader reader)
 		{
 			dozenAttack = reader.ReadBoolean();
+			dozenTarget[0] = reader.ReadInt32();
 			dozenTarget[1] = reader.ReadInt32();
-			dozenTarget[2] = reader.ReadInt32();
 			dozenAttackCount = reader.ReadInt32();
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			OnHit(target, 1);
+			OnHit(target, 0);
 		}
 
 		public override void OnHitPlayer(Player target, Player.HurtInfo info)
 		{
-			OnHit(target, 2);
+			OnHit(target, 1);
 		}
 
 		private void OnHit(Entity target, int entityType)

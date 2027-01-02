@@ -36,7 +36,7 @@ namespace TheConfectionRebirth.Hooks
 			{
 				if (conversionType == ModContent.GetInstance<ConfectionBiomeConversion>().Type)
 				{
-					walls = walls && wall > 0 && WallLoader.Convert(i, i, conversionType);
+					walls = walls && wall > 0 && WallLoader.Convert(i, j, conversionType);
 					tiles = tiles && theTile.HasTile && TileLoader.Convert(i, j, conversionType);
 					if (walls)
 					{

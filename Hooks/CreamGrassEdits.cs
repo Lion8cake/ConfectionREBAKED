@@ -216,7 +216,7 @@ namespace TheConfectionRebirth.Hooks
 		internal static void SMARTLAWWWWWWNNNNNMOWWWWAAAAASSSSS(On_SmartCursorHelper.orig_Step_LawnMower orig, SmartCursorHelper.SmartCursorUsageInfo providedInfo, ref int fX, ref int fY)
 		{
 			orig.Invoke(providedInfo, ref fX, ref fY);
-			List<Tuple<int, int>> _targets = ConfectionReflectionUtilities.GetTargets();
+			List<Point> _targets = ConfectionReflectionUtilities.GetTargets();
 			if (providedInfo.item.type != ItemID.LawnMower || fX != -1 || fY != -1)
 			{
 				return;
@@ -229,27 +229,27 @@ namespace TheConfectionRebirth.Hooks
 					Tile tile = Main.tile[i, j];
 					if (tile.HasTile && (tile.TileType == ModContent.TileType<CreamGrass>()))
 					{
-						_targets.Add(new Tuple<int, int>(i, j));
+						_targets.Add(new Point(i, j));
 					}
 				}
 			}
 			if (_targets.Count > 0)
 			{
 				float num = -1f;
-				Tuple<int, int> tuple = _targets[0];
+				Point tuple = _targets[0];
 				for (int k = 0; k < _targets.Count; k++)
 				{
-					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, providedInfo.mouse);
+					float num2 = Vector2.Distance(new Vector2((float)_targets[k].X, (float)_targets[k].Y) * 16f + Vector2.One * 8f, providedInfo.mouse);
 					if (num == -1f || num2 < num)
 					{
 						num = num2;
 						tuple = _targets[k];
 					}
 				}
-				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY))
+				if (Collision.InTileBounds(tuple.X, tuple.Y, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY))
 				{
-					fX = tuple.Item1;
-					fY = tuple.Item2;
+					fX = tuple.X;
+					fY = tuple.Y;
 				}
 			}
 			_targets.Clear();
@@ -283,7 +283,7 @@ namespace TheConfectionRebirth.Hooks
 		internal static void CreamBeansSmartCursor(On_SmartCursorHelper.orig_Step_GrassSeeds orig, SmartCursorHelper.SmartCursorUsageInfo providedInfo, ref int focusedX, ref int focusedY)
 		{
 			orig.Invoke(providedInfo, ref focusedX, ref focusedY);
-			List<Tuple<int, int>> _targets = ConfectionReflectionUtilities.GetTargets();
+			List<Point> _targets = ConfectionReflectionUtilities.GetTargets();
 			if (focusedX > -1 || focusedY > -1)
 			{
 				return;
@@ -310,7 +310,7 @@ namespace TheConfectionRebirth.Hooks
 						}
 						if (flag3)
 						{
-							_targets.Add(new Tuple<int, int>(i, j));
+							_targets.Add(new Point(i, j));
 						}
 					}
 				}
@@ -318,20 +318,20 @@ namespace TheConfectionRebirth.Hooks
 			if (_targets.Count > 0)
 			{
 				float num = -1f;
-				Tuple<int, int> tuple = _targets[0];
+				Point tuple = _targets[0];
 				for (int k = 0; k < _targets.Count; k++)
 				{
-					float num2 = Vector2.Distance(new Vector2((float)_targets[k].Item1, (float)_targets[k].Item2) * 16f + Vector2.One * 8f, providedInfo.mouse);
+					float num2 = Vector2.Distance(new Vector2((float)_targets[k].X, (float)_targets[k].Y) * 16f + Vector2.One * 8f, providedInfo.mouse);
 					if (num == -1f || num2 < num)
 					{
 						num = num2;
 						tuple = _targets[k];
 					}
 				}
-				if (Collision.InTileBounds(tuple.Item1, tuple.Item2, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY))
+				if (Collision.InTileBounds(tuple.X, tuple.Y, providedInfo.reachableStartX, providedInfo.reachableStartY, providedInfo.reachableEndX, providedInfo.reachableEndY))
 				{
-					focusedX = tuple.Item1;
-					focusedY = tuple.Item2;
+					focusedX = tuple.X;
+					focusedY = tuple.Y;
 				}
 			}
 			_targets.Clear();

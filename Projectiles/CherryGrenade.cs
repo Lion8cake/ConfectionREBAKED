@@ -36,6 +36,8 @@ namespace TheConfectionRebirth.Projectiles
 		{
 			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft <= 3)
 			{
+				if (Projectile.ai[0] == 0f)
+					SpawnShrapnel();
 				Projectile.hide = true;
 				PrepareBombToBlow();
 			}
@@ -80,15 +82,8 @@ namespace TheConfectionRebirth.Projectiles
 			Projectile.knockBack = 8f;
 		}
 
-		public override void OnKill(int timeLeft)
+		public void SpawnShrapnel()
 		{
-			SoundEngine.PlaySound(in SoundID.Item14, Projectile.position);
-			Projectile.position.X += Projectile.width / 2;
-			Projectile.position.Y += Projectile.height / 2;
-			Projectile.width = 22;
-			Projectile.height = 22;
-			Projectile.position.X -= Projectile.width / 2;
-			Projectile.position.Y -= Projectile.height / 2;
 			int type = DustID.Torch;
 			for (int i = 0; i < 20; i++)
 			{
@@ -106,7 +101,7 @@ namespace TheConfectionRebirth.Projectiles
 					dust.velocity *= 3f;
 				}
 			}
-			Vector2 pos = Projectile.position;
+			Vector2 pos = Projectile.Center;
 			int goreID = Gore.NewGore(Projectile.GetSource_Death(), pos, default(Vector2), Main.rand.Next(61, 64));
 			Gore gore = Main.gore[goreID];
 			gore.velocity *= 0.4f;
@@ -164,6 +159,11 @@ namespace TheConfectionRebirth.Projectiles
 				}
 				Projectile.ExplodeCrackedTiles(center, radius, minX, maxX, minY, maxY);
 			}
+		}
+
+		public override void OnKill(int timeLeft)
+		{
+			SoundEngine.PlaySound(in SoundID.Item14, Projectile.position);
 		}
 	}
 }

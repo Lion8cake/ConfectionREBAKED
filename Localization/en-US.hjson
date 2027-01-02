@@ -1546,7 +1546,7 @@ Mods: {
 				Tooltip:
 					'''
 					Places portals at the cursor.
-					When two portals are place, players and enemies can interact with them.
+					When two portals are placed, players and enemies can interact with them.
 					'''
 			}
 
